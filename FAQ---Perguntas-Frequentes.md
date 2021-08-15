@@ -1,13 +1,15 @@
+## Para que guardar 20 anos!?
+...
+
 ## Quem é "dono" do projeto Digital-guard, seu domínio e serviços online?
 
 Nós associados do Instituto, conforme http://addressforall.org/estatuto
 
+A longo prazo, se o projeto "crescer e aparecer", vamos doar ele a um Condomínio Voluntário ([Código Civil](https://pt.wikisource.org/wiki/C%C3%B3digo_Civil_brasileiro/P2.3.3/CAP%C3%8DTULO_VI)) onde todo membro da comunidade usuária desse recurso  também possa se inscrever como co-proprietário (inclusive  nós - não abandonaremos), ou seja, todos usuários poderão também ser "donos" do domínio e das decisões sobre quais serviços manter nele. Todos também assumirão sua parte na "vaquinha" para manter tudo *online* por mais 20 anos. 
+
 ## Quem é "dono" ou responsável pelos backups?
 
 Os dados públicos possuem respectivos autores, que em geral são responsáveis pela guarda do que produzem. Como são dados públicos (CC0 ou similar), todavia, outras instituições podem assumir a responsabilidade por "guarda do backup" e, mais que isso, por submeter à Fundação Biblioteca Nacional o pedido de guarda...
-
-## Para que guardar 20 anos!?
-...
 
 ## Quem usa os dados guardados pelo projeto Digital-guard?
 
