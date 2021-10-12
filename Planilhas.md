@@ -15,3 +15,5 @@ Lembretes suridição:
 * ISO3166-2 	PE-CUS; admin_level 	4; name 	Cusco; name:en 	Cusco; name:es 	Cuzco. region
 * pe:ubigeo 	0801;  admin_level 	6; name 	Cusco; wikidata 	Q1132101; es:Provincia del Cuzco.  https://OSM.org/relation/1923702
 
+* Provincia Bongará https://www.openstreetmap.org/relation/1973464
+
