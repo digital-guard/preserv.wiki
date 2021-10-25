@@ -32,7 +32,15 @@ A seguir cada subseção descritva de segundo nível segue a nomenclatura da res
 
 ## Outras estruturas
 
+## Commom files
+
 ## Processamento 
+... usando Mustache... usando 
+
+## Semânica
+
+* Uso do makefile como [ETL](https://en.wikipedia.org/wiki/Extract,_transform,_load) ...
+* Semântica dos dados-origem e dos dados gerados ...
 
 ----
 
