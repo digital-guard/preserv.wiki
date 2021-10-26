@@ -30,7 +30,7 @@ Cada item da lista de arquivos é especificado da seguinte maneira:
 
 * `-`
 
-  * `p:`    Identificador local do arquivo neste arquivo de configuração
+  * `p:`    Identificador local do arquivo no arquivo de configuração
 
   * `file:` nome de arquivo no formato "sha256.ext".
 
