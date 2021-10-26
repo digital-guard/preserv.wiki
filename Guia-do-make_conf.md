@@ -2,9 +2,9 @@ Arquivos `make_conf.yaml` precisam de um Guia rápido...
 
 ----
 
-JSON e YAML são equivalentes, se precisar use ferramentas online de conversão "JSON to YAML". A preferência por YAML é por ser mais "legível ao humano" (*human readable*),  assim como mais facil de interpretar no *diff* de cada novo *commit* do *git*. Adotamos o padrão [YAML v1.2.2](https://yaml.org/spec/1.2.2), que preserva sua compatibilidade sintática com a especificação de 2001, [RFC&#160;2822](https://www.rfc-editor.org/rfc/rfc2822.txt), e estende sua semântica para interpretadores JSON.
+JSON e YAML são equivalentes, se precisar use ferramentas online de conversão "JSON to YAML". A preferência por YAML é por ser mais "legível ao humano" (*human readable*),  assim como mais fácil de interpretar no *diff* de cada novo *commit* do *git*. Adotamos o padrão [YAML v1.2.2](https://yaml.org/spec/1.2.2), que preserva sua compatibilidade sintática com a especificação de 2001, [RFC&#160;2822](https://www.rfc-editor.org/rfc/rfc2822.txt), e estende sua semântica para interpretadores JSON.
 
-Os arquivos `make_conf.yaml` têm como finalidade principal a conversão automatática para [*makefile*](https://en.wikipedia.org/wiki/Make_(software)#Makefile), mas são também previstas as conversões para README e e-mail do workflow de aprovação.
+Os arquivos `make_conf.yaml` têm como finalidade principal a conversão automática para [*makefile*](https://en.wikipedia.org/wiki/Make_(software)#Makefile), mas são também previstas as conversões para README e e-mail do workflow de aprovação.
 
 ## Estrutura e sintaxe mais comum
 
@@ -22,19 +22,88 @@ Primeiro nível, demais objetos:
 
 * `layers`: chaves definidoras de layers conforme convenções especificadas em ... Cada layer pode ter um ou mais arquivos como fonte, e dois layers diferentes podem ser oriundos de um mesmo arquivo (por exemplo OSM gera todos os layers). 
 
-A seguir cada subseção descritva de segundo nível segue a nomenclatura da respectiva chave de primeiro nivel.
+A seguir cada subseção descritiva de segundo nível segue a nomenclatura da respectiva chave de primeiro nível.
 
 ### files
+
+Cada item da lista de arquivos é especificado da seguinte maneira:
+
+* `-`
+
+  * `p:`    Identificador local do arquivo neste arquivo de configuração
+
+  * `file:` nome de arquivo no formato "sha256.ext".
+
+  * `name:` nome livre, sugerindo conteúdos do arquivo.
+
 ...
 
 ### layers
+
+Comumente, cada layer é especificado pelas seguintes chaves:
+
+* `layer:` nome do layer.
+
+  * `subtype:` completeza do layer com relação a dados-core do sponsor: full, ext ou none. Dados complementares (cadastrais) aos dados-core são descritos pelos valores: cmpl, noid e none.
+
+  * `method:` método de conversão utilizado para a ingestão de `file`. Os mais comuns são shp2sql e ogr2ogr. Outros disponíveis são csv2sql e ogrWshp.
+
+  * `p:` identificador do arquivo seguido de letra identificadora do layer.
+
+  * `file:` referência ao identificador `p` de um dos itens da lista de arquivos `files`.
+
+  * `query_view:` [OPCIONAL] query completa referenciando "FROM $(tabname)". Torna inócua `select_sql`.
+
+  * `select_sql:` [OPCIONAL] lista de nomes de coluna da tabela de referência do method. É obrigatória se `query_view` não existir.
+
+  * `orig_filename:` nome do arquivo (ou arquivo de referência como no caso de shape) a ser utilizado pelo método.
+
 ...
 
 ## Outras estruturas
+(Avaliar se é o local correto)
+Além das opções mais comuns, outras podem ser utilizadas:
+
+  * `multiple_files:` valor boleano, informa se o respectivo `file` de um layer possui mais de um arquivo. É obrigatória quando `file` possuir vários arquivos.
+
+  * `orig_subfilename:` nome do arquivo para o caso de `file` possuir arquivo compactado dentro de arquivo compactado.
+
+  * `join_column:` nome da coluna utilizada para correlacionar um layer e seu respectivo layer complementar(cadastral).
+
+  * `orig_ext:` utilizada em algumas situações com os métodos csv2sql (apenas para a extensão .xlsx) e ogr2ogr para indicar a extensão do arquivo.
+
+  * `method_opts:` opções para para os programas shp2pgsql (utilizado pelo método shp2sql) e xlsx2csv (utilizado por csv2sql na conversão de um arquivo xlsx para csv, quando combinado com orig_ext: .xlsx).
+
+  * `7z_opts:` opções para o compactador de arquivos 7z utilizado na descompactação de dos arquivos listados em `files`.
+
+  * `srid:` ou `srid_local` (???).
+
+  * `tabname:` (obsoleta?)
+
+
+Estrutura do arquivo commomFirst.yaml
+
+O arquivo é utilizado para configurações ...
+
+* `pg_io:`   ??? /tmp/pg_io
+
+* `orig:`    ??? /var/www/preserv.addressforall.org/download
+
+* `pg_uri:`  URI para conexão com base de dados (postgres://postgres@localhost)
+
+* `pg_db:`   base de dados.
+
+* `sandbox:` diretório temporário.
+
+* `thisTplFile_root:` localização dos templates mustache.
+
 
 ## Commom files
 
-## Processamento 
+## Processamento
+
+O processamento dos arquivos `make_conf.yaml` é feito pelo software [run_mustache.py](https://github.com/digital-guard/preserv/blob/main/src/run_mustache.py), escrito em python, utilizando templates Mustache. Os principais templates utilizados estão em [src/maketemplates](https://github.com/digital-guard/preserv/tree/main/src/maketemplates). Antes da renderização é incluído no arquivo `make_conf.yaml` o conteúdo do arquivo [commomFirst.yaml](https://github.com/digital-guard/preserv-BR/blob/main/src/maketemplates/commomFirst.yaml).  
+
 ... usando Mustache... usando 
 
 ## Semânica
