@@ -102,7 +102,7 @@ O arquivo é utilizado para configurações ...
 
 ## Processamento
 
-O processamento dos arquivos `make_conf.yaml` é feito pelo software [run_mustache.py](https://github.com/digital-guard/preserv/blob/main/src/run_mustache.py), escrito em python, utilizando templates Mustache. Os principais templates utilizados estão em [src/maketemplates](https://github.com/digital-guard/preserv/tree/main/src/maketemplates). Antes da renderização é incluído no arquivo `make_conf.yaml` o conteúdo do arquivo [commomFirst.yaml](https://github.com/digital-guard/preserv-BR/blob/main/src/maketemplates/commomFirst.yaml).  
+O processamento dos arquivos `make_conf.yaml` é feito pelo software [run_mustache.py](https://github.com/digital-guard/preserv/blob/main/src/run_mustache.py), escrito em python, utilizando templates Mustache. Os principais templates utilizados estão em [src/maketemplates](https://github.com/digital-guard/preserv/tree/main/src/maketemplates). Antes da renderização é incluído no arquivo `make_conf.yaml` o conteúdo do arquivo [commomFirst.yaml](https://github.com/digital-guard/preserv-BR/blob/main/src/maketemplates/commomFirst.yaml), especifico para cada jurisdição.  
 
 ... usando Mustache... usando 
 
