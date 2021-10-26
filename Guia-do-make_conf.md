@@ -72,7 +72,7 @@ Além das opções mais comuns, outras podem ser utilizadas:
 
   * `orig_ext:` utilizada em algumas situações com os métodos csv2sql (apenas para a extensão .xlsx) e ogr2ogr para indicar a extensão do arquivo.
 
-  * `method_opts:` opções para para os programas shp2pgsql (utilizado pelo método shp2sql) e xlsx2csv (utilizado por csv2sql na conversão de um arquivo xlsx para csv, quando combinado com orig_ext: .xlsx).
+  * `method_opts:` opções para os programas shp2pgsql (utilizado pelo método shp2sql) e xlsx2csv (utilizado por csv2sql na conversão de um arquivo xlsx para csv, quando combinado com orig_ext: .xlsx).
 
   * `7z_opts:` opções para o compactador de arquivos 7z utilizado na descompactação de dos arquivos listados em `files`.
 
@@ -91,9 +91,9 @@ O arquivo é utilizado para configurações de cada jurisdição ...
 
 * `pg_uri:`  URI para conexão com base de dados (postgres://postgres@localhost)
 
-* `pg_db:`   base de dados.
+* `pg_db:`   nome da base de dados.
 
-* `sandbox:` diretório temporário.
+* `sandbox:` caminho de diretório temporário utilizado durante o processo de ingestão de dados.
 
 * `thisTplFile_root:` localização dos templates mustache.
 
