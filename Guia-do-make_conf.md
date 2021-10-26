@@ -95,7 +95,7 @@ O arquivo é utilizado para configurações de cada jurisdição ...
 
 * `sandbox:` caminho de diretório temporário utilizado durante o processo de ingestão de dados.
 
-* `thisTplFile_root:` localização dos templates mustache.
+* `thisTplFile_root:` ??? Como foi centralizado em preserv, acho que essa chave se tornou obsoleta.
 
 
 ## Commom files
