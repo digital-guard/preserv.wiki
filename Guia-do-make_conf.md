@@ -83,7 +83,7 @@ Além das opções mais comuns, outras podem ser utilizadas:
 
 Estrutura do arquivo commomFirst.yaml
 
-O arquivo é utilizado para configurações ...
+O arquivo é utilizado para configurações de cada jurisdição ...
 
 * `pg_io:`   ??? /tmp/pg_io
 
