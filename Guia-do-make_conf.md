@@ -56,7 +56,7 @@ Comumente, cada layer é especificado pelas seguintes chaves:
 
   * `select_sql:` [OPCIONAL] lista de nomes de coluna da tabela de referência do method. É obrigatória se `query_view` não existir.
 
-  * `orig_filename:` nome do arquivo (ou arquivo de referência como no caso de shape) a ser utilizado pelo método.
+  * `orig_filename:` nome do arquivo (ou arquivo de referência como no caso de shape) a ser utilizado pelo método de conversão.
 
 ...
 
