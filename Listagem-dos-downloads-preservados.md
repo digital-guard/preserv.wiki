@@ -1,4 +1,3 @@
-## Redirecionamento do download de arquivos para Onedrive
 
 - Passos para arquivo ser fornecido via Onedrive:
   - Colocar arquivo no Onedrive;
