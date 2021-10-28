@@ -1,4 +1,4 @@
-Listagem dos arquivos referenciados em arquivos de configuração make_conf.yaml por hash.
+Listagem dos arquivos referenciados em arquivos de configuração make_conf.yaml por *hash*. Ver [listagem por jurisdição aqui](https://github.com/digital-guard/preserv/wiki/Listagem-dos-downloads-preservados-por-jurisdi%C3%A7%C3%A3o).
 
 - [`04fffd5` (**Todos os shapes**)](http://dl.digital-guard.org/04fffd56aef1c5a53cb35e5864b940b0b103e6e4752adcff7d4f30a2cb99ddb6.zip): [BR PE/Recife/_pk021](https://github.com/digital-guard/preserv-BR/blob/main/data/PE/Recife/_pk021/make_conf.yaml) 
 - [`058a602` (**GDB Geodatabase**)](http://dl.digital-guard.org/058a6022054e8b3f9ba81f25f7511b58cbd4ad616b0510033b917f3f7f9f23d5.rar): [BR MG/Contagem/_pk033](https://github.com/digital-guard/preserv-BR/blob/main/data/MG/Contagem/_pk033/make_conf.yaml) 
