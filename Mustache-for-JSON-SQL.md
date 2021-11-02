@@ -23,18 +23,16 @@ CREATE FUNCTION lixo_chevron_test() RETURNS text AS $$
   import chevron
   return chevron.render('Hello, {{ mustache }}!', {'mustache': 'World'})
 $$ LANGUAGE plpython3u;
+select lixo_chevron_test();
 
-CREATE or replace FUNCTION mustache_render(tpl text,i json) RETURNS text AS $$
+CREATE or replace FUNCTION mustache_render(tpl text,i jsonb) RETURNS text AS $$
   import chevron
-  return chevron.render(tpl,i) # deu pau, precisa converter JSON em estrutura Python
-$$ LANGUAGE plpython3u;
-
-CREATE or replace FUNCTION mustache_render(tpl text,i jsonB) RETURNS text AS $$
-  import chevron
-  return chevron.render(tpl,i) # deu pau, precisa converter JSON em estrutura Python
-$$ LANGUAGE plpython3u;
+  import json
+  
+  j = json.loads(i)
+  return chevron.render(tpl,j)
+$$ LANGUAGE plpython3u IMMUTABLE;
+-- select mustache_render('Hello, {{ mustache }}!', '{"mustache":"World"}'::jsonb);
 ```
-
-Por hora lixo_chevron_test() funciona, mas `select mustache_render('Hello, {{ mustache }}!', '{"mustache":"World"}'::json);` ignora o JSON e JSONB, precisa converter para representação interna do Python.
 
 
