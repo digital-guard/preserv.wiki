@@ -35,5 +35,6 @@ CREATE or replace FUNCTION mustache_render(tpl text,i jsonB) RETURNS text AS $$
 $$ LANGUAGE plpython3u;
 ```
 
-Por hora lixo_chevron_test() funciona, mas `select mustache_render('Hello, {{ mustache }}!', '{"mustache":"World"}'::json);` ignora o JSON, precisa testar cm 
+Por hora lixo_chevron_test() funciona, mas `select mustache_render('Hello, {{ mustache }}!', '{"mustache":"World"}'::json);` ignora o JSON e JSONB, precisa converter para representação interna do Python.
+
 
