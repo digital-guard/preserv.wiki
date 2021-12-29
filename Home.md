@@ -1,7 +1,18 @@
 Welcome to the preserv wiki!
 
+----
+* Guia do make_conf, https://github.com/digital-guard/preserv/blob/main/docs/pt/man-makeConf.md
+* Listagem dos downloads preservados por hash, ver https://github.com/digital-guard/preserv/blob/main/docs/pt/list-primaryData-byHash.md
+* Gerando listagem de arquivos preservados, ver https://github.com/digital-guard/preserv/blob/main/docs/pt/report-primaryData.md
 ------
+Pendências:
 
+1. Documentar o desmembramento do WS e das bases do projeto AddressForAll original em schemas e WS de dg, osmc e a4a.
+2. Apagar Wikis velhas ou já contempladas por docs
+3. Migrar wikis para docs
+4. Padronizar o que pode e o que não pode nas Wikis.. Decidindo quando usar Discuss.
+
+-----
 need_join=nj. Com geometria:
 
 <table role="table">
