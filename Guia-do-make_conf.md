@@ -1,1 +1,0 @@
-mudou-se para https://github.com/digital-guard/preserv/blob/main/docs/pt/man-makeConf.md
