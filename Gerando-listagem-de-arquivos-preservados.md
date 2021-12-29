@@ -1,1 +1,0 @@
-Mudou-se para https://github.com/digital-guard/preserv/blob/main/docs/pt/report-primaryData.md
