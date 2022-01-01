@@ -28,3 +28,13 @@ CREATE FOREIGN TABLE optim.jurisdiction22 (
 ) SERVER foreign_server
   OPTIONS (schema_name 'optim', table_name 'jurisdiction');
 ```
+
+Por função SQL:
+```sql
+SELECT column_name,  data_type
+  FROM information_schema.columns
+ WHERE table_schema = 'optim'
+   AND table_name   = 'jurisdiction'
+   AND table_catalog = 'dl03t_main'
+     ORDER BY ordinal_position;
+```
