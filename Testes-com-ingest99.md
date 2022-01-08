@@ -12,6 +12,7 @@ psql postgres://postgres@localhost -c "DROP DATABASE ingest99"
 
 make # vai listar as opções
 make ini_all  # conferir se não dá erro
+make codec_type_prepare
 
 cd /var/gits/_dg/preserv-BR/src
 git pull # importante!
