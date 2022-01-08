@@ -21,11 +21,11 @@ git pull # importante!
 make # vai listar as opções
 make all 
 cd ../data/
-ls  # vamos seguir a ordem alfabetica
+ls  # vamos seguir a ordem alfabética
 ```
 
 ## Exemplo do pk42.01
-Vertificando a situação no filesystem:
+Verificando a situação no filesystem:
 ```sh
 cd /var/gits/_dg/preserv-BR/data/
 ls AC/RioBranco/_pk0042.01/
