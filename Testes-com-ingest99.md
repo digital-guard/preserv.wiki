@@ -41,5 +41,6 @@ more make_conf
 make me
 # .. responder senhas ENTERs etc.
 make all_layers
+make all_joins # se existir a necessidade.
 ```
 ```
