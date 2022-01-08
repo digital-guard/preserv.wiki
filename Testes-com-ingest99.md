@@ -1,0 +1,43 @@
+Os testes podem ser realizados no servidor ou na sua maquina local.
+
+## Preparo
+```sh
+cd /var/gits/_dg/preserv/src
+git pull # bug permissão?
+make fix_permissions # vai solicitar sudor
+
+psql postgres://postgres@localhost -c "\l" | grep 99
+psql postgres://postgres@localhost -c "DROP DATABASE dl99t_main"
+psql postgres://postgres@localhost -c "DROP DATABASE ingest99"
+
+make # vai listar as opções
+make ini_all  # conferir se não dá erro
+
+cd /var/gits/_dg/preserv-BR/src
+git pull # importante!
+make # vai listar as opções
+make all 
+cd ../data/
+ls  # vamos seguir a ordem alfabetica
+```
+
+## Exemplo do pk42.01
+Vertificando a situação no filesystem:
+```sh
+cd /var/gits/_dg/preserv-BR/data/
+ls AC/RioBranco/_pk0042.01/
+grep "^42" donor.csv
+grep ",42,1" donatedPack.csv
+cd  AC/RioBranco/_pk0042.01/
+more sha256sum.txt
+grep file  make_conf.yaml
+# ... até aqui foi só conferir se batem IDs, hashes e títulos
+
+more make_conf
+# detectamos problemas por ser antigo: falta licença, faltam file sizes, etc.
+
+make me
+# .. responder senhas ENTERs etc.
+make all_layers
+```
+```
