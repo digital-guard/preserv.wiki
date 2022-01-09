@@ -11,8 +11,8 @@ psql postgres://postgres@localhost -c "DROP DATABASE dl99t_main"
 psql postgres://postgres@localhost -c "DROP DATABASE ingest99"
 
 make # vai listar as opções
+make ini_all pg_db=dl03t_main
 make idnew_test pg_db=dl03t_main # Apenas se dl03t_main não tiver sido inicializada.
-make ini_all  # conferir se não dá erro
 make codec_type_prepare
 make load_license_tables
 
