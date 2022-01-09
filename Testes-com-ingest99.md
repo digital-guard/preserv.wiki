@@ -19,6 +19,7 @@ make load_license_tables
 
 cd /var/gits/_dg/preserv-BR/src
 git pull # importante!
+# Editar pg_db para ingest99 em [commomFirst.yaml](https://github.com/digital-guard/preserv-BR/blob/main/src/maketemplates/commomFirst.yaml)
 make # vai listar as opções
 make all 
 cd ../data/
