@@ -18,5 +18,5 @@ Os dados públicos possuem respectivos autores, que em geral são responsáveis 
 * Diferente do [OSM](https://OSM.org/): o OSM não é "estável", as suas atualizações estão sempre sujeitas a vandalismos e edições de principiantes. Outro problema grave é que os dados que entram no OSM como CC0 acabam ficando bloqueados por uma  "licença contaminante" e mais restritiva", a ODbL.  
 
 * Diferente do [Pelias](https://pelias.io/):  não usamos Elastic, temos maior controle via PostgreSQL e 
-
+* Diferente do [CKAN](https://github.com/ckan/ckan), que também [usa PostgreSQL](https://github.com/ckan/ckan/tree/master/bin/postgres_init) e pode ser adaptado, mas não oferece Eclusa, nem gerador de makefile nem rastreabilidade completa de parte-todo, com garantia de integridade e reprodutibilidade. O ideal é transformar o projeto Preserv em um CKAN_SQLcore.
 
