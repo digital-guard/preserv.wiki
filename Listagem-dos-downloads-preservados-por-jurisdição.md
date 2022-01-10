@@ -1,1 +1,1 @@
-mudou-se para https://github.com/digital-guard/preserv/blob/main/docs/pt/list-primaryData-byJurisdiction.md
+mudou-se para  https://github.com/digital-guard/preserv/blob/main/docs/pt/list-primaryData-byJurisdic.md
