@@ -2,6 +2,10 @@ Os testes podem ser realizados no servidor ou na sua maquina local.
 
 ## Preparo
 ```sh
+pushd /var/gits/_a4a/pg_pubLib-v1
+git pull
+popd
+
 cd /var/gits/_dg/preserv/src
 git pull # bug permissão?
 make fix_permissions # vai solicitar sudor
@@ -19,7 +23,7 @@ make load_license_tables
 
 cd /var/gits/_dg/preserv-BR/src
 git pull # importante!
-# Editar pg_db para ingest99 em [commomFirst.yaml](https://github.com/digital-guard/preserv-BR/blob/main/src/maketemplates/commomFirst.yaml)
+sed -i 's/ingest1/ingest99/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml # Editar pg_db para ingest99 em [commomFirst.yaml](https://github.com/digital-guard/preserv-BR/blob/main/src/maketemplates/commomFirst.yaml)
 make # vai listar as opções
 make all 
 cd ../data/
