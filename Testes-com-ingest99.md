@@ -11,12 +11,14 @@ git pull # bug permissão?
 make fix_permissions # vai solicitar sudor
 
 psql postgres://postgres@localhost -c "\l" | grep 99
-psql postgres://postgres@localhost -c "DROP DATABASE dl99t_main"
-psql postgres://postgres@localhost -c "DROP DATABASE ingest99"
-psql postgres://postgres@localhost -c "drop database dl03t_main"
+psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
+psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS ingest99"
+# PERIGO!
+# psql postgres://postgres@localhost -c "drop database dl03t_main" 
 
 make # vai listar as opções
 make ini_all pg_db=dl03t_main
+# vai usar dl02s_main para FDW
 make idnew_test pg_db=dl03t_main
 make codec_type_prepare
 make load_license_tables
