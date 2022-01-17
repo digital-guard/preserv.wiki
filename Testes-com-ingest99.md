@@ -1,36 +1,83 @@
 Os testes podem ser realizados no servidor ou na sua maquina local.
 
-## Preparo
+Alguns detalhes:
+- Por padrão, `make ini_all` é equivalente à `make ini_all pg_db=dl99t_main` `pg_dbingest=ingest99`
+
+- Defido à hardcoding, [está definido](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) que qualquer base `ingest[0-9]{1,}` depende da `dl03t_main`. Logo, essa base de existir.
+
+- Temporariamente, o `make ini_all` apenas cria `pg_db`. `pg_db` é inicializada de fato no target [idnew_test](https://github.com/digital-guard/preserv/blob/main/src/makefile#L269). Essa situação permanecerá até que a tabela jurisdiction seja obtida dos arquivos csv.
+
+- `dl03t_main` só precisa ser preparada apena uma vez.
+
+- Para criar outras ingest, basicamente, usar make ini_all `pg_dbingest=ingestXX`. Por padrão, isso acaba sendo equivalente à `make ini_all pg_db=dl99t_main` `pg_dbingest=ingestXX`. Necessário dar drop em `dl99t_main`. `dl99t_main` é criada por padrão mas acaba não sendo utilizada.
+
+## Preparo de pg_db=dl03t_main e pg_dbingest=ingest99
 ```sh
-pushd /var/gits/_a4a/pg_pubLib-v1
-git pull
+pushd /var/gits/_a4a/
+rm -rf pg_pubLib-v1
+git clone https://github.com/AddressForAll/pg_pubLib-v1.git
 popd
 
-cd /var/gits/_dg/preserv/src
-git pull # bug permissão?
+pushd /var/gits/_dg/
+rm -rf preserv{,-BR}
+git clone https://github.com/digital-guard/preserv.git
+git clone https://github.com/digital-guard/preserv-BR.git
+
+pushd preserv/src
 make fix_permissions # vai solicitar sudor
 
 psql postgres://postgres@localhost -c "\l" | grep 99
 psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
 psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS ingest99"
-# PERIGO!
-# psql postgres://postgres@localhost -c "drop database dl03t_main" 
+
+psql postgres://postgres@localhost -c "drop database dl03t_main" 
+
 
 make # vai listar as opções
 make ini_all pg_db=dl03t_main
 # vai usar dl02s_main para FDW
 make idnew_test pg_db=dl03t_main
-make codec_type_prepare
-make load_license_tables
+make codec_type_prepare # (equivalente à make codec_type_prepare pg_dbingest=ingest99. Não depende de pg_db.)
+make load_license_tables # (equivalente à make load_license_tables pg_dbingest=ingest99. Não depende de pg_db.)
 
-cd /var/gits/_dg/preserv-BR/src
+
+pushd /var/gits/_dg/preserv-BR/src
 git pull # importante!
-sed -i 's/ingest1/ingest99/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml # Editar pg_db para ingest99 em [commomFirst.yaml](https://github.com/digital-guard/preserv-BR/blob/main/src/maketemplates/commomFirst.yaml)
+
+###############
+# NÃO EQUECER #
+sed -i 's/ingest1/ingest99/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
+###############
+
 make # vai listar as opções
 make all 
 cd ../data/
 ls  # vamos seguir a ordem alfabética
 ```
+
+## Preparo de pg_dbingest=ingest[0-9]{1,}
+```sh
+psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
+make ini_all pg_dbingest=ingest1
+make codec_type_prepare pg_dbingest=ingest1
+make load_license_tables pg_dbingest=ingest1
+
+pushd /var/gits/_dg/preserv-BR/src
+git pull # importante!
+
+###############
+# NÃO EQUECER #
+sed -i 's/ingest1/ingest<NUMERO_DA_INGEST>/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
+###############
+
+make # vai listar as opções
+make all 
+pushd /var/gits/_dg/preserv-BR/src/data/
+ls  # vamos seguir a ordem alfabética
+```
+
+
+
 
 ## Exemplo do pk42.01
 Verificando a situação no filesystem:
