@@ -7,7 +7,7 @@ Alguns detalhes:
 
 - Temporariamente, o `make ini_all` apenas cria `pg_db`. `pg_db` é inicializada de fato no target [idnew_test](https://github.com/digital-guard/preserv/blob/main/src/makefile#L269). Essa situação permanecerá até que a tabela jurisdiction seja obtida dos arquivos csv.
 
-- `dl03t_main` só precisa ser preparada apena uma vez.
+- `dl03t_main` precisa ser preparada apenas uma vez.
 
 - Para criar outras ingest, basicamente, usar make ini_all `pg_dbingest=ingestXX`. Por padrão, isso acaba sendo equivalente à `make ini_all pg_db=dl99t_main` `pg_dbingest=ingestXX`. Necessário dar drop em `dl99t_main`. `dl99t_main` é criada por padrão mas acaba não sendo utilizada.
 
