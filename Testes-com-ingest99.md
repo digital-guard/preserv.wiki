@@ -9,7 +9,7 @@ Alguns detalhes:
 
 - `dl03t_main` precisa ser preparada apenas uma vez.
 
-- Para criar outras ingest, basicamente, usar make ini_all `pg_dbingest=ingestXX`. Por padrão, isso acaba sendo equivalente à `make ini_all pg_db=dl99t_main` `pg_dbingest=ingestXX`. Necessário dar drop em `dl99t_main`. `dl99t_main` é criada por padrão mas acaba não sendo utilizada.
+- Para criar outras _ingest_, basicamente, usar `make ini_all pg_dbingest=ingestXX`. Por padrão, isso acaba sendo equivalente à `make ini_all pg_db=dl99t_main` `pg_dbingest=ingestXX`. Necessário dar drop em `dl99t_main`. `dl99t_main` é criada por padrão mas acaba não sendo utilizada.
 
 ## Preparo de pg_db=dl03t_main e pg_dbingest=ingest99
 ```sh
