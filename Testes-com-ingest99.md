@@ -56,10 +56,10 @@ ls  # vamos seguir a ordem alfabética
 ?? só vai funcionar na ingest99 ou roda com outras??
 
 ## Preparo conforme pg_dbingest
-Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest1`: 
+Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest42`: 
 ```sh
 psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
-make ini_all pg_dbingest=ingest1
+make ini_all pg_dbingest=ingest42
 make codec_type_prepare pg_dbingest=ingest1
 make load_license_tables pg_dbingest=ingest1
 
@@ -68,7 +68,7 @@ git pull # importante!
 
 ###############
 # NÃO EQUECER #
-sed -i 's/ingest1/ingest<NUMERO_DA_INGEST_DEFAULT>/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
+sed -i 's/ingest1/ingest42/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
 ###############
 
 make # vai listar as opções
@@ -76,8 +76,8 @@ make all
 pushd /var/gits/_dg/preserv-BR/src/data/
 ls  # vamos seguir a ordem alfabética
 ```
-
-?? só vai funcionar na INGEST_DEFAULT ou roda com outras??
+Se em commomFirst.yaml a chave `pg_db` estiver com valor diferente da _ingest_ que está querendo usar, informar a _ingest_ ao executar um target.
+Por exemplo, se em commomFirst.yaml `pg_db: ingest1` e se quer usar `ingest42` (e não foi utilizado o comando _sed_ acima), executar um target com `make target pg_db=ingest42`.
 
 ## Exemplo do pk42.01
 Verificando a situação no filesystem:
@@ -102,4 +102,41 @@ make all_joins # se existir a necessidade.
 
 ## Publicação
 
-??
+Executar o target [publicating_geojsons](https://github.com/digital-guard/preserv/blob/main/src/makefile#L109):
+
+```
+publicating_geojsons: #id=id isolabel=isolabel_ext nmfolder=folder nmview=name`
+	`mkdir -m777 -p $(pg_io)/$(nmfolder)`
+	`psql $(pg_uringest) -c "DROP VIEW IF EXISTS $(nmview); SELECT ingest.publicating_geojsons($(id),'$(isolabel)','$(pg_io)/$(nmfolder)');"`
+	`psql $(pg_uringest) -c "CREATE VIEW $(nmview) AS SELECT * FROM  geohash_GeomsMosaic_jinfo( (SELECT feature_distrib from ingest.donated_packcomponent WHERE id=$(id)), '{\"density_km2\":\"val\"}'::jsonb, (SELECT geom FROM ingest.fdw_foreign_jurisdiction_geom where isolabel_ext='$(isolabel)'));"`
+	`psql $(pg_uringest) -c "SELECT write_geojsonb_features('$(nmview)','$(pg_io)/$(nmfolder)/geohahes.geojson', 't1.geom', 'ghs,info->>''val'' AS val, info->>''lghs'' AS lghs, info->>''val_density_km2'' AS val_density_km2', NULL, NULL, 2, 5);"
+```
+
+Por exemplo,
+```
+make publicating_geojsons id=2 isolabel='BR-MG-BeloHorizonte' nmfolder=BH nmview=teste2022gBH
+```
+gera os arquivos publicaveis no diretório `/tmp/pg_io/BH` a partir da view `teste2022gBH` criada com os dados obtidos do `id=2` de `ingest.donated_PackComponent`.
+
+Após, mover para os arquivos para local apropriado. No exemplo, foram gerados arquivos do layer geoaddress de Belo Horizonte. Depois de movidos a estrutura de diretórios resultante foi:
+
+```
+├── preservCutGeo-BR2021
+│   ├── data
+│   │   ├── MG
+│   │   │   └── BeloHorizonte
+│   │   │       ├── _pk0008.01
+│   │   │       │   ├── geoaddress
+│   │   │       │   │   ├── geohahes.geojson
+│   │   │       │   │   ├── pts_7h2.geojson
+│   │   │       │   │   ├── pts_7h2w.geojson
+│   │   │       │   │   ├── pts_7h2z27.geojson
+│   │   │       │   │   ├── pts_7h2z2.geojson
+│   │   │       │   │   └── pts_7h2z30.geojson
+│   │   │       │   └── README.md
+│   │   │       └── README.md
+│   │   └── README.md
+```
+
+
+
