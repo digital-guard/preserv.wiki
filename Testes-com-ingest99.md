@@ -117,7 +117,7 @@ publicating_geojsons: #id=id isolabel=isolabel_ext nmfolder=folder nmview=name`
 
 Por exemplo,
 ```
-make publicating_geojsons id=2 isolabel='BR-MG-BeloHorizonte' nmfolder=BH nmview=teste2022gBH
+make publicating_geojsons pg_dbingest=ingestXX id=2 isolabel='BR-MG-BeloHorizonte' nmfolder=BH nmview=teste2022gBH
 ```
 gera os arquivos publicaveis no diretório `/tmp/pg_io/BH` a partir da view `teste2022gBH` criada com os dados obtidos do `id=2` de `ingest.donated_PackComponent`.
 
