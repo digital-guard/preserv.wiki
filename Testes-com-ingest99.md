@@ -40,7 +40,6 @@ make idnew_test pg_db=dl03t_main
 make codec_type_prepare # (equivalente à make codec_type_prepare pg_dbingest=ingest99. Não depende de pg_db.)
 make load_license_tables # (equivalente à make load_license_tables pg_dbingest=ingest99. Não depende de pg_db.)
 
-
 pushd /var/gits/_dg/preserv-BR/src
 git pull # importante!
 
@@ -54,6 +53,7 @@ make all
 cd ../data/
 ls  # vamos seguir a ordem alfabética
 ```
+?? só vai funcionar na ingest99 ou roda com outras??
 
 ## Preparo conforme pg_dbingest
 Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest1`: 
