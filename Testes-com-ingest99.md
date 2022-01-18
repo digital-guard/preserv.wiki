@@ -103,6 +103,8 @@ make all_joins # se existir a necessidade.
 
 ## Publicação
 
+Ver pacotes principais em [preserv/issues/48](https://github.com/digital-guard/preserv/issues/48).
+
 Executar o target [publicating_geojsons](https://github.com/digital-guard/preserv/blob/main/src/makefile#L109):
 
 ```
