@@ -56,10 +56,10 @@ ls  # vamos seguir a ordem alfabética
 ?? só vai funcionar na ingest99 ou roda com outras??
 
 ## Preparo conforme pg_dbingest
-Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest42`: 
+Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest1`: 
 ```sh
 psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
-make ini_all pg_dbingest=ingest42
+make ini_all pg_dbingest=ingest1
 make codec_type_prepare pg_dbingest=ingest1
 make load_license_tables pg_dbingest=ingest1
 
@@ -68,7 +68,8 @@ git pull # importante!
 
 ###############
 # NÃO EQUECER #
-sed -i 's/ingest1/ingest42/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
+# Não é necessário quando for ingest1, se essa for a base default em commomFirst.yaml.
+#sed -i 's/ingest1/ingest1/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
 ###############
 
 make # vai listar as opções
