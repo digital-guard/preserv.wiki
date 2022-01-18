@@ -55,7 +55,8 @@ cd ../data/
 ls  # vamos seguir a ordem alfabética
 ```
 
-## Preparo de pg_dbingest=ingest[0-9]{1,}
+## Preparo conforme pg_dbingest
+Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest1`: 
 ```sh
 psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
 make ini_all pg_dbingest=ingest1
@@ -67,7 +68,7 @@ git pull # importante!
 
 ###############
 # NÃO EQUECER #
-sed -i 's/ingest1/ingest<NUMERO_DA_INGEST>/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
+sed -i 's/ingest1/ingest<NUMERO_DA_INGEST_DEFAULT>/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
 ###############
 
 make # vai listar as opções
@@ -76,8 +77,7 @@ pushd /var/gits/_dg/preserv-BR/src/data/
 ls  # vamos seguir a ordem alfabética
 ```
 
-
-
+?? só vai funcionar na INGEST_DEFAULT ou roda com outras??
 
 ## Exemplo do pk42.01
 Verificando a situação no filesystem:
@@ -98,5 +98,4 @@ make me
 # .. responder senhas ENTERs etc.
 make all_layers
 make all_joins # se existir a necessidade.
-```
 ```
