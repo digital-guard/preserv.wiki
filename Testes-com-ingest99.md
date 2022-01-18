@@ -99,3 +99,7 @@ make me
 make all_layers
 make all_joins # se existir a necessidade.
 ```
+
+## Publicação
+
+??
