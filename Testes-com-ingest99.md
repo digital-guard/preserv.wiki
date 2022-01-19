@@ -19,9 +19,11 @@ git clone https://github.com/AddressForAll/pg_pubLib-v1.git
 popd
 
 pushd /var/gits/_dg/
-rm -rf preserv{,-BR}
+rm -rf preserv{,-BR,-CO,-PE}
 git clone https://github.com/digital-guard/preserv.git
 git clone https://github.com/digital-guard/preserv-BR.git
+git clone https://github.com/digital-guard/preserv-CO.git
+git clone https://github.com/digital-guard/preserv-PE.git
 
 pushd preserv/src
 make fix_permissions # vai solicitar sudor
