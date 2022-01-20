@@ -55,7 +55,7 @@ make all
 cd ../data/
 ls  # vamos seguir a ordem alfabética
 ```
-?? só vai funcionar na ingest99 ou roda com outras??
+
 
 ## Preparo conforme pg_dbingest
 Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest1`: 
