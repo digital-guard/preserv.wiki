@@ -1,7 +1,7 @@
 Os testes podem ser realizados no servidor ou na sua maquina local.
 
 Alguns detalhes:
-- Por padrão, `make ini_all` é equivalente à `make ini_all pg_db=dl99t_main pg_dbingest=ingest99`
+- Por padrão, em [preserv/src](https://github.com/digital-guard/preserv/tree/main/src), executar `make ini_all` é equivalente à `make ini_all pg_db=dl99t_main pg_dbingest=ingest99`
 
 - Defido à hardcoding, [está definido](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) que qualquer base `ingest[0-9]{1,}` depende da `dl03t_main`. Logo, essa base deve existir.
 
