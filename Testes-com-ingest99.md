@@ -50,6 +50,7 @@ git pull # importante!
 sed -i 's/ingest1/ingest99/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
 ###############
 
+
 make # vai listar as opções
 make all 
 cd ../data/
