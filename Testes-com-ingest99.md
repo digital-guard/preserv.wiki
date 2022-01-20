@@ -3,7 +3,7 @@ Os testes podem ser realizados no servidor ou na sua maquina local.
 Alguns detalhes:
 - Por padrão, em [preserv/src](https://github.com/digital-guard/preserv/tree/main/src), executar `make ini_all` é equivalente à `make ini_all pg_db=dl99t_main pg_dbingest=ingest99`
 
-- Defido à hardcoding, [está definido](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) que qualquer base `ingest[0-9]{1,}` depende da `dl03t_main`. Logo, essa base deve existir.
+- Devido à hardcoding, [está definido](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) que qualquer base `ingest[0-9]{1,}` depende da `dl03t_main`. Logo, essa base deve existir.
 
 - Temporariamente, o `make ini_all` apenas cria `pg_db`. `pg_db` é inicializada de fato no target [idnew_test](https://github.com/digital-guard/preserv/blob/main/src/makefile#L269). Essa situação permanecerá até que a tabela jurisdiction seja obtida dos arquivos csv.
 
