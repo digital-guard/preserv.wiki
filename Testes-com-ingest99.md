@@ -1,96 +1,64 @@
 Os testes podem ser realizados no servidor ou na sua maquina local.
 
 Alguns detalhes:
-- Por padrão, em [preserv/src](https://github.com/digital-guard/preserv/tree/main/src), executar `make ini_all` é equivalente à `make ini_all pg_db=dl99t_main pg_dbingest=ingest99`
 
-- Devido à hardcoding, [está definido](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) que qualquer base `ingest[0-9]{1,}` depende da `dl03t_main`. Logo, essa base deve existir.
+- Devido à hardcoding, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl03t_main`.
 
-- Temporariamente, o `make ini_all` apenas cria `pg_db`. `pg_db` é inicializada de fato no target [idnew_test](https://github.com/digital-guard/preserv/blob/main/src/makefile#L269). Essa situação permanecerá até que a tabela jurisdiction seja obtida dos arquivos csv.
-
-- `dl03t_main` precisa ser preparada apenas uma vez.
-
-- Para criar outras _ingest_, basicamente, usar `make ini_all pg_dbingest=ingestXX`. Por padrão, isso acaba sendo equivalente à `make ini_all pg_db=dl99t_main pg_dbingest=ingestXX`. Necessário dar drop em `dl99t_main` antes de executar o target. `dl99t_main` é criada por padrão mas acaba não sendo utilizada. Notar que `dl99t_main` não é inicializada, se não for executado o target [idnew_test](https://github.com/digital-guard/preserv/blob/main/src/makefile#L269). Mais detalhes, a seguir.
-
-## Preparo de pg_db=dl03t_main e pg_dbingest=ingest99
+## Preparo de base dl
 ```sh
-pushd /var/gits/_a4a/
-rm -rf pg_pubLib-v1
-git clone https://github.com/AddressForAll/pg_pubLib-v1.git
-popd
+pushd /var/gits/_a4a/pg_pubLib-v1
+git pull
 
-pushd /var/gits/_dg/
-rm -rf preserv{,-BR,-CO,-PE}
-git clone https://github.com/digital-guard/preserv.git
-git clone https://github.com/digital-guard/preserv-BR.git
-git clone https://github.com/digital-guard/preserv-CO.git
-git clone https://github.com/digital-guard/preserv-PE.git
+pushd /var/gits/_dg/preserv
+git pull
 
-pushd preserv/src
 make fix_permissions # vai solicitar sudor
 
-psql postgres://postgres@localhost -c "\l" | grep 99
-psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
-psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS ingest99"
-
-psql postgres://postgres@localhost -c "drop database dl03t_main" 
-
-
 make # vai listar as opções
-make ini_all pg_db=dl03t_main
-# vai usar dl02s_main para FDW
-make idnew_test pg_db=dl03t_main
-make codec_type_prepare # (equivalente à make codec_type_prepare pg_dbingest=ingest99. Não depende de pg_db.)
-make load_license_tables # (equivalente à make load_license_tables pg_dbingest=ingest99. Não depende de pg_db.)
 
-pushd /var/gits/_dg/preserv-BR/src
-git pull # importante!
-
-###############
-# NÃO EQUECER #
-sed -i 's/ingest1/ingest99/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
-###############
-
-
-make # vai listar as opções
-make all 
-cd ../data/
-ls  # vamos seguir a ordem alfabética
+make ini_datalake pg_datalake=dl42t_main
 ```
 
-
-## Preparo conforme pg_dbingest
-Procedimento válido para todos  os ingests, ou seja, regex `pg_dbingest=ingest[0-9]{1,2}`. A seguir exemplo  com `ingest1`: 
+## Preparo de base ingest
 ```sh
-psql postgres://postgres@localhost -c "DROP DATABASE IF EXISTS dl99t_main"
-make ini_all pg_dbingest=ingest1
-make codec_type_prepare pg_dbingest=ingest1
-make load_license_tables pg_dbingest=ingest1
+pushd /var/gits/_a4a/pg_pubLib-v1
+git pull
 
-pushd /var/gits/_dg/preserv-BR/src
-git pull # importante!
+pushd /var/gits/_dg/preserv
+git pull
 
-###############
-# NÃO EQUECER #
-# Não é necessário quando for ingest1, se essa for a base default em commomFirst.yaml.
-#sed -i 's/ingest1/ingest1/g' /var/gits/_dg/preserv-BR/src/maketemplates/commomFirst.yaml
-###############
+make fix_permissions # vai solicitar sudor
 
 make # vai listar as opções
-make all 
-pushd /var/gits/_dg/preserv-BR/src/data/
-ls  # vamos seguir a ordem alfabética
+
+make ini_ingest pg_db=ingest42
 ```
-Se em commomFirst.yaml a chave `pg_db` estiver com valor diferente da _ingest_ que está querendo usar, informar a _ingest_ ao executar um target.
-Por exemplo, se em commomFirst.yaml `pg_db: ingest1` e se quer usar `ingest42` (e não foi utilizado o comando _sed_ acima), executar um target com `make target pg_db=ingest42`.
+
+
+## Preparo do processo de ingestão
+```sh
+
+pushd /var/gits/_dg/preserv-BR/src
+git pull
+
+make # vai listar as opções
+make all
+
+pushd /var/gits/_dg/preserv-BR/src/data/
+
+ls  # vamos seguir a ordem alfabética
+
+```
 
 ## Exemplo do pk42.01
 Verificando a situação no filesystem:
 ```sh
-cd /var/gits/_dg/preserv-BR/data/
+
+pushd /var/gits/_dg/preserv-BR/data/
 ls AC/RioBranco/_pk0042.01/
 grep "^42" donor.csv
 grep ",42,1" donatedPack.csv
-cd  AC/RioBranco/_pk0042.01/
+pushd  AC/RioBranco/_pk0042.01/
 more sha256sum.txt
 grep file  make_conf.yaml
 # ... até aqui foi só conferir se batem IDs, hashes e títulos
@@ -98,7 +66,7 @@ grep file  make_conf.yaml
 more make_conf
 # detectamos problemas por ser antigo: falta licença, faltam file sizes, etc.
 
-make me
+make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX para uma ingest diferente. Idem para qualquer target em preserv-BR
 # .. responder senhas ENTERs etc.
 make all_layers
 make all_joins # se existir a necessidade.
@@ -128,21 +96,18 @@ Após, mover para os arquivos para local apropriado. No exemplo, foram gerados a
 
 ```
 ├── preservCutGeo-BR2021
-│   ├── data
-│   │   ├── MG
-│   │   │   └── BeloHorizonte
-│   │   │       ├── _pk0008.01
-│   │   │       │   ├── geoaddress
-│   │   │       │   │   ├── geohahes.geojson
-│   │   │       │   │   ├── pts_7h2.geojson
-│   │   │       │   │   ├── pts_7h2w.geojson
-│   │   │       │   │   ├── pts_7h2z27.geojson
-│   │   │       │   │   ├── pts_7h2z2.geojson
-│   │   │       │   │   └── pts_7h2z30.geojson
-│   │   │       │   └── README.md
-│   │   │       └── README.md
-│   │   └── README.md
+│   ├── data
+│   │   ├── MG
+│   │   │   └── BeloHorizonte
+│   │   │       ├── _pk0008.01
+│   │   │       │   ├── geoaddress
+│   │   │       │   │   ├── geohahes.geojson
+│   │   │       │   │   ├── pts_7h2.geojson
+│   │   │       │   │   ├── pts_7h2w.geojson
+│   │   │       │   │   ├── pts_7h2z27.geojson
+│   │   │       │   │   ├── pts_7h2z2.geojson
+│   │   │       │   │   └── pts_7h2z30.geojson
+│   │   │       │   └── README.md
+│   │   │       └── README.md
+│   │   └── README.md
 ```
-
-
-
