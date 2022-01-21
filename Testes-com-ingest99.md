@@ -78,9 +78,9 @@ Executar o target [publicating_geojsons](https://github.com/digital-guard/preser
 
 Por exemplo,
 ```
-make publicating_geojsons pg_db=ingestXX id=2 isolabel='BR-MG-BeloHorizonte' nmfolder=BH nmview=teste2022gBH
+make publicating_geojsons pg_db=ingestXX id=2 isolabel='BR-MG-BeloHorizonte' nmfolder=BH nmview=teste2022gBH pretty_opt=3
 ```
-gera os arquivos publicáveis no diretório `/tmp/pg_io/BH` a partir da view `teste2022gBH` criada com os dados obtidos do `id=2` de `ingest.donated_PackComponent` na base `pg_db=ingestXX`.
+gera os arquivos publicáveis no diretório `/tmp/pg_io/BH` a partir da view `teste2022gBH` criada com os dados obtidos do `id=2` de `ingest.donated_PackComponent` na base `pg_db=ingestXX`. A opção `pretty_opt=3` gera um mosaico sem espaços e quebra de linha, ver função [jsonb_pretty_lines](https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pubLib03-json.sql#L166).
 
 Após, mover para os arquivos para local apropriado. No exemplo, foram gerados arquivos do layer geoaddress de Belo Horizonte. Depois de movidos a estrutura de diretórios resultante foi:
 
