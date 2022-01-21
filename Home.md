@@ -1,4 +1,4 @@
-Welcome to the preserv wiki!
+Lembrar de rever a [[Documentação]]
 
 ----
 * Guia do make_conf, https://github.com/digital-guard/preserv/blob/main/docs/pt/man-makeConf.md
