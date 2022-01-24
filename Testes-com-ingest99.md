@@ -101,3 +101,31 @@ Após, mover para os arquivos para local apropriado. No exemplo, foram gerados a
 │   │   │       └── README.md
 │   │   └── README.md
 ```
+
+## Licenças
+
+Executar o target `make insert_license` utiliza os dados de [ppKrauss/licenses](https://github.com/ppKrauss/licenses) para gerar no respectivo _make_conf.yaml_ o seguinte, por exemplo:
+```
+license_evidences:
+    definition: [ODbL-1.0, odbl, http://www.opendefinition.org/licenses/odc-odbl]
+```
+onde `definition:` equivale a `[name, family, url]` conforme discutido em https://github.com/digital-guard/preserv/issues/32
+
+Manualmente, inserir `file` e `uri_evidency`, conforme discutido em https://github.com/digital-guard/preserv/issues/19:
+
+```
+    file: f0cbf591bda09880dc27cdbfcf4ee45189eb1e2c3742800c066f0b5576d81744.zip
+    uri_evidency: http://web.archive.org/web/20211012105347/https://www.openstreetmap.org/copyright
+```
+
+onde `file` indica o _sha256_ do arquivo compactado contendo as evidencias e `uri_evidency` indica o _sha256.eml_ ou _archive.org/url_ como discutido aqui https://github.com/digital-guard/preserv/issues/32#issuecomment-998347112.
+
+Resultando em:
+```
+license_evidences:
+    definition: [ODbL-1.0, odbl, http://www.opendefinition.org/licenses/odc-odbl]
+    file: f0cbf591bda09880dc27cdbfcf4ee45189eb1e2c3742800c066f0b5576d81744.zip
+    uri_evidency: http://web.archive.org/web/20211012105347/https://www.openstreetmap.org/copyright
+```
+
+Exemplo utilizado em https://github.com/digital-guard/preserv-CO/blob/main/data/_pk0004.01/make_conf.yaml
