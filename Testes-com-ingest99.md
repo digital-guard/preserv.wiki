@@ -102,6 +102,8 @@ Após, mover para os arquivos para local apropriado. No exemplo, foram gerados a
 │   │   └── README.md
 ```
 
+Para visualizar informações de dados ingeridos: `SELECT * FROM ingest.vw07info_packcomponent;`
+
 ## Licenças
 
 Executar o target `make insert_license` utiliza os dados de [digital-guard/licenses](http://git.digital-guard.org/licenses) para gerar no respectivo _make_conf.yaml_ o seguinte, por exemplo:
