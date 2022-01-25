@@ -104,7 +104,7 @@ Após, mover para os arquivos para local apropriado. No exemplo, foram gerados a
 
 ## Licenças
 
-Executar o target `make insert_license` utiliza os dados de [ppKrauss/licenses](https://github.com/ppKrauss/licenses) para gerar no respectivo _make_conf.yaml_ o seguinte, por exemplo:
+Executar o target `make insert_license` utiliza os dados de [digital-guard/licenses](http://git.digital-guard.org/licenses) para gerar no respectivo _make_conf.yaml_ o seguinte, por exemplo:
 ```
 license_evidences:
     definition: [ODbL-1.0, odbl, http://www.opendefinition.org/licenses/odc-odbl]
