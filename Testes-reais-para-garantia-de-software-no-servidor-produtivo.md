@@ -30,7 +30,7 @@ git pull
 make # vai listar as opções
 make all # copia makefile inicial em todas as pastas de dodos
 
-pushd /var/gits/_dg/preserv-BR/src/data/
+pushd /var/gits/_dg/preserv-BR/data/
 
 ls  # vamos seguir a ordem alfabética
 
