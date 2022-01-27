@@ -10,6 +10,7 @@ git pull
 pushd /var/gits/_dg/preserv
 git pull
 
+cd src
 make fix_permissions # vai solicitar sudor
 
 make # vai listar as opções
