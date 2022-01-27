@@ -25,7 +25,7 @@ make ini_datalake pg_datalake=dl42t_main
 pushd /var/gits/_a4a/pg_pubLib-v1
 git pull
 
-pushd /var/gits/_dg/preserv
+pushd /var/gits/_dg/preserv/src
 git pull
 
 make fix_permissions # vai solicitar sudor
