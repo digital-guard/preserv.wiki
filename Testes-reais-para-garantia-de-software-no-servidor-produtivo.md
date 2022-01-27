@@ -1,9 +1,10 @@
 A seguir [testes de regressão](https://pt.stackoverflow.com/a/13795/4186).
 
 - Devido à hardcoding, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl03t_main`.
+- Vamos usar apenas a base **ingest1**, e não adulterar mais nada no servidor.
+- é possível trocar *ingest1* por outra com os devidos cuidados e parametrizações.
 
-## Preparo de base dl
-DL42 hipotética de ilustração.. CUIDADO.
+## Preparo do ambiente e da base
 
 ```sh
 pushd /var/gits/_a4a/pg_pubLib-v1
@@ -17,7 +18,7 @@ make fix_permissions # vai solicitar sudor
 
 make # vai listar as opções
 
-make ini_datalake pg_datalake=dl42t_main
+make ini_datalake pg_datalake=ingest1?????
 ```
 
 ## Preparo de base ingest
