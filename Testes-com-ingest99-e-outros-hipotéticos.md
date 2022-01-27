@@ -3,6 +3,8 @@ Os testes podem ser realizados no servidor ou na sua maquina local.
 - Devido à hardcoding, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl03t_main`.
 
 ## Preparo de base dl
+DL42 hipotética de ilustração.. CUIDADO.
+
 ```sh
 pushd /var/gits/_a4a/pg_pubLib-v1
 git pull
