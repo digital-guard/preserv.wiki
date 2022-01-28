@@ -37,9 +37,10 @@ ls  # vamos seguir a ordem alfabética
 ```
 
 ## Exemplo do pk42.01
-Verificando a situação no filesystem:
-```sh
 
+Verificando a situação no filesystem:
+
+```sh
 pushd /var/gits/_dg/preserv-BR/data/
 ls AC/RioBranco/_pk0042.01/
 grep "^42" donor.csv
@@ -49,10 +50,11 @@ more sha256sum.txt
 grep file  make_conf.yaml
 # ... até aqui foi só conferir se batem IDs, hashes e títulos
 
-more make_conf
+more make_conf.yaml
 # detectamos problemas por ser antigo: falta licença, faltam file sizes, etc.
 
-make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX para uma ingest diferente. Idem para qualquer target em preserv-BR
+make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX para uma ingest diferente.
+        # Idem para qualquer target em preserv-BR
 # .. responder senhas ENTERs etc.
 make all_layers
 make all_joins # se existir a necessidade.
