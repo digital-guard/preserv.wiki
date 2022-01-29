@@ -1,4 +1,6 @@
-Os testes podem ser realizados no servidor ou na sua maquina local.
+Preferir esta outra página: [[Testes reais para garantia de software no servidor produtivo]].
+
+Os testes podem ser realizados no servidor ou na sua maquina local. 
 
 - Devido à hardcoding, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl03t_main`.
 
