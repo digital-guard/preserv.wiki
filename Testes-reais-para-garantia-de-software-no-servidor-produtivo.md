@@ -1,8 +1,8 @@
 A seguir [testes de regressão](https://pt.stackoverflow.com/a/13795/4186).
 
-- Devido à hardcoding, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl03t_main`.
-- Vamos usar apenas a base **ingest1**, e não adulterar mais nada no servidor.
-- é possível trocar *ingest1* por outra com os devidos cuidados e parametrizações.
+- Devido à _hardcoding_, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl03t_main`.
+- Vamos usar apenas a base `ingest1`, e não adulterar mais nada no servidor.
+- É possível trocar `ingest1` por outra com os devidos cuidados e parametrizações.
 
 ## Preparo do ambiente e da base
 
@@ -28,7 +28,7 @@ pushd /var/gits/_dg/preserv-BR/src
 git pull
 
 make # vai listar as opções
-make all # copia makefile inicial em todas as pastas de dodos
+make all # copia makefile inicial em todas as pastas de dados
 
 pushd /var/gits/_dg/preserv-BR/data/
 
