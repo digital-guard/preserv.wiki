@@ -80,7 +80,7 @@ id_profile_params,hcode_distribution_parameters,hcode_signature_parameters,comme
 obsoletos (id_profile_params=1 é considerado o valor default, caso id_profile_params não seja informado no layer), assim é necessário encontrar novo valor default. Para buscar parâmetros para distribuição, após a ingestão do _layer_ utilizar algo como:
 ```
 UPDATE ingest.donated_packcomponent
-SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_heuristic": 3, "p_threshold": 650, "p_threshold_sum": 13500}', TRUE)`
+SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_heuristic": 3, "p_threshold": 650, "p_threshold_sum": 13500}', TRUE)
 WHERE packvers_id = 7600000701101;
 ```
 
