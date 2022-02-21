@@ -13,13 +13,4 @@ Propriedade que variam conforme os layers:
   * dim0 = pontos = não precisa de soma de métrica
   * dim1= linhas = tem soma de métrica km  
   * dim2 = polígonos = tem soma de km2, e densidade_km2
-
-Atualmente, mosaico apresenta:
-* ghs: geohash
-* val: quantidade de itens no ghs
-* lghs: comprimento do ghs
-* size: tamanho dos itens no ghs. se forem linhas é km, se forem areas é km2
-* bytes: soma da quantidade de bytes dos itens (SUM(length(St_asGeoJson(geom)))
-* area_km2: area do ghs
-* val_density_km2: densidade do ghs
-
+* size_unitDensity
