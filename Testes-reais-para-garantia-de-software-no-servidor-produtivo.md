@@ -134,3 +134,9 @@ license_evidences:
 ```
 
 Exemplo utilizado em https://github.com/digital-guard/preserv-CO/blob/main/data/_pk0004.01/make_conf.yaml
+
+
+## Atualizar tabelas de optim (atualmente em `dl03t_main`):
+Se donatedPack.csv ou donor.csv (em qualquer jurisdição) forem alterados, é necessário atualizar as tabelas do schema optim. Para isso, utilizar:
+pushd /var/gits/_dg/preserv/src
+make load_optim_csv pg_datalake=dl03t_main
