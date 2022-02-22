@@ -142,3 +142,4 @@ Se donatedPack.csv ou donor.csv (em qualquer jurisdição) forem alterados, é n
 pushd /var/gits/_dg/preserv/src
 make load_optim_csv pg_datalake=dl03t_main
 ```
+Notar que se as restrições das tabelas não forem respeitadas o carregamento ou atualização dos dados não acontece. Retornando erro.
