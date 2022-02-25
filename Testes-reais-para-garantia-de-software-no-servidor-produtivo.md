@@ -69,9 +69,9 @@ Executar `make publicating_geojsons_<nome_do_layer>`
 Por exemplo: `make publicating_geojsons_via` gera os arquivos publicáveis no diretório `/var/gits/_dg/preservCutGeo-BR2021/data/AC/RioBranco/_pk0042.01/via/` a partir de view criada com os dados obtidos do processo de ingestão do `layer via` na base `ingest1`. A opção `pretty_opt=3` gera um mosaico sem espaços e quebra de linha, ver função [jsonb_pretty_lines](https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pubLib03-json.sql#L166).
 
 
-Bytes passaram a ser utilizados para balanceamento.[hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) fornece a lista de parametros.
+Bytes passaram a ser utilizados para balanceamento. [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) fornece a lista de parametros.
 
-`id_profile_params: 1` é considerado o valor default para layer `geoaddress` e `id_profile_params: 5` é o valor default para os demais layers. Para buscar novos parametros para `hcode_distribution_parameters para distribuição, após a ingestão do _layer_ utilizar algo como:
+`id_profile_params: 1` é considerado o valor default para layer `geoaddress` e `id_profile_params: 5` é o valor default para os demais layers. Para buscar novos parametros para `hcode_distribution_parameters` para distribuição, após a ingestão do _layer_ utilizar algo como:
 ```
 make change_parameters_nsvia    pg_db=ingest99 threshold=2000000
 ```
