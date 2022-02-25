@@ -71,11 +71,21 @@ Por exemplo: `make publicating_geojsons_via` gera os arquivos publicáveis no di
 
 Bytes passaram a ser utilizados para balanceamento. [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) fornece a lista de parametros.
 
-`id_profile_params: 1` é considerado o valor default para layer `geoaddress` e `id_profile_params: 5` é o valor default para os demais layers. Para buscar novos parametros para `hcode_distribution_parameters` para distribuição, após a ingestão do _layer_ utilizar algo como:
+`id_profile_params: 1` é considerado o valor default para layer `geoaddress` e `id_profile_params: 5` é o valor default para os demais layers. Para buscar novos parametros para `hcode_distribution_parameters` para distribuição, após a ingestão do _layer_, foi implementado o target:
+
+`change_parameters_<nome do layer>`
+
+ Esse target altera os parâmetros em `lineage`, executa a publicação (no respectivo CutGeo, em /var/gits/_dg) e, no final, executa o `target audit-geojsons_<nome do layer>`
+
+Exemplos de uso:
 ```
 make change_parameters_nsvia    pg_db=ingest99 threshold=2000000
+make change_parameters_block threshold_sum=1500000 threshold=150000 pg_db=ingest99
+make change_parameters_block heuristic=3 threshold_sum=1500000 threshold=150000 pg_db=ingest99
+make change_parameters_block threshold_sum=1500000 threshold=150000 (sem `pg_db`, se quiser usar a base de dados default da respectiva jurisdição.)
 ```
-ou utilizar o sql
+
+Se optar por fazer de forma mais manual, utilizar:
 
 ```
 UPDATE ingest.donated_packcomponent
