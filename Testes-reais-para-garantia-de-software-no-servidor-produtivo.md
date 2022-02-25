@@ -66,7 +66,7 @@ Ver pacotes principais em [preserv/issues/48](https://github.com/digital-guard/p
 
 Executar `make publicating_geojsons_<nome_do_layer>`
 
-Por exemplo: `make publicating_geojsons_via` gera os arquivos publicáveis no diretório `/tmp/sandbox/_pkBR421_001/BR/data/AC/RioBranco/_pk0042.01/via/` a partir de view criada com os dados obtidos do processo de ingestão do `layer via` na base `ingest1`. A opção `pretty_opt=3` gera um mosaico sem espaços e quebra de linha, ver função [jsonb_pretty_lines](https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pubLib03-json.sql#L166).
+Por exemplo: `make publicating_geojsons_via` gera os arquivos publicáveis no diretório `/var/gits/_dg/preservCutGeo-BR2021/data/AC/RioBranco/_pk0042.01/via/` a partir de view criada com os dados obtidos do processo de ingestão do `layer via` na base `ingest1`. A opção `pretty_opt=3` gera um mosaico sem espaços e quebra de linha, ver função [jsonb_pretty_lines](https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pubLib03-json.sql#L166).
 
 
 Bytes passaram a ser utilizados para balanceamento.
