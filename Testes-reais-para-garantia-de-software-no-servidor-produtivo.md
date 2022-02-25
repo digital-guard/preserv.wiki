@@ -69,21 +69,19 @@ Executar `make publicating_geojsons_<nome_do_layer>`
 Por exemplo: `make publicating_geojsons_via` gera os arquivos publicáveis no diretório `/var/gits/_dg/preservCutGeo-BR2021/data/AC/RioBranco/_pk0042.01/via/` a partir de view criada com os dados obtidos do processo de ingestão do `layer via` na base `ingest1`. A opção `pretty_opt=3` gera um mosaico sem espaços e quebra de linha, ver função [jsonb_pretty_lines](https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pubLib03-json.sql#L166).
 
 
-Bytes passaram a ser utilizados para balanceamento.
-Isso tornou os 3 valores atuais em [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv)
+Bytes passaram a ser utilizados para balanceamento.[hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) fornece a lista de parametros.
+
+`id_profile_params: 1` é considerado o valor default para layer `geoaddress` e `id_profile_params: 5` é o valor default para os demais layers. Para buscar novos parametros para `hcode_distribution_parameters para distribuição, após a ingestão do _layer_ utilizar algo como:
 ```
-id_profile_params,hcode_distribution_parameters,hcode_signature_parameters,comments
-1,p_heuristic:3;p_threshold:750;p_threshold_sum:8000,p_percentile:0.75;p_heuristic:1,'default'
-2,p_heuristic:3;p_threshold:650;p_threshold_sum:10000,p_percentile:0.75;p_heuristic:1,'BR/_pk0004.01'
-3,p_heuristic:3;p_threshold:650;p_threshold_sum:13500,p_percentile:0.75;p_heuristic:1,'BR/_pk0022.01'
+make change_parameters_nsvia    pg_db=ingest99 threshold=2000000
 ```
-obsoletos (id_profile_params=1 é considerado o valor default, caso id_profile_params não seja informado no layer), assim é necessário encontrar novo valor default. Para buscar parâmetros para distribuição, após a ingestão do _layer_ utilizar algo como:
+ou utilizar o sql
+
 ```
 UPDATE ingest.donated_packcomponent
 SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_heuristic": 3, "p_threshold": 650, "p_threshold_sum": 13500}', TRUE)
 WHERE packvers_id = 7600000701101;
 ```
-
 `packvers_id` pode ser obtido de `SELECT * FROM ingest.donated_packcomponent;`
 
 Após o `update` executar novamente o target de publicação. Se os novos parâmetros não produziram uma distribuição sem '*', tentar outros parâmetros e executar o target novamente.
