@@ -90,9 +90,9 @@ Se optar por fazer de forma mais manual, utilizar:
 ```
 UPDATE ingest.donated_packcomponent
 SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_heuristic": 3, "p_threshold": 650, "p_threshold_sum": 13500}', TRUE)
-WHERE packvers_id = 7600000701101;
+WHERE id = 11;
 ```
-`packvers_id` pode ser obtido de `SELECT * FROM ingest.donated_packcomponent;`
+`id` pode ser obtido de `SELECT * FROM ingest.donated_packcomponent;`
 
 Após o `update` executar novamente o target de publicação. Se os novos parâmetros não produziram uma distribuição sem '*', tentar outros parâmetros e executar o target novamente.
 
