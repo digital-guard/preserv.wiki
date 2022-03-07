@@ -79,10 +79,9 @@ Bytes passaram a ser utilizados para balanceamento. [hcode_parameters.csv](https
 
 Exemplos de uso:
 ```
-make change_parameters_nsvia    pg_db=ingest99 threshold=2000000
-make change_parameters_block threshold_sum=1500000 threshold=150000 pg_db=ingest99
-make change_parameters_block heuristic=3 threshold_sum=1500000 threshold=150000 pg_db=ingest99
-make change_parameters_block threshold_sum=1500000 threshold=150000 (sem `pg_db`, se quiser usar a base de dados default da respectiva jurisdição.)
+make change_parameters_block threshold_sum=2097152 threshold=500000 pg_db=ingest99
+make change_parameters_block heuristic=3 threshold_sum=2097152 threshold=500000 pg_db=ingest99
+make change_parameters_block threshold_sum=2097152 threshold=500000 (sem `pg_db`, se quiser usar a base de dados default da respectiva jurisdição.)
 ```
 
 Se optar por fazer de forma mais manual, utilizar:
