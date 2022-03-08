@@ -64,46 +64,51 @@ make all_joins # se existir a necessidade.
 
 Ver pacotes principais em [preserv/issues/48](https://github.com/digital-guard/preserv/issues/48).
 
+### Geração dos arquivos publicavéis
 Executar `make publicating_geojsons_<nome_do_layer>`
 
 Por exemplo: `make publicating_geojsons_via` gera os arquivos publicáveis no diretório `/var/gits/_dg/preservCutGeo-BR2021/data/AC/RioBranco/_pk0042.01/via/` a partir de view criada com os dados obtidos do processo de ingestão do `layer via` na base `ingest1`. A opção `pretty_opt=3` gera um mosaico sem espaços e quebra de linha, ver função [jsonb_pretty_lines](https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pubLib03-json.sql#L166).
 
-
+### Tabela de parâmetros
 Bytes passaram a ser utilizados para balanceamento. [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) fornece a lista de parametros.
 
-`id_profile_params: 1` é considerado o valor default para layer `geoaddress` e `id_profile_params: 5` é o valor default para os demais layers. Para buscar novos parametros para `hcode_distribution_parameters` para distribuição, após a ingestão do _layer_, foi implementado o target:
+* `id_profile_params: 1`: valor default para layers `geoaddress`;
+* `id_profile_params: 5`: valor default para os demais layers. 
 
-`change_parameters_<nome do layer>`
+### Busca de parâmetros
+Para buscar novos parametros para `hcode_distribution_parameters` para distribuição, após a ingestão do _layer_, duas opções 
 
- Esse target altera os parâmetros em `lineage`, executa a publicação (no respectivo CutGeo, em /var/gits/_dg) e, no final, executa o `target audit-geojsons_<nome do layer>`
+1. Target
 
-Exemplos de uso:
+   O target `change_parameters_<nome do layer>` altera os parâmetros em `lineage`, executa a publicação (no respectivo repositório CutGeo) e, no final, executa o `target audit-geojsons_<nome do layer>`
+
+   Exemplos de uso (é obrigatório informar as variáveis threshold_sum e threshold):
 ```
-make change_parameters_block threshold_sum=2097152 threshold=500000 pg_db=ingest99
-make change_parameters_block heuristic=3 threshold_sum=2097152 threshold=500000 pg_db=ingest99
-make change_parameters_block threshold_sum=2097152 threshold=500000 (sem `pg_db`, se quiser usar a base de dados default da respectiva jurisdição.)
+   make change_parameters_block threshold_sum=2097152 threshold=500000 pg_db=ingest99
+   make change_parameters_block heuristic=3 threshold_sum=2097152 threshold=500000 pg_db=ingest99
+   make change_parameters_block threshold_sum=2097152 threshold=500000 (sem `pg_db`, se quiser usar a base de dados default da respectiva jurisdição.)
 ```
 
-Se optar por fazer de forma mais manual, utilizar:
+2. Manual:
+
+   Para configurar os parâmetros, utilizar, por exemplo:
 
 ```
-UPDATE ingest.donated_packcomponent
-SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_heuristic": 3, "p_threshold": 650, "p_threshold_sum": 13500}', TRUE)
+   UPDATE ingest.donated_packcomponent
+   SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_heuristic": 3, "p_threshold": 650, "p_threshold_sum": 13500}', TRUE)
 WHERE id = 11;
 ```
-`id` pode ser obtido de `SELECT * FROM ingest.donated_packcomponent;`
+   O valor de `id` pode ser obtido por meio de `SELECT * FROM ingest.donated_packcomponent;`.
 
-Após o `update` executar novamente o target de publicação. Se os novos parâmetros não produziram uma distribuição sem '*', tentar outros parâmetros e executar o target novamente.
+   Após o `update` executar novamente o target de publicação. Se os novos parâmetros não produziram uma distribuição sem '*', tentar outros parâmetros, repedindo o processo.
 
+### Registrar parâmetros encontrados
 Depois de encontrar os parâmetros, registrá-los em [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) e informar no layer, como no exemplo:
 
 ```
   parcel:
         subtype: full
-        method: shp2sql
-        file: 1
-        sql_select: ['gid', 'nomelog AS via_name', 'endereco_n AS house_number']
-        orig_filename: rb_20201116/lotes
+        ...
         id_profile_params: 3
 ```
 Após registrar os novos parâmetros em [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) deve-se atualizar o banco de dados com:
@@ -113,6 +118,26 @@ pushd /var/gits/_dg/preserv/src
 make load_hcode_parameters
 popd
 ```
+### Subir arquivos para o repositório
+O pull dos arquivos gerados deve serfeito em branch diferente da main, para aguardar aprovação.
+
+### Copiar informações para DL03t_main
+Após realizar a busca de parâmetros, registrá-los e subir os arquivos para o repositório, o conteúdo da tabela `ingest.donated_packcomponent` deve ser copiado para a tabela `optim.donated_PackComponent_not_approved` em `DL03t_main`, utilizando:
+
+```
+pushd /var/gits/_dg/preserv/src
+make to_donated_packcomponent pg_db=ingestXX pg_datalake=dl03t_main
+```
+
+### Aprovação
+A aprovação se dá pela avaliação dos arquivos e merge com a branch main.
+No banco de dados, em `DL03t_main`, para mover os dados de `optim.donated_PackComponent_not_approved` para `optim.donated_PackComponent` utilizar:
+
+```
+pushd /var/gits/_dg/preserv/src
+make approved_donated_packcomponent id=ZZ pg_datalake=dl03t_main
+```
+A variável `id` pode ser obtida em `optim.donated_PackComponent_not_approved`.
 
 ## Licenças
 
