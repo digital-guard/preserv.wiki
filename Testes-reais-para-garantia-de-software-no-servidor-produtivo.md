@@ -137,7 +137,7 @@ No banco de dados, em `DL03t_main`, para mover os dados de `optim.donated_PackCo
 pushd /var/gits/_dg/preserv/src
 make approved_donated_packcomponent id=ZZ pg_datalake=dl03t_main
 ```
-A variável `id` pode ser obtida em `optim.donated_PackComponent_not_approved`.
+A variável `id` pode ser obtida em `SELECT * FROM optim.donated_PackComponent_not_approved;`.
 
 ## Licenças
 
