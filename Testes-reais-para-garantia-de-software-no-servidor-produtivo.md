@@ -100,7 +100,7 @@ WHERE id = 11;
 ```
    O valor de `id` pode ser obtido por meio de `SELECT * FROM ingest.donated_packcomponent;`.
 
-   Após o `update` executar novamente o target de publicação. Se os novos parâmetros não produziram uma distribuição sem '*', tentar outros parâmetros, repedindo o processo.
+   Após o `UPDATE` executar novamente o target de publicação. Se os novos parâmetros não produziram uma distribuição sem '*', tentar outros parâmetros, repedindo o processo.
 
 ### Registrar parâmetros encontrados
 Depois de encontrar os parâmetros, registrá-los em [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) e informar no layer, como no exemplo:
@@ -111,7 +111,7 @@ Depois de encontrar os parâmetros, registrá-los em [hcode_parameters.csv](http
         ...
         id_profile_params: 3
 ```
-Após registrar os novos parâmetros em [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) deve-se atualizar o banco de dados com:
+   Após registrar os novos parâmetros em [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) deve-se atualizar o banco de dados com:
 
 ```
 pushd /var/gits/_dg/preserv/src
