@@ -139,6 +139,16 @@ make approved_donated_packcomponent id=ZZ pg_datalake=dl03t_main
 ```
 A variável `id` pode ser obtida em `SELECT * FROM optim.donated_PackComponent_not_approved;`.
 
+### Publicação de páginas
+O target 
+
+`generate_pages pg_datalake=dl03t_main folder= isolabel=`
+
+gera em _folder_ as páginas referentes ao _isolabel_, utilizando os dados presentes em `optim.donated_PackComponent` em _pg_datalake_. Também é gerada uma _index.html_ onde a lista não ordenada possui os hiperlinks para todos os _isolabel_ em `optim.donated_PackComponent`.
+
+Se _folder_ não existir, é criado. _fix_permissions_ é utilizado para ajustar as permissões.
+ 
+
 ## Licenças
 
 Executar o target `make insert_license` utiliza os dados de [digital-guard/licenses](http://git.digital-guard.org/licenses) para gerar no respectivo _make_conf.yaml_ o seguinte, por exemplo:
