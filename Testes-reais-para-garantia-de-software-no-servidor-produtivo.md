@@ -76,17 +76,15 @@ Bytes passaram a ser utilizados para balanceamento. [hcode_parameters.csv](https
 * `id_profile_params: 5`: valor default para os demais layers. 
 
 ### Busca de parâmetros
-Para buscar novos parametros para `hcode_distribution_parameters` para distribuição, após a ingestão do _layer_, duas opções 
+Se for necessário, para buscar novos parametros para `hcode_distribution_parameters` para distribuição, após a ingestão do _layer_, duas opções:
 
 1. Target
 
    O target `change_parameters_<nome do layer>` altera os parâmetros em `lineage`, executa a publicação (no respectivo repositório CutGeo) e, no final, executa o `target audit-geojsons_<nome do layer>`
 
-   Exemplos de uso (é obrigatório informar as variáveis threshold_sum e threshold):
+   Exemplos de uso (é obrigatório informar as variáveis threshold_sum):
 ```
-   make change_parameters_block threshold_sum=2097152 threshold=500000 pg_db=ingest99
-   make change_parameters_block heuristic=3 threshold_sum=2097152 threshold=500000 pg_db=ingest99
-   make change_parameters_block threshold_sum=2097152 threshold=500000 (sem `pg_db`, se quiser usar a base de dados default da respectiva jurisdição.)
+   make change_parameters_block threshold_sum=3000000 pg_db=ingest99 (`pg_db` é opcional, se estiver usando abase de dados default da respectiva jurisdição.)
 ```
 
 2. Manual:
@@ -95,12 +93,12 @@ Para buscar novos parametros para `hcode_distribution_parameters` para distribui
 
 ```
    UPDATE ingest.donated_packcomponent
-   SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_heuristic": 3, "p_threshold": 650, "p_threshold_sum": 13500}', TRUE)
+   SET lineage = jsonb_set(lineage, '{hcode_distribution_parameters}', '{"p_threshold_sum": 13500}', TRUE)
 WHERE id = 11;
 ```
    O valor de `id` pode ser obtido por meio de `SELECT * FROM ingest.donated_packcomponent;`.
 
-   Após o `UPDATE` executar novamente o target de publicação. Se os novos parâmetros não produziram uma distribuição sem '*', tentar outros parâmetros, repedindo o processo.
+   Após o `UPDATE` executar novamente o target de publicação.
 
 ### Registrar parâmetros encontrados
 Depois de encontrar os parâmetros, registrá-los em [hcode_parameters.csv](https://github.com/digital-guard/preserv/blob/main/data/hcode_parameters.csv) e informar no layer, como no exemplo:
@@ -118,6 +116,7 @@ pushd /var/gits/_dg/preserv/src
 make load_hcode_parameters
 popd
 ```
+
 ### Subir arquivos para o repositório
 O pull dos arquivos gerados deve serfeito em branch diferente da main, para aguardar aprovação.
 
