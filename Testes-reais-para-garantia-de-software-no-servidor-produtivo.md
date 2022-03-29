@@ -59,13 +59,13 @@ make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX p
 make all_layers
 make all_joins # se existir a necessidade.
 ```
-## Exemplo do pk0004.01
+## Exemplo do pk0004.01 (OpenStreetMap)
 
 ```sh
 pushd /var/gits/_dg/preserv-BR/data/_pk0004.01
 ls _pk0004.01/
-grep "^42" donor.csv
-grep ",42,1" donatedPack.csv
+grep "^" donor.csv
+grep ",4,1" donatedPack.csv
 pushd  _pk0004.01/
 more sha256sum.txt
 grep file  make_conf.yaml
@@ -76,7 +76,7 @@ more make_conf.yaml
 
 make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX para uma ingest diferente.
 
-make openstreetmap
+make openstreetmap # executar antes da ingestão, apenas uma vez.
 # .. responder senhas ENTERs etc.
 make all_layers
 
