@@ -59,7 +59,28 @@ make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX p
 make all_layers
 make all_joins # se existir a necessidade.
 ```
+## Exemplo do pk0004.01
 
+```sh
+pushd /var/gits/_dg/preserv-BR/data/_pk0004.01
+ls _pk0004.01/
+grep "^42" donor.csv
+grep ",42,1" donatedPack.csv
+pushd  _pk0004.01/
+more sha256sum.txt
+grep file  make_conf.yaml
+# ... até aqui foi só conferir se batem IDs, hashes e títulos
+
+more make_conf.yaml
+# detectamos problemas por ser antigo: falta licença, faltam file sizes, etc.
+
+make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX para uma ingest diferente.
+
+make openstreetmap
+# .. responder senhas ENTERs etc.
+make all_layers
+
+```
 ## Publicação
 
 Ver pacotes principais em [preserv/issues/48](https://github.com/digital-guard/preserv/issues/48).
