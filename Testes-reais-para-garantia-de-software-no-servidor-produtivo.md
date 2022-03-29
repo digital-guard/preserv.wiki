@@ -64,7 +64,7 @@ make all_joins # se existir a necessidade.
 ```sh
 pushd /var/gits/_dg/preserv-BR/data/_pk0004.01
 ls _pk0004.01/
-grep "^" donor.csv
+grep "^4," donor.csv
 grep ",4,1" donatedPack.csv
 pushd  _pk0004.01/
 more sha256sum.txt
