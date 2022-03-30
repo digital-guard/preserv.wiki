@@ -24,6 +24,8 @@ make ini_ingest pg_db=ingest1 # cria base ingest1
 ## Preparo do processo de ingestão
 ```sh
 
+make fix_permissions # vai solicitar sudor
+
 pushd /var/gits/_dg/preserv-BR/src
 git pull
 
@@ -41,6 +43,7 @@ ls  # vamos seguir a ordem alfabética
 Verificando a situação no filesystem:
 
 ```sh
+make fix_permissions # vai solicitar sudor
 pushd /var/gits/_dg/preserv-BR/data/
 ls AC/RioBranco/_pk0042.01/
 grep "^42" donor.csv
@@ -62,6 +65,8 @@ make all_joins # se existir a necessidade.
 ## Exemplo do pk0004.01 (OpenStreetMap)
 
 ```sh
+make fix_permissions # vai solicitar sudor
+
 pushd /var/gits/_dg/preserv-BR/data/_pk0004.01
 ls _pk0004.01/
 grep "^4," donor.csv
