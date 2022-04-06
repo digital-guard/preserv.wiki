@@ -130,6 +130,7 @@ gera em _folder_ as páginas referentes ao _isolabel_, utilizando os dados prese
 
 Se _folder_ não existir, é criado. _fix_permissions_ é utilizado para ajustar as permissões.
  
+Após gerar as páginas, movê-las para o addressforall.org/teste2.
 
 ## Licenças
 
