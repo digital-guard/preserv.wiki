@@ -122,6 +122,9 @@ make approved_donated_packcomponent id=ZZ pg_datalake=dl03t_main
 A variável `id` pode ser obtida em `SELECT * FROM optim.donated_PackComponent_not_approved;`.
 
 ### Publicação de páginas
+
+Já temos **documentação**, ver e organizar por exemplo [docs/pt/man-diversos seção de parâmetros](https://github.com/digital-guard/preserv/blob/main/docs/pt/man-diversos.md#par%C3%A2metros-de-publica%C3%A7%C3%A3o).
+
 O target 
 
 `generate_pages pg_datalake=dl03t_main folder= isolabel=`
