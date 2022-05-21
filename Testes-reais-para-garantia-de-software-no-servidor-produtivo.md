@@ -101,7 +101,7 @@ O `target audit-geojsons_<nome do layer>` exibe informações sobre os arquivos 
 Atualmente, apenas em casos excepcionais é necessário recorrer a [busca de parametros de distribuição](https://github.com/digital-guard/preserv/blob/main/docs/pt/man-diversos.md#par%C3%A2metros-de-publica%C3%A7%C3%A3o).
 
 ### Subir arquivos para o repositório
-O pull dos arquivos gerados deve serfeito em branch diferente da main, para aguardar aprovação.
+O pull dos arquivos gerados deve serfeito em branch diferente da main e exclusiva para o pacote de dados, para aguardar aprovação.
 
 ### Copiar informações para DL03t_main
 Após subir os arquivos para o repositório, o conteúdo da tabela `ingest.donated_packcomponent` deve ser copiado para a tabela `optim.donated_PackComponent_not_approved` em `DL03t_main`, utilizando:
