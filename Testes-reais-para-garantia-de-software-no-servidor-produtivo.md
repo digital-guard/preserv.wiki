@@ -127,9 +127,9 @@ Já temos **documentação**, ver e organizar por exemplo [docs/pt/man-diversos 
 
 O target 
 
-`generate_pages pg_datalake=dl03t_main folder= isolabel=`
+`generate_pages pg_datalake=dl03t_main folder= isolabel= pk=`
 
-gera em _folder_ as páginas referentes ao _isolabel_, utilizando os dados presentes em `optim.donated_PackComponent` em _pg_datalake_. Também é gerada uma _index.html_ onde a lista não ordenada possui os hiperlinks para todos os _isolabel_ em `optim.donated_PackComponent`.
+gera em _folder_ as páginas referentes ao _isolabel_ e ao _pk_ (exemplo: _pk0042.01), utilizando os dados presentes em `optim.donated_PackComponent` em _pg_datalake_. Também é gerada uma _index.html_ onde a lista não ordenada possui os hiperlinks para todos os _isolabel_ em `optim.donated_PackComponent`.
 
 Se _folder_ não existir, é criado. _fix_permissions_ é utilizado para ajustar as permissões.
  
