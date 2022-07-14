@@ -385,6 +385,7 @@ Drop em tabelas:
 DROP TABLE jco;
 DROP TABLE jco_geom;
 ```
+### Problemas no OpenStreetMap
 
 Cidades que aparentemente não possuem relação no OpenStreetMap:
 
