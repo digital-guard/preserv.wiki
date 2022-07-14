@@ -389,6 +389,7 @@ DROP TABLE jco_geom;
 
 Cidades que aparentemente não possuem relação no OpenStreetMap:
 
+### Nas relações
 * San Pablo de Borbur: https://www.wikidata.org/wiki/Q1575910
 * Muzo: https://www.wikidata.org/wiki/Q1431785
 * Maripí: https://www.wikidata.org/wiki/Q1574705
@@ -402,3 +403,67 @@ Cidade com duas relações no OpenStreetMap:
   * https://www.openstreetmap.org/relation/11371698
   * https://www.openstreetmap.org/relation/11374887
 
+### Sem divipola
+
+```
+          name           |  osm_id  
+-------------------------+----------
+ González                |  4060699
+ Ataco                   |  4047308
+ Pasto                   | 11323562
+ Villagarzón             |  4060575
+ Cacahual                | 11378726
+ Colombia                |  4047593
+ Uribe                   |  7229667
+ Puerto Guzmán           |  4060568
+ Florencia               |  4079004
+ Sevilla                 |  4046960
+ Roncesvalles            |  4047301
+ Timbiquí                |  4046719
+ Jamundí                 |  4046923
+ Dagua                   |  4046886
+ La Cumbre               |  5794061
+ Nuquí                   |  4061117
+ La Celia                |  4079109
+ Cajicá                  | 11889894
+ Cota                    |  7296967
+ Quimbaya                |  4047009
+ Pereira                 |  1343043
+ Facatativá              | 10688524
+ Sasaima                 | 10688523
+ La Vega                 | 10688130
+ El Rosal                |  9175595
+ Subachoque.             | 11889093
+ Chía                    | 10687625
+ Carmen de Apicala       |  4047171
+ Suarez                  |  4047422
+ La Calera               |  8347238
+ Sopó                    | 10688529
+ Suesca                  | 11909704
+ Ubaté                   | 10688527
+ Guasca                  | 10688528
+ Gachetá                 | 10688525
+ Nemocón                 | 11909823
+ Machetá                 | 10688531
+ Lenguazaque             | 10688530
+ Sogamoso                |  4840466
+ Paime                   |  1305052
+ Villagómez              | 13436740
+ Pacho                   | 11888630
+ Supatá                  | 10688131
+ Belén de Umbría         |  4079108
+ Cáchira                 | 11893921
+ La Esperanza            | 11893926
+ Caucasia                |  3947350
+ El Copey                |  4060664
+ Turbaná                 |  2460383
+ Santa Catalina          |  4062807
+ Norosí                  |  2463270
+ Coveñas                 |  2460349
+ La Jagua de Ibirico     | 11891528
+ Becerril                |  2721167
+ Agustín Codazzi         | 11890103
+ Bogotá Distrito Capital |  1387968
+(56 rows)
+```
+```
