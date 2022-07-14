@@ -392,6 +392,10 @@ DROP TABLE jco_geom;
 ### Problemas no OpenStreetMap
 
 ### Nas relações
+
+Areas em litigio:
+* https://www.openstreetmap.org/relation/1554330
+
 Cidades que aparentemente não possuem relação no OpenStreetMap:
 * San Pablo de Borbur: https://www.wikidata.org/wiki/Q1575910
 * Muzo: https://www.wikidata.org/wiki/Q1431785
