@@ -387,9 +387,8 @@ DROP TABLE jco_geom;
 ```
 ### Problemas no OpenStreetMap
 
-Cidades que aparentemente não possuem relação no OpenStreetMap:
-
 ### Nas relações
+Cidades que aparentemente não possuem relação no OpenStreetMap:
 * San Pablo de Borbur: https://www.wikidata.org/wiki/Q1575910
 * Muzo: https://www.wikidata.org/wiki/Q1431785
 * Maripí: https://www.wikidata.org/wiki/Q1574705
