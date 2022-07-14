@@ -117,9 +117,13 @@ pg_dump -t optim.jurisdiction      postgres://postgres@localhost/dl03t_main > du
 
 ## Caso Colombia:
 
-Baseado na versão 2 do pacote https://github.com/digital-guard/preserv-CO/tree/main/data/_pk0004.01#2022-07-12.
+Baseado em:
+* versão 2 do pacote https://github.com/digital-guard/preserv-CO/tree/main/data/_pk0004.01#2022-07-12
+* https://es.wikipedia.org/wiki/%C3%81reas_no_municipalizadas_de_Colombia
+* https://es.wikipedia.org/wiki/Municipios_de_Colombia
+* https://es.wikipedia.org/wiki/Anexo:Municipios_de_Amazonas_(Colombia)
 
-Criação de tabela com os dados dos _admin_level_ apropriados, após determinar quais eram os poligonos de interesse:
+Criação de tabela com os dados dos _admin_level_ apropriados, após determinar quais eram os polígonos de interesse. Notar que admin_level=7 se referem a areas não municipalizadas e que estão sendo tratadas como municipios:
 
 ```
 DROP TABLE co_geom;
