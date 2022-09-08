@@ -11,11 +11,13 @@ files:
     file: d9cddc63f7782d250fc80f0572b9fb884ee7ec1911e19deea4381a4ad5d0a172.zip
     name: Bairros
     comments: Comentários sobre o arquivo, se houver.
+    size: 1234
   -
     p:    2
     file: 47910adcd297a9ba875d89dacc91bc6b2a37d6eab4910964253e117c1484b4c5.zip
     name: Logradouros
     comments: Comentários sobre o arquivo, se houver.
+    size: 1234
 
 layers:
 
@@ -32,11 +34,11 @@ layers:
      -
       name: numnovo
       standard: house_number
-      comments: comentários, se houver.
+      comment: comentários, se houver.
     other_fields:
      -
       name: cod_log
-      comments: Identificador, usado para join.
+      comment: Identificador, usado para join.
 
   address:
     subtype: cmpl
@@ -51,11 +53,11 @@ layers:
      -
       name: Logradouro
       standard: via_name
-      comments: comentários, se houver.
+      comment: comentários, se houver.
     other_fields:
      -
       name: cod_log
-      comments: Identificador, usado para join.
+      comment: Identificador, usado para join.
 
 comments: Comentários gerais, se houver.
 
@@ -67,13 +69,13 @@ other_files:
     file: pg_div_municipio.zip
     name: pg_div_municipio
     format: shp
-    comments: Arquivo com a divisa territorial de guarulhos e vizinhos.
+    comment: Arquivo com a divisa territorial de guarulhos e vizinhos.
   -
     p: 5 
     file: pg_cartografia_ct_vias.zip
     name: pg_cartografia_ct_vias
     format: shp
-    comments: Arquivo com as vias sem nome do logradouro. Possui mais geometrias que o arquivo importado.
+    comment: Arquivo com as vias sem nome do logradouro. Possui mais geometrias que o arquivo importado.
 
 to-do: 
   - E necessario buscar via_name do arquivo geoaddress no arquivo via, atraves do campo 'cod_log'.
