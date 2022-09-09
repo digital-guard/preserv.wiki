@@ -158,7 +158,7 @@ Exemplo utilizado em https://github.com/digital-guard/preserv-CO/blob/main/data/
 pushd /var/gits/_dg/preserv-BR/src
 make all
 pushd /var/gits/_dg/preserv-BR/data/AC/RioBranco/_pk0042.01
-make readme pd_db=ingestXX
+make readme pg_db=ingestXX
 popd
 popd
 ```
