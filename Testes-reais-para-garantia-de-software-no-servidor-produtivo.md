@@ -123,19 +123,6 @@ pushd /var/gits/_dg/preserv/src
 make approved_donated_packcomponent id=ZZ pg_datalake=dl03t_main
 ```
 
-### Publicação de páginas
-
-Já temos **documentação**, ver e organizar por exemplo [docs/pt/man-diversos seção de parâmetros](https://github.com/digital-guard/preserv/blob/main/docs/pt/man-diversos.md#par%C3%A2metros-de-publica%C3%A7%C3%A3o).
-
-Para gerar em _folder_ as páginas referentes ao _isolabel_ e ao _pk_ (exemplo: _pk0042.01), utilizando os dados presentes em `optim.donated_PackComponent` em _pg_datalake_. Também é gerada uma _index.html_ onde a lista não ordenada possui os hiperlinks para todos os _isolabel_ em `optim.donated_PackComponent`.
-
-```sh
-pushd /var/gits/_dg/preserv/src
-make generate_pages pg_datalake=dl03t_main folder= isolabel= pk=
-```
-Após geradas, disponibilizá-las no site.
-
-
 ## Licenças
 
 Executar o target `make insert_license` utiliza os dados de [digital-guard/licenses](http://git.digital-guard.org/licenses) para gerar no respectivo _make_conf.yaml_ o seguinte, por exemplo:
@@ -163,3 +150,27 @@ license_evidences:
 ```
 
 Exemplo utilizado em https://github.com/digital-guard/preserv-CO/blob/main/data/_pk0004.01/make_conf.yaml
+
+
+## Gerar README.md
+
+```sh
+pushd /var/gits/_dg/preserv-BR/src
+make all
+pushd /var/gits/_dg/preserv-BR/data/AC/RioBranco/_pk0042.01
+make readme pd_db=ingestXX
+popd
+popd
+```
+
+## Publicação de páginas
+
+Já temos **documentação**, ver e organizar por exemplo [docs/pt/man-diversos seção de parâmetros](https://github.com/digital-guard/preserv/blob/main/docs/pt/man-diversos.md#par%C3%A2metros-de-publica%C3%A7%C3%A3o).
+
+Para gerar em _folder_ as páginas referentes ao _isolabel_ e ao _pk_ (exemplo: _pk0042.01), utilizando os dados presentes em `optim.donated_PackComponent` em _pg_datalake_. Também é gerada uma _index.html_ onde a lista não ordenada possui os hiperlinks para todos os _isolabel_ em `optim.donated_PackComponent`.
+
+```sh
+pushd /var/gits/_dg/preserv/src
+make generate_pages pg_datalake=dl03t_main folder= isolabel= pk=
+```
+Após geradas, disponibilizá-las no site.
