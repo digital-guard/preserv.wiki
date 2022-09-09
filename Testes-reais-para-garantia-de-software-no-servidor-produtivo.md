@@ -30,7 +30,7 @@ pushd /var/gits/_dg/preserv-BR/src
 git pull
 
 make # vai listar as opções
-make all # copia makefile inicial em todas as pastas de dados
+make all # copia makefile inicial em todos pacotes de dados
 
 pushd /var/gits/_dg/preserv-BR/data/
 
@@ -81,6 +81,11 @@ more make_conf.yaml
 
 make me # para a ingest indicada em commomFirst.yaml ou make me pg_db=ingestXX para uma ingest diferente.
 
+# caso falte file sizes:
+make wget_files orig=/tmp/pg_io/tmpfolder
+make insert_size orig=/tmp/pg_io/tmpfolder
+rm -rf /tmp/pg_io/tmpfolder
+
 make openstreetmap # executar antes da ingestão, apenas uma vez.
 # .. responder senhas ENTERs etc.
 make all_layers
@@ -88,52 +93,48 @@ make all_layers
 ```
 ## Publicação
 
-Ver pacotes principais em [preserv/issues/48](https://github.com/digital-guard/preserv/issues/48).
-
 ### Geração dos arquivos publicavéis
 
-Executar `make publicating_geojsons_<nome_do_layer>`
+```sh
+make publicating_geojsons_<nome_do_layer> # exemplo: make publicating_geojsons_via` gera os arquivos em `/var/gits/_dg/preservCutGeo-BR2021/data/AC/RioBranco/_pk0042.01/via/`
 
-Por exemplo: `make publicating_geojsons_via` gera os arquivos publicáveis no diretório `/var/gits/_dg/preservCutGeo-BR2021/data/AC/RioBranco/_pk0042.01/via/` a partir de view criada com os dados obtidos do processo de ingestão do `layer via` na base `ingest1`.
-
-O `target audit-geojsons_<nome do layer>` exibe informações sobre os arquivos gerados.
-
+make target audit-geojsons_<nome do layer> # exibe informações sobre os arquivos gerados.
+```
 Atualmente, apenas em casos excepcionais é necessário recorrer a [busca de parametros de distribuição](https://github.com/digital-guard/preserv/blob/main/docs/pt/man-diversos.md#par%C3%A2metros-de-publica%C3%A7%C3%A3o).
 
 ### Subir arquivos para o repositório
-O pull dos arquivos gerados deve serfeito em branch diferente da main e exclusiva para o pacote de dados, para aguardar aprovação.
+O `pull` dos arquivos gerados deve ser feito em _branch_ diferente da _main_ e exclusiva para o pacote de dados, para aguardar aprovação.
 
 ### Copiar informações para DL03t_main
-Após subir os arquivos para o repositório, o conteúdo da tabela `ingest.donated_packcomponent` deve ser copiado para a tabela `optim.donated_PackComponent_not_approved` em `DL03t_main`, utilizando:
+Copiar o conteúdo da tabela `ingest.donated_packcomponent` para `optim.donated_PackComponent_not_approved` em `DL03t_main`:
 
-```
+```sh
 pushd /var/gits/_dg/preserv/src
 make to_donated_packcomponent pg_db=ingestXX pg_datalake=dl03t_main
 ```
 
 ### Aprovação
-A aprovação se dá pela avaliação dos arquivos e merge com a branch main.
-No banco de dados, em `DL03t_main`, para mover os dados de `optim.donated_PackComponent_not_approved` para `optim.donated_PackComponent` utilizar:
+A aprovação se dá pela avaliação dos arquivos, _merge_ com a _branch_ _main_ e movendo os dados de `optim.donated_PackComponent_not_approved` para `optim.donated_PackComponent` em `DL03t_main`:
 
-```
+```sh
+# obter a variavel id
+psql postgres://postgres@localhost/dl03t_main <<< "SELECT * FROM optim.donated_PackComponent_not_approved;"
 pushd /var/gits/_dg/preserv/src
 make approved_donated_packcomponent id=ZZ pg_datalake=dl03t_main
 ```
-A variável `id` pode ser obtida em `SELECT * FROM optim.donated_PackComponent_not_approved;`.
 
 ### Publicação de páginas
 
 Já temos **documentação**, ver e organizar por exemplo [docs/pt/man-diversos seção de parâmetros](https://github.com/digital-guard/preserv/blob/main/docs/pt/man-diversos.md#par%C3%A2metros-de-publica%C3%A7%C3%A3o).
 
-O target 
+Para gerar em _folder_ as páginas referentes ao _isolabel_ e ao _pk_ (exemplo: _pk0042.01), utilizando os dados presentes em `optim.donated_PackComponent` em _pg_datalake_. Também é gerada uma _index.html_ onde a lista não ordenada possui os hiperlinks para todos os _isolabel_ em `optim.donated_PackComponent`.
 
-`generate_pages pg_datalake=dl03t_main folder= isolabel= pk=`
+```sh
+pushd /var/gits/_dg/preserv/src
+make generate_pages pg_datalake=dl03t_main folder= isolabel= pk=
+```
+Após geradas, disponibilizá-las no site.
 
-gera em _folder_ as páginas referentes ao _isolabel_ e ao _pk_ (exemplo: _pk0042.01), utilizando os dados presentes em `optim.donated_PackComponent` em _pg_datalake_. Também é gerada uma _index.html_ onde a lista não ordenada possui os hiperlinks para todos os _isolabel_ em `optim.donated_PackComponent`.
-
-Se _folder_ não existir, é criado. _fix_permissions_ é utilizado para ajustar as permissões.
- 
-Após gerar as páginas, movê-las para o addressforall.org/teste2.
 
 ## Licenças
 
