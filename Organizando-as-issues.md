@@ -14,8 +14,9 @@ Issues periféricas:
 
 ## Interface, decisões de projeto
 
-* https://github.com/AddressForAll/site-v2/issues/45
-* 
+* Decisão de auto-complete https://github.com/AddressForAll/site-v2/issues/45
+* Decisão de gráficos VEGA
+* Decisão de mapas OL
 
 ## Interface OSMcodes
 * https://github.com/osm-codes/CO_new/issues/16
