@@ -154,14 +154,8 @@ Exemplo utilizado em https://github.com/digital-guard/preserv-CO/blob/main/data/
 
 ## Gerar README.md
 
-```sh
-pushd /var/gits/_dg/preserv-BR/src
-make all
-pushd /var/gits/_dg/preserv-BR/data/AC/RioBranco/_pk0042.01
-make readme pg_db=ingestXX
-popd
-popd
-```
+Ver [docs/pt/new_readme.md](https://github.com/digital-guard/preserv/blob/main/docs/pt/new_readme.md) na seção _Como gerar_.
+
 
 ## Publicação de páginas
 
