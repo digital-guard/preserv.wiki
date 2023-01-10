@@ -8,6 +8,7 @@ COPY (
         n.nspname,
         c.relname,
         d.description
+
     FROM pg_class c
 
     LEFT JOIN pg_namespace n
@@ -20,7 +21,6 @@ COPY (
             objsubid = 0
 
     WHERE
-            -- c.relname = 'donor'
             n.nspname = 'optim' AND
             c.relkind IN ('r') --r = ordinary table, i = index, S = sequence, t = TOAST table, v = view, m = materialized view, c = composite type, f = foreign table, p = partitioned table, I = partitioned index
 
@@ -66,6 +66,7 @@ COPY (
         t.typname,
         r.contype,
         d.description
+
     FROM pg_class c
 
     LEFT JOIN pg_namespace n
