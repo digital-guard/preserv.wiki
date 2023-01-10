@@ -4,8 +4,6 @@
 psql postgres://postgres@localhost/dl03t_main << EOF
 COPY (
 
-COPY (
-
     SELECT
         n.nspname,
         c.relname,
@@ -27,8 +25,6 @@ COPY (
             c.relkind IN ('r') --r = ordinary table, i = index, S = sequence, t = TOAST table, v = view, m = materialized view, c = composite type, f = foreign table, p = partitioned table, I = partitioned index
 
     ORDER BY nspname, relname
-
-) TO '/tmp/pg_io/doc_table_optim.csv' CSV HEADER
 
 ) TO '/tmp/pg_io/doc_table_optim.csv' CSV HEADER
 ;
