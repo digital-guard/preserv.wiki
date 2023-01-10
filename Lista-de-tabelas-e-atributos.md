@@ -71,6 +71,7 @@ COPY (
     JOIN pg_namespace n
         ON
             c.relnamespace = n.oid
+
     JOIN pg_attribute a
         ON
             a.attrelid = c.oid
