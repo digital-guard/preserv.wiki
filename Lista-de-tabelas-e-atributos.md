@@ -10,7 +10,7 @@ COPY (
         d.description
     FROM pg_class c
 
-    JOIN pg_namespace n
+    LEFT JOIN pg_namespace n
         ON
             c.relnamespace = n.oid
 
@@ -68,15 +68,15 @@ COPY (
         d.description
     FROM pg_class c
 
-    JOIN pg_namespace n
+    LEFT JOIN pg_namespace n
         ON
             c.relnamespace = n.oid
 
-    JOIN pg_attribute a
+    LEFT JOIN pg_attribute a
         ON
             a.attrelid = c.oid
 
-    JOIN pg_type t
+    LEFT JOIN pg_type t
         ON
             a.atttypid = t.oid
 
