@@ -4,27 +4,31 @@
 psql postgres://postgres@localhost/dl03t_main << EOF
 COPY (
 
-SELECT
-    n.nspname,
-    c.relname,
-    d.description
-FROM pg_class c
+COPY (
 
-JOIN pg_namespace n
-    ON
-        c.relnamespace = n.oid
+    SELECT
+        n.nspname,
+        c.relname,
+        d.description
+    FROM pg_class c
 
-LEFT JOIN pg_description d
-    ON
-        c.oid = d.objoid AND
-        objsubid = 0
+    JOIN pg_namespace n
+        ON
+            c.relnamespace = n.oid
 
-WHERE
-        -- c.relname = 'donor'
-        n.nspname = 'optim' AND
-        c.relkind IN ('r') --r = ordinary table, i = index, S = sequence, t = TOAST table, v = view, m = materialized view, c = composite type, f = foreign table, p = partitioned table, I = partitioned index
+    LEFT JOIN pg_description d
+        ON
+            c.oid = d.objoid AND
+            objsubid = 0
 
-ORDER BY nspname, relname
+    WHERE
+            -- c.relname = 'donor'
+            n.nspname = 'optim' AND
+            c.relkind IN ('r') --r = ordinary table, i = index, S = sequence, t = TOAST table, v = view, m = materialized view, c = composite type, f = foreign table, p = partitioned table, I = partitioned index
+
+    ORDER BY nspname, relname
+
+) TO '/tmp/pg_io/doc_table_optim.csv' CSV HEADER
 
 ) TO '/tmp/pg_io/doc_table_optim.csv' CSV HEADER
 ;
@@ -52,7 +56,7 @@ optim,jurisdiction_geom,OpenStreetMap geometries for optim.jurisdiction.
 ```
 
 
-```sql
+```sh
 # Retorna lista de atributos das tabelas do schema optim.
 # Sobre pg_catalog ver https://www.postgresql.org/docs/15/catalogs.html
 
@@ -208,4 +212,3 @@ optim,jurisdiction_geom,isolabel_ext,text,,ISO 3166-1 alpha-2 code and name (cam
 optim,jurisdiction_geom,kx_ghs1_intersects,_text,,
 optim,jurisdiction_geom,kx_ghs2_intersects,_text,,
 ```
-
