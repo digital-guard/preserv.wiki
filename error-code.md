@@ -1,6 +1,6 @@
 **(Notice: Work in progress)**
 
-At the beginning of the process, the sequence of bits of an item is:
+The sequence of bits of an item indicating errors is as follows:
 
 `error_mask=0000000000000`
 
