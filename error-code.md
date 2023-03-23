@@ -4,7 +4,7 @@ The sequence of bits of an item indicating errors is as follows:
 
 `error_mask=0000000000000`
 
-From right to left, a bit equal to 1 represents:
+From right to left, a bit equal to 1 means:
 
 * Item does not intersect jurisdiction geometry; (not clear? Perhaps the better wording would be "Item is found outside the expected jurisdiction boundary;"
 * Item does not have valid geometry. For example, it is expected that a building be represented by a closed geometry, _i.e._ a polygon;
