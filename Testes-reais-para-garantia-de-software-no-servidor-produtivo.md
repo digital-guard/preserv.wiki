@@ -1,6 +1,6 @@
 A seguir [testes de regressão](https://pt.stackoverflow.com/a/13795/4186).
 
-- Devido à _hardcoding_, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl03t_main`.
+- Devido à _hardcoding_, qualquer base `ingest` [depende](https://github.com/digital-guard/preserv/blob/main/src/ingest-step1-ini.sql#L21) da `dl05s_main`.
 - Vamos usar apenas a base `ingest1`, e não adulterar mais nada no servidor.
 - É possível trocar `ingest1` por outra com os devidos cuidados e parametrizações.
 
@@ -137,6 +137,6 @@ Para gerar em _folder_ as páginas referentes ao _isolabel_ e ao _pk_ (exemplo: 
 
 ```sh
 pushd /var/gits/_dg/preserv/src
-make generate_pages pg_datalake=dl03t_main folder= isolabel= pk=
+make generate_pages pg_datalake=dl05s_main folder= isolabel= pk=
 ```
 Após geradas, disponibilizá-las no site.
