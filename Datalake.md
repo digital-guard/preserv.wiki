@@ -18,18 +18,16 @@ A seguir, passos para recriar a `dl05s_main` ou recriar `dl06t_main`. A `dl06t_m
 # git pull nos repositórios
 
 # parar o serviço
-pushd /var/gits/_a4a/WS/src/
+cd /var/gits/_a4a/WS/src/
 sudo docker-compose stop pgrestDL06
-popd
 
 # drop/create do db
-pushd /var/gits/_dg/preserv/src
+cd /var/gits/_dg/preserv/src
 make ini_datalake pg_datalake=dl06t_main
 
 # carregar ggeohash
-pushd /var/gits/_osmc/GGeohash/src
+cd /var/gits/_osmc/GGeohash/src
 make all pg_datalake=dl06t_main
-popd
 
 # carregar dump de jurisdiction (futuro: carregar de stable)
 psql postgres://postgres@localhost/dl06t_main -c"ALTER TABLE optim.jurisdiction DISABLE TRIGGER ALL;"
@@ -62,9 +60,8 @@ psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg
 psql postgres://postgres@localhost/dl06t_main < /var/gits/_dg/preserv/src/optim-step4-api.sql
 
 # subir o serviço
-pushd /var/gits/_a4a/WS/src/
+cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  pgrestDL06
-popd
 ```
 
 
