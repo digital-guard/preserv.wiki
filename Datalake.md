@@ -73,7 +73,7 @@ pg_dump --column-inserts --data-only -t optim.jurisdiction_eez                  
 pg_dump --column-inserts --data-only -t optim.jurisdiction_abbrev_ref            postgres://postgres@localhost/dl05s_main > pg_dump_jurisdiction_abbrev_ref.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_abbrev_option         postgres://postgres@localhost/dl05s_main > pg_dump_jurisdiction_abbrev_option.sql
 pg_dump --column-inserts --data-only -t optim.donated_packcomponent              postgres://postgres@localhost/dl05s_main > pg_dump_donated_packcomponent.sql
-pg_dump --column-inserts --data-only -t optim.donated_packcomponent_not_approved postgres://postgres@localhost/dl05s_main > pg_dump_optim.donated_packcomponent_not_approved.sql
+pg_dump --column-inserts --data-only -t optim.donated_packcomponent_not_approved postgres://postgres@localhost/dl05s_main > pg_dump_donated_packcomponent_not_approved.sql
 pg_dump --column-inserts --data-only -t optim.donated_packcomponent_cloudcontrol postgres://postgres@localhost/dl05s_main > pg_dump_donated_packcomponent_cloudcontrol.sql
 pg_dump --column-inserts --data-only -t osmc.coverage                            postgres://postgres@localhost/dl05s_main > pg_dump_coverage.sql
 ```
