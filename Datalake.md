@@ -30,7 +30,7 @@ pg_dump --column-inserts --data-only -t osmc.coverage                           
 
 # 02. parar o serviço
 cd /var/gits/_a4a/WS/src/
-sudo docker-compose stop pgrestDL05
+sudo docker-compose stop pgrestDL06
 
 # 03. drop/create do datalake
 cd /var/gits/_dg/preserv/src
@@ -90,6 +90,6 @@ psql postgres://postgres@localhost/dl06t_main < /var/gits/_dg/preserv/src/optim-
 
 # 13. subir o serviço
 cd /var/gits/_a4a/WS/src/
-sudo docker-compose  up -d  pgrestDL05
+sudo docker-compose  up -d  pgrestDL06
 
 ```
