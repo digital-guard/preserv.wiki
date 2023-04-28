@@ -1,17 +1,17 @@
-A `dl05s_main` é atualmente a base de dados em produção para todos os projetos.
+A `dl05s_main` é base de dados em produção para todos os projetos.
 
-## Correspondência entre domínios e base de dados:
+## Correspondência entre base de dados e domínios:
 
 - `dl03t_main`: https://old.osm.codes
 
-- `dl06t_main` (cópia de `dl05s_main`, para testes): https://test.osm.codes
+- `dl06t_main` (testes): https://test.osm.codes
 
 - `dl05s_main` (produção): https://osm.codes
 
 
-## Criando um DL nova, carregando dump de dados da DL05s_main
+## Passos para criar um DL
 
-A seguir, passos para recriar a `dl05s_main` ou recriar `dl06t_main`. A `dl06t_main` e uma base para fins de teste, pode ser destruída e recriada livremente.
+A seguir, passos para recriar `dl05s_main` ou `dl06t_main`. A `dl06t_main`, pode ser recriada livremente.
 
 
 ```sh
