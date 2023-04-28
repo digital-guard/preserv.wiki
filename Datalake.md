@@ -31,30 +31,30 @@ make all pg_datalake=dl06t_main
 
 # carregar dump de jurisdiction (futuro: carregar de stable)
 psql postgres://postgres@localhost/dl06t_main -c"ALTER TABLE optim.jurisdiction DISABLE TRIGGER ALL;"
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_jurisdiction-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction-06-04-23.sql
 psql postgres://postgres@localhost/dl06t_main -c"ALTER TABLE optim.jurisdiction ENABLE TRIGGER ALL;"
 
 # carregar tabelas de geometrias (futuro: carregar de stable)
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_jurisdiction_geom-06-04-23.sql
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_jurisdiction_eez-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_geom-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_eez-06-04-23.sql
 
 # carregar tabelas de abreviações (futuro: carregar de stable)
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_jurisdiction_abbrev_ref-06-04-23.sql
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_jurisdiction_abbrev_option-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_abbrev_ref-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_abbrev_option-06-04-23.sql
 
 # carregar tabela de coberturas
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_coverage-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_coverage-06-04-23.sql
 
 # carregar dados de donor e donatePack
 psql postgres://postgres@localhost/dl06t_main -c"SELECT optim.insert_donor_pack(t) FROM unnest(ARRAY['BO','BR','CL','CO','EC','PE','PY','SR','UY','VE']) t;"
 psql postgres://postgres@localhost/dl06t_main -c"SELECT optim.insert_codec_type();"
 
 # Carregar dados de componentes de pacotes (que já foram publicados e disponiveis para publicar)
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_donated_packcomponent-06-04-23.sql
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_donated_packcomponent_not_approved-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_donated_packcomponent-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_donated_packcomponent_not_approved-06-04-23.sql
 
 # Carregar links dos arquivos filtrados
-psql postgres://postgres@localhost/dl06t_main < /home/claiton/dump_dl05s_main/pg_dump_donated_packcomponent_cloudcontrol-06-04-23.sql
+psql postgres://postgres@localhost/dl06t_main < pg_dump_donated_packcomponent_cloudcontrol-06-04-23.sql
 
 # Drop/create. Para recriar view materializada, após carregar tabelas de jurisdições e abreviações
 psql postgres://postgres@localhost/dl06t_main < /var/gits/_dg/preserv/src/optim-step4-api.sql
