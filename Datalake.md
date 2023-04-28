@@ -11,7 +11,7 @@ A `dl05s_main` é base de dados em produção para todos os projetos.
 
 ## Passos para criar um DL
 
-A seguir, passos para recriar `dl05s_main` ou `dl06t_main`. A `dl06t_main`, pode ser recriada livremente.
+A seguir, como recriar `dl06t_main` (ou, se necessário, `dl05s_main`)
 
 
 ```sh
