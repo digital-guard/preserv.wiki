@@ -85,10 +85,15 @@ psql postgres://postgres@localhost/dl06t_main < pg_dump_donated_packcomponent_no
 # 11. Carregar links dos arquivos filtrados
 psql postgres://postgres@localhost/dl06t_main < pg_dump_donated_packcomponent_cloudcontrol.sql
 
-# 12. Recriar view materializada, após carregar tabelas de jurisdições e abreviações
+# 12. Carregar api osm-codes/WS
+psql postgres://postgres@localhost/dl06t_main < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
+psql postgres://postgres@localhost/dl06t_main < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
+psql postgres://postgres@localhost/dl06t_main < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
+
+# 13. Recriar view materializada, após carregar tabelas de jurisdições e abreviações
 psql postgres://postgres@localhost/dl06t_main < /var/gits/_dg/preserv/src/optim-step4-api.sql
 
-# 13. subir o serviço
+# 14. subir o serviço
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  pgrestDL06
 
