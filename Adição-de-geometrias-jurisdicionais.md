@@ -473,4 +473,286 @@ Cidade com duas relações no OpenStreetMap:
  Bogotá Distrito Capital |  1387968
 (56 rows)
 ```
+
+## Caso México:
+
+Rascunho do necessário para incluir geometrias mexicanas a partir de https://github.com/digital-guard/preserv-MX/tree/main/data/_pk0001.01
+
+```sql
+DROP TABLE mx_geom CASCADE;
+CREATE TABLE mx_geom AS
+    SELECT osm_id*-1 AS osm_id, tags, way AS geom
+    FROM jplanet_osm_polygon
+    WHERE tags->>'admin_level' IN ('6','4','2') OR osm_id*-1 IN (1376330)
+;
+
+DROP TABLE mx_jurisd CASCADE;
+CREATE TABLE mx_jurisd AS
+SELECT osm_id, jurisd_base_id, 0::int AS jurisd_local_id,parent_id,admin_level,name,parent_abbrev,abbrev,wikidata_id,lexlabel,isolabel_ext,name_en,isolevel
+FROM
+(
+    SELECT *
+    FROM
+    (
+        SELECT  a.osm_id,
+                484 AS jurisd_base_id,
+                114686::bigint AS parent_id,
+                (a.tags->>'admin_level')::smallint AS admin_level,
+                a.tags->>'name' AS name,
+                'MX' AS parent_abbrev,
+                a.tags->>'ref' AS abbrev,
+                (replace(a.tags->>'wikidata','Q',''))::bigint AS wikidata_id,
+                lib.name2lex(lower(a.tags->>'name'),true,true,true) AS lexlabel,
+                --a.tags->>'ref' ,, 'MX-' ,, lexname_to_unix(lib.name2lex(lower(a.tags->>'name'),true,true,true)) AS isolabel_ext,
+                a.tags->>'ISO3166-2'  AS isolabel_ext,
+                a.tags->>'name:en' AS name_en,
+                2 AS isolevel
+        FROM
+        (
+            SELECT *
+            FROM mx_geom
+            WHERE tags->>'admin_level'='4' AND tags->>'ISO3166-2' IS NOT NULL
+        ) a
+    ) b
+    UNION (SELECT 1376330,484,114686,4,'Ciudad de México','MX','CMX',1489,'ciudad.mexico','MX-CMX','Mexico City',2)
+) c
+;
+
+-- https://www.inegi.org.mx/rnm/index.php/catalog/654/variable/F6/V366?name=CVE_ENT
+UPDATE mx_jurisd SET jurisd_local_id = 1 WHERE osm_id = 2610002;
+UPDATE mx_jurisd SET jurisd_local_id = 2 WHERE osm_id = 2589601;
+UPDATE mx_jurisd SET jurisd_local_id = 3 WHERE osm_id = 2589611;
+UPDATE mx_jurisd SET jurisd_local_id = 4 WHERE osm_id = 2568834;
+UPDATE mx_jurisd SET jurisd_local_id = 5 WHERE osm_id = 1661524;
+UPDATE mx_jurisd SET jurisd_local_id = 6 WHERE osm_id = 2340912;
+UPDATE mx_jurisd SET jurisd_local_id = 7 WHERE osm_id = 2556679;
+UPDATE mx_jurisd SET jurisd_local_id = 8 WHERE osm_id = 1673425;
+UPDATE mx_jurisd SET jurisd_local_id = 9 WHERE osm_id = 1376330;
+UPDATE mx_jurisd SET jurisd_local_id = 10 WHERE osm_id = 2399740;
+UPDATE mx_jurisd SET jurisd_local_id = 11 WHERE osm_id = 2340909;
+UPDATE mx_jurisd SET jurisd_local_id = 12 WHERE osm_id = 2439316;
+UPDATE mx_jurisd SET jurisd_local_id = 13 WHERE osm_id = 1376490;
+UPDATE mx_jurisd SET jurisd_local_id = 14 WHERE osm_id = 2340910;
+UPDATE mx_jurisd SET jurisd_local_id = 15 WHERE osm_id = 1376489;
+UPDATE mx_jurisd SET jurisd_local_id = 16 WHERE osm_id = 2340636;
+UPDATE mx_jurisd SET jurisd_local_id = 17 WHERE osm_id = 1376332;
+UPDATE mx_jurisd SET jurisd_local_id = 18 WHERE osm_id = 7695827;
+UPDATE mx_jurisd SET jurisd_local_id = 19 WHERE osm_id = 1661523;
+UPDATE mx_jurisd SET jurisd_local_id = 20 WHERE osm_id = 2529822;
+UPDATE mx_jurisd SET jurisd_local_id = 21 WHERE osm_id = 1376491;
+UPDATE mx_jurisd SET jurisd_local_id = 22 WHERE osm_id = 2340903;
+UPDATE mx_jurisd SET jurisd_local_id = 23 WHERE osm_id = 2614434;
+UPDATE mx_jurisd SET jurisd_local_id = 24 WHERE osm_id = 4086617;
+UPDATE mx_jurisd SET jurisd_local_id = 25 WHERE osm_id = 2455086;
+UPDATE mx_jurisd SET jurisd_local_id = 26 WHERE osm_id = 1673426;
+UPDATE mx_jurisd SET jurisd_local_id = 27 WHERE osm_id = 2556680;
+UPDATE mx_jurisd SET jurisd_local_id = 28 WHERE osm_id = 2415518;
+UPDATE mx_jurisd SET jurisd_local_id = 29 WHERE osm_id = 1375274;
+UPDATE mx_jurisd SET jurisd_local_id = 30 WHERE osm_id = 2415761;
+UPDATE mx_jurisd SET jurisd_local_id = 31 WHERE osm_id = 2614435;
+UPDATE mx_jurisd SET jurisd_local_id = 32 WHERE osm_id = 2399704;
+
+CREATE or replace VIEW jmx_geom AS
+    SELECT  a.osm_id, a.tags->>'ISO3166-2'  AS isolabel_ext, a.geom
+    FROM mx_geom a
+    WHERE a.osm_id IN (SELECT osm_id FROM mx_jurisd)
+;
+
+DROP TABLE mx_jurisd6 cascade;
+CREATE TABLE mx_jurisd6 AS
+    SELECT  a.osm_id,
+            484 AS jurisd_base_id,
+            (a.tags->>'INEGI:MUNID')::int AS jurisd_local_id,
+            b.osm_id AS parent_id,
+            (a.tags->>'admin_level')::smallint AS admin_level,
+            -- https://www.wikidata.org/wiki/Q3888633
+            -- https://www.wikidata.org/wiki/Q10812443
+
+            -- https://www.wikidata.org/wiki/Q4407305
+            -- https://www.wikidata.org/wiki/Q3891704
+            (
+                CASE
+                    WHEN a.osm_id IN (5999810) THEN 'San Juan Mixtepec -Distrito 26-'
+                    WHEN a.osm_id IN (5999924) THEN 'San Pedro Mixtepec -Distrito 26-'
+                    WHEN a.osm_id IN (5999576) THEN 'Tezoatlán de Segura y Luna'
+                    ELSE a.tags->>'name'
+                END) AS name,
+            b.tags->>'ref' AS parent_abbrev,
+            NULL AS abbrev,
+            (replace(a.tags->>'wikidata','Q',''))::bigint AS wikidata_id,
+            lib.name2lex(lower((
+
+                CASE
+                    WHEN a.osm_id IN (5999810) THEN 'San Juan Mixtepec -Distrito 26-'
+                    WHEN a.osm_id IN (5999924) THEN 'San Pedro Mixtepec -Distrito 26-'
+                    WHEN a.osm_id IN (5999576) THEN 'Tezoatlán de Segura y Luna'
+                    ELSE a.tags->>'name'
+                END
+
+            )),true,true,true) AS lexlabel,
+            b.tags->>'ISO3166-2' || '-' || lexname_to_unix(lib.name2lex(lower((
+
+                CASE
+                    WHEN a.osm_id IN (5999810) THEN 'San Juan Mixtepec -Distrito 26-'
+                    WHEN a.osm_id IN (5999924) THEN 'San Pedro Mixtepec -Distrito 26-'
+                    WHEN a.osm_id IN (5999576) THEN 'Tezoatlán de Segura y Luna'
+                    ELSE a.tags->>'name'
+                END
+
+            )),true,true,true)) AS isolabel_ext,
+            a.tags->>'name:en' AS name_en,
+            3 AS isolevel
+    FROM
+    (
+        SELECT *
+        FROM mx_geom
+        WHERE tags->>'admin_level'='6' AND (tags->>'INEGI:MUNID' IS NOT NULL OR osm_id IN(13565922,13836805))
+              AND osm_id NOT IN (5605835,5605571,5606041,5605721,5606591,5605904,5605589,5606683,5605714,5605960,5606523,5605709,5605905,5606640,5606536,5606042)
+    ) a
+    LEFT JOIN
+    (
+        SELECT *
+        FROM mx_geom eg
+        WHERE osm_id IN (SELECT osm_id FROM mx_jurisd)
+    ) b
+    ON ST_Contains(b.geom,a.geom)
+;
+
+CREATE or replace VIEW jmx_geom6 AS
+    SELECT  a.osm_id, a.tags->>'ISO3166-2'  AS isolabel_ext, a.geom
+    FROM mx_geom a
+    WHERE a.osm_id IN (SELECT osm_id FROM mx_jurisd6)
+;
+
+DROP TABLE wikidata;
+CREATE TABLE wikidata (
+  jurisd bigint,
+  jurisd_id int,
+  osm_id bigint,
+  jurisdLabel text,
+  parent_id bigint
+);
+COPY wikidata(jurisd,jurisd_id,osm_id,jurisdLabel,parent_id) FROM '/home/claiton/query.csv' DELIMITER ',' CSV HEADER;
+
+-- PREFIX schema: <http://schema.org/>
+--
+-- SELECT ?jurisd ?jurisd_id ?osm_id ?jurisdLabel ?parent_id
+-- WHERE
+-- {
+--     {?jurisd wdt:P31 wd:Q1952852.} # mexico
+--     OPTIONAL { ?jurisd wdt:P402 ?osm_id. }
+--     OPTIONAL { ?jurisd wdt:P3801 ?jurisd_id. } #ibgegeocodico
+--     OPTIONAL { ?jurisd wdt:P131 ?parent_id. } #ibgegeocodico
+--     SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],es". }
+--
+--     #FILTER NOT EXISTS {?jurisd p:P1082/pq:P585 ?date2 . FILTER(?date2 > ?date)}
+-- }
+-- ORDER BY ?jurisd_id
+
+UPDATE mx_jurisd6 j
+SET parent_id = g.posm_id, parent_abbrev = g.pabbrev, isolabel_ext = g.pisolabel_ext || '-' || lexname_to_unix(lib.name2lex(lower(j.name),true,true,true))
+FROM
+(
+    SELECT w.*, j.osm_id AS posm_id, j.abbrev AS pabbrev, j.isolabel_ext AS pisolabel_ext
+    FROM wikidata w
+    LEFT JOIN mx_jurisd j
+    ON w.parent_id = j.wikidata_id
+) g
+WHERE g.osm_id = j.osm_id AND j.parent_id is null
+;
+
+-- atualiza wikidata_id usando https://wiki.openstreetmap.org/wiki/Key:INEGI:MUNID
+UPDATE mx_jurisd6 j
+SET wikidata_id = w.jurisd
+FROM wikidata w
+WHERE w.osm_id = j.osm_id AND j.wikidata_id is null
+;
+
+UPDATE mx_jurisd6 j
+SET wikidata_id = w.jurisd
+FROM wikidata w
+WHERE w.osm_id = j.osm_id AND j.wikidata_id is null
+;
+
+-- atualiza wikidata_id usando https://wiki.openstreetmap.org/wiki/Key:INEGI:MUNID
+UPDATE mx_jurisd6 j
+SET wikidata_id = w.jurisd
+FROM wikidata w
+WHERE j.jurisd_local_id = w.jurisd_id AND j.wikidata_id is null
+;
+
+UPDATE mx_jurisd6 j
+SET parent_id = g.osm_id, parent_abbrev = g.abbrev, isolabel_ext = g.isolabel_ext || '-' || lexname_to_unix(lib.name2lex(lower(j.name),true,true,true))
+FROM
+(
+    SELECT j.osm_id, g.abbrev, g.isolabel_ext
+    FROM mx_jurisd6 j
+    LEFT JOIN mx_jurisd g
+    ON g.jurisd_local_id = (substring(to_char(j.jurisd_local_id, '00000'),1,3))::int
+    WHERE j.parent_id is null
+) g
+WHERE g.osm_id = j.osm_id AND j.parent_id is null
+;
+
+
+DROP TABLE mx_jurisdall;
+CREATE TABLE mx_jurisdall AS
+SELECT * FROM mx_jurisd
+UNION
+SELECT * FROM mx_jurisd6
+;
+ -- 13836805 |            484 |                 |   1376332 |           6 | Hueyapan   | MOR           |        |    46436626 | hueyapan   | MX-MOR-Hueyapan   |         |        3
+ -- 13565922 |            484 |                 |   2568834 |           6 | Seybaplaya | CAM           |        |    61959987 | seybaplaya | MX-CAM-Seybaplaya |         |        3
+UPDATE mx_jurisdall SET jurisd_local_id = 17036 WHERE osm_id = 13836805;
+UPDATE mx_jurisdall SET jurisd_local_id =  04012 WHERE osm_id = 13565922;
+
+UPDATE mx_jurisdall SET wikidata_id = 2784782::bigint WHERE osm_id = 5606548;
+UPDATE mx_jurisdall SET wikidata_id = 2597467::bigint WHERE osm_id = 5570056;
+UPDATE mx_jurisdall SET wikidata_id = 3667765::bigint WHERE osm_id = 5999533;
+
+--   osm_id  | jurisd_base_id | jurisd_local_id | parent_id | admin_level |      name      | parent_abbrev | abbrev | wikidata_id |    lexlabel    |     isolabel_ext     | name_en | isolevel
+-- ----------+----------------+-----------------+-----------+-------------+----------------+---------------+--------+-------------+----------------+----------------------+---------+----------
+--  13006906 |            484 |           23005 |   2614434 |           6 | Puerto Morelos | ROO           |        |    21451666 | puerto.morelos | MX-ROO-PuertoMorelos |         |        3
+--   5961443 |            484 |           23005 |   2614434 |           6 | Benito Juárez  | ROO           |        |     2279198 | benito.juarez  | MX-ROO-BenitoJuarez  |         |        3
+
+UPDATE mx_jurisdall SET jurisd_local_id = 23011 WHERE osm_id = 13006906;
+
+
+DROP TABLE mx_jurisdgeom;
+CREATE TABLE mx_jurisdgeom AS
+SELECT j.osm_id, j.isolabel_ext, geom
+FROM mx_jurisdall j
+LEFT JOIN mx_geom g
+ON j.osm_id = g.osm_id
+WHERE j.osm_id NOT IN (1376330)
+
+UNION
+
+SELECT 114686::bigint, 'MX', geom
+FROM mx_geom
+WHERE osm_id = 114686
+
+UNION
+
+SELECT 1376330::bigint, 'MX-CMX',
+ST_MakePolygon(ST_Boundary((
+    SELECT ST_UNION(geom)
+    FROM mx_geom
+    WHERE osm_id IN (5605835,5605571,5606041,5605721,5606591,5605904,5605589,5606683,5605714,5605960,5606523,5605709,5605905,5606640,5606536,5606042)
+))) AS geom
+;
+
+pg_dump -t mx_jurisdall  postgres://postgres@localhost/ingest42 | psql postgres://postgres@localhost/dl05s_main
+pg_dump -t mx_jurisdgeom postgres://postgres@localhost/ingest42 | psql postgres://postgres@localhost/dl05s_main
+
+
+INSERT INTO optim.jurisdiction(osm_id,jurisd_base_id,jurisd_local_id,parent_id,admin_level,name,parent_abbrev,abbrev,wikidata_id,lexlabel,isolabel_ext,name_en,isolevel)
+SELECT osm_id,jurisd_base_id,jurisd_local_id,parent_id,admin_level,name,parent_abbrev,abbrev,wikidata_id,lexlabel,isolabel_ext,name_en,isolevel FROM mx_jurisdall;
+
+INSERT INTO optim.jurisdiction_geom(osm_id,isolabel_ext,geom)
+SELECT osm_id, isolabel_ext, geom FROM mx_jurisdgeom;
+
+DROP TABLE mx_jurisdall;
+DROP TABLE mx_jurisdgeom;
 ```
+
