@@ -1,6 +1,4 @@
 ```python
-
-
 #
 gis = GIS(url_argis,username,password)
 
@@ -64,10 +62,7 @@ tr_dict['building_footprints']     = {}
 
 ## Inicializa listas/dict auxiliares
 old_fields = [dict(field) for field in feature_layer.properties.fields if field["name"] in (tr_dict[feature_layer.properties.name]).keys()]
-delete_fields = {"fields": []}
-new_fields    = []
-expressions   = []
-
+new_fields = []
 
 # Append listas/dict
 for idx, old_field in enumerate(old_fields):
