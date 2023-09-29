@@ -26,6 +26,7 @@ FROM
 ('BR-MG-Contagem','geoaddress',1,'Rod.','Rodovia'),
 ('BR-MG-Contagem','geoaddress',1,'Trv','Travessa'),
 ('BR-MG-Contagem','geoaddress',2,'1.DE','1 de'),
+('BR-MG-Contagem','geoaddress',2,'1.De','1 de'),
 ('BR-MG-Contagem','geoaddress',2,'CAP.','Capitão'),
 ('BR-MG-Contagem','geoaddress',2,'CEL','Coronel'),
 ('BR-MG-Contagem','geoaddress',2,'CEL.','Coronel'),
