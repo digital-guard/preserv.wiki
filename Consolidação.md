@@ -435,3 +435,13 @@ SET properties = COALESCE (properties,'{}'::JSONB) || jsonb_build_object('via',c
 WHERE file_id = 7;
 
 ```
+
+## kx_ghs9 em feature_asis_discarded
+
+Por padrão não é gerado kx_ghs9 em feature_asis_discarded. Inicialmente essa tabela seria uma 'lixeira' sem usar as geometrias dessa tabela para publicação. Nem sempre é possivel calcular kx_ghs9 para uma geometria nessa tabela. Sem kx_ghs9 não é possível publicar no CutGeo.
+
+O Update a seguir gera kx_ghs9 para as possíveis.
+
+```sql
+update ingest.feature_asis_discarded set kx_ghs9 = f(geom,1::bigint,9)
+```
