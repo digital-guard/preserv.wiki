@@ -8,6 +8,7 @@ FROM
 ('BR-MG-Contagem','via',1,'Av.','Avenida'),
 ('BR-MG-Contagem','via',1,'Bec','Beco'),
 ('BR-MG-Contagem','via',1,'Est.','Estrada'),
+('BR-MG-Contagem','via',1,'Pca','Praça'),
 ('BR-MG-Contagem','via',1,'Pca.','Praça'),
 ('BR-MG-Contagem','via',1,'Pça.','Praça'),
 ('BR-MG-Contagem','via',1,'R\ua','Rua'),
