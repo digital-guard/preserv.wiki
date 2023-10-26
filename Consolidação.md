@@ -8,7 +8,6 @@ FROM
 ('BR-MG-Contagem','via',1,'Av.','Avenida'),
 ('BR-MG-Contagem','via',1,'Bec','Beco'),
 ('BR-MG-Contagem','via',1,'Est.','Estrada'),
-('BR-MG-Contagem','via',1,'Pca','Praça'),
 ('BR-MG-Contagem','via',1,'Pca.','Praça'),
 ('BR-MG-Contagem','via',1,'Pça.','Praça'),
 ('BR-MG-Contagem','via',1,'R\ua','Rua'),
@@ -26,64 +25,31 @@ FROM
 ('BR-MG-Contagem','geoaddress',1,'Pca','Praça'),
 ('BR-MG-Contagem','geoaddress',1,'Rod.','Rodovia'),
 ('BR-MG-Contagem','geoaddress',1,'Trv','Travessa'),
-('BR-MG-Contagem','geoaddress',2,'1.DE','1 de'),
-('BR-MG-Contagem','geoaddress',2,'1.De','1 de'),
+('BR-MG-Contagem','geoaddress',2,'1.','1'),
 ('BR-MG-Contagem','geoaddress',2,'CAP.','Capitão'),
 ('BR-MG-Contagem','geoaddress',2,'CEL','Coronel'),
 ('BR-MG-Contagem','geoaddress',2,'CEL.','Coronel'),
-('BR-MG-Contagem','geoaddress',2,'CEL.AMERICO','Coronel Americo'),
-('BR-MG-Contagem','geoaddress',2,'CEL.ANTONIO','Coronel Antonio'),
-('BR-MG-Contagem','geoaddress',2,'CEL.ATILA','Coronel Atila'),
-('BR-MG-Contagem','geoaddress',2,'CEL.BELMIRO','Coronel Belmiro'),
-('BR-MG-Contagem','geoaddress',2,'CEL.BENJAMIM','Coronel Benjamim'),
-('BR-MG-Contagem','geoaddress',2,'CEL.DOUCHA','Coronel Doucha'),
-('BR-MG-Contagem','geoaddress',2,'CEL.DURVAL','Coronel Durval'),
-('BR-MG-Contagem','geoaddress',2,'CEL.ERASMO','Coronel Erasmo'),
-('BR-MG-Contagem','geoaddress',2,'CEL.FELICIANO','Coronel Feliciano'),
-('BR-MG-Contagem','geoaddress',2,'CEL.FRANCISCO','Coronel Francisco'),
-('BR-MG-Contagem','geoaddress',2,'CEL.GABRIEL','Coronel Gabriel'),
-('BR-MG-Contagem','geoaddress',2,'CEL.GALDINO','Coronel Galdino'),
-('BR-MG-Contagem','geoaddress',2,'CEL.GODOFREDO','Coronel Godofredo'),
-('BR-MG-Contagem','geoaddress',2,'CEL.JOAO','Coronel Joao'),
-('BR-MG-Contagem','geoaddress',2,'CEL.JOAQUIM','Coronel Joaquim'),
-('BR-MG-Contagem','geoaddress',2,'CEL.JOSE','Coronel Jose'),
-('BR-MG-Contagem','geoaddress',2,'CEL.JOVE','Coronel Jove'),
-('BR-MG-Contagem','geoaddress',2,'CEL.JOVIANO','Coronel Joviano'),
-('BR-MG-Contagem','geoaddress',2,'CEL.LAURO','Coronel Lauro'),
-('BR-MG-Contagem','geoaddress',2,'CEL.MANOEL','Coronel Manoel'),
-('BR-MG-Contagem','geoaddress',2,'CEL.MARCONDES','Coronel Marcondes'),
-('BR-MG-Contagem','geoaddress',2,'CEL.MARIO','Coronel Mario'),
-('BR-MG-Contagem','geoaddress',2,'CEL.MURTA','Coronel Murta'),
-('BR-MG-Contagem','geoaddress',2,'CEL.ODILON','Coronel Odilon'),
-('BR-MG-Contagem','geoaddress',2,'CEL.OLEGARIO','Coronel Olegario'),
-('BR-MG-Contagem','geoaddress',2,'CEL.SALVADOR','Coronel Salvador'),
-('BR-MG-Contagem','geoaddress',2,'CEL.SILVESTRE','Coronel Silvestre'),
-('BR-MG-Contagem','geoaddress',2,'CEL.VICENTE','Coronel Vicente'),
-('BR-MG-Contagem','geoaddress',2,'CEL.WALDIVINO','Coronel Waldivino'),
+('BR-MG-Contagem','geoaddress',2,'GAL','General'),
+('BR-MG-Contagem','geoaddress',2,'GAL.','General'),
 ('BR-MG-Contagem','geoaddress',2,'DR','Doutor'),
 ('BR-MG-Contagem','geoaddress',2,'DR.','Doutor'),
 ('BR-MG-Contagem','geoaddress',2,'Dr','Doutor'),
 ('BR-MG-Contagem','geoaddress',2,'ESP.','Expedicionário'),
-('BR-MG-Contagem','geoaddress',2,'GAL.DAVID','General David'),
-('BR-MG-Contagem','geoaddress',2,'GAL.ZENOBIO','General Zenobio'),
 ('BR-MG-Contagem','geoaddress',2,'PROF.','Professor'),
-('BR-MG-Contagem','geoaddress',2,'PROF.ALFREDO','Professor Alfredo'),
-('BR-MG-Contagem','geoaddress',2,'PROF.ALVES','Professor Alves'),
-('BR-MG-Contagem','geoaddress',2,'PROF.AURELIANO','Professor Aureliano'),
-('BR-MG-Contagem','geoaddress',2,'PROF.CICERO','Professor Cicero'),
-('BR-MG-Contagem','geoaddress',2,'PROF.FILOMENA','Professor Filomena'),
-('BR-MG-Contagem','geoaddress',2,'PROF.JOSE','Professor Jose'),
-('BR-MG-Contagem','geoaddress',2,'PROF.JOSEFINA','Professor Josefina'),
-('BR-MG-Contagem','geoaddress',2,'PROF.MELO','Professor Melo'),
-('BR-MG-Contagem','geoaddress',2,'PROF.NEUZA','Professor Neuza'),
-('BR-MG-Contagem','geoaddress',2,'PROF.PEDRO','Professor Pedro'),
-('BR-MG-Contagem','geoaddress',2,'PROF.PINHEIRO','Professor Pinheiro'),
-('BR-MG-Contagem','geoaddress',2,'PROF.PINTO','Professor Pinto'),
-('BR-MG-Contagem','geoaddress',2,'PROF.RUBENS','Professor Rubens'),
-('BR-MG-Contagem','geoaddress',2,'PROF.SANTIAGO','Professor Santigo'),
-('BR-MG-Contagem','geoaddress',2,'PROF.SIGEFREDO','Professor Sigefredo'),
-('BR-MG-Contagem','geoaddress',2,'SARG.ZACARIAS','Professor Zacarias'),
+('BR-MG-Contagem','geoaddress',2,'SARG.','Sargento'),
 ('BR-MG-Contagem','geoaddress',3,'(Cj','(Conjunto'),
+('BR-MG-Contagem','geoaddress',2,'VER.','Vereador'),
+('BR-MG-Contagem','geoaddress',2,'DEP.','Deputado'),
+('BR-MG-Contagem','geoaddress',2,'DES.','Desembargador'),
+('BR-MG-Contagem','geoaddress',3,'(THEREZINHA','(Therezinha'),
+('BR-MG-Contagem','geoaddress',5,'"A"','A'),
+('BR-MG-Contagem','geoaddress',4,'D''AVIL','D''Ávila'),
+('BR-MG-Contagem','geoaddress',4,'DAVILA','D''Ávila'),
+('BR-MG-Contagem','geoaddress',3,'D.AGUA','D''Água')
+-- ('BR-MG-Contagem','geoaddress',3,'A.PASCOALINE','Alberto Pascoaline'),
+-- ('BR-MG-Contagem','geoaddress',3,'Ant.Guido','Antônio Guido'),
+-- ('BR-MG-Contagem','geoaddress',2,'B.H.','Belo Horizonte'),
+
 ('BR-MG-Contagem','parcel',1,'CONJ.','Conjunto'),
 ('BR-MG-Contagem','parcel',2,'HAB.','Habitacional'),
 ('BR-MG-Contagem','parcel',3,'VER.','Vereador'),
@@ -210,8 +176,6 @@ FROM
 ('BR-SP-Jundiai','via',3,'RES','Residencial'),
 ('BR-SP-Jundiai','via',3,'R','Rua')
 
-
-
 ) AS t (isolabel_ext,layer,field,abbrev,nabrrev)
 ;
 ```
@@ -292,6 +256,35 @@ $$ LANGUAGE SQL IMMUTABLE;
 COMMENT ON FUNCTION clean_string(text,text,text)
   IS 'Clean string'
 ;
+
+CREATE or replace FUNCTION clean_string2(
+    p_string text,
+    p_layer text,
+    p_isolabel text
+) RETURNS text AS $$
+    -- remove new lines
+    SELECT initcap2
+           (
+            rm_abbrev
+            (
+              trim(
+              regexp_replace(
+                regexp_replace(x, E'[\\n\\r]+', ' ', 'g' ),'\.(?=[a-zA-Z])','. ','g')
+              ),
+              p_layer,
+              p_isolabel
+            )
+           )
+    FROM
+    (
+        -- remove spaces
+        SELECT regexp_replace(trim(p_string), '( ){2,}', ' ', 'g')
+    ) a (x)
+
+$$ LANGUAGE SQL IMMUTABLE;
+COMMENT ON FUNCTION clean_string2(text,text,text)
+  IS 'Clean string'
+;
 ```
 
 ```sql
@@ -311,7 +304,7 @@ SET properties = COALESCE (properties,'{}'::JSONB) || jsonb_build_object('old_vi
 WHERE file_id = 2;
 
 UPDATE  ingest.feature_asis
-SET properties = COALESCE (properties,'{}'::JSONB) || jsonb_build_object('via',clean_string(properties->>'old_via','via','BR-MG-Contagem'))
+SET properties = COALESCE (properties,'{}'::JSONB) || jsonb_build_object('via',clean_string2(properties->>'old_via','via','BR-MG-Contagem'))
 WHERE file_id = 2;
 
 
@@ -384,7 +377,7 @@ SET properties = COALESCE (properties,'{}'::JSONB) || jsonb_build_object('old_vi
 WHERE file_id = 2;
 
 UPDATE  ingest.feature_asis_discarded
-SET properties = COALESCE (properties,'{}'::JSONB) || jsonb_build_object('via',clean_string(properties->>'old_via','via','BR-MG-Contagem'))
+SET properties = COALESCE (properties,'{}'::JSONB) || jsonb_build_object('via',clean_string2(properties->>'old_via','via','BR-MG-Contagem'))
 WHERE file_id = 2;
 
 
