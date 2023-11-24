@@ -25,6 +25,7 @@ pg_dump --column-inserts --data-only -t optim.donated_packcomponent             
 pg_dump --column-inserts --data-only -t optim.donated_packcomponent_not_approved postgres://postgres@localhost/dl05s_main > pg_dump_donated_packcomponent_not_approved.sql
 pg_dump --column-inserts --data-only -t optim.donated_packcomponent_cloudcontrol postgres://postgres@localhost/dl05s_main > pg_dump_donated_packcomponent_cloudcontrol.sql
 pg_dump --column-inserts --data-only -t osmc.coverage                            postgres://postgres@localhost/dl05s_main > pg_dump_coverage.sql
+pg_dump --column-inserts --data-only -t optim.consolidated_data                  postgres://postgres@localhost/dl05s_main > pg_dump_consolidated_data.sql
 
 # 01. git pull em todos os repositórios
 
