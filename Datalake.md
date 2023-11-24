@@ -16,7 +16,7 @@ A seguir, como recriar `dl06t_main` (ou, se necessário, `dl05s_main`)
 
 ```sh
 # 00. fazer dump dos dados em produção (dl05s_main)
-pg_dump --column-inserts --data-only -t optim.jurisdiction                       postgres://postgres@localhost/dl05s_main > pg_dump_jurisdiction.sql
+pg_dump --disable-triggers --column-inserts --data-only -t optim.jurisdiction                       postgres://postgres@localhost/dl05s_main > pg_dump_jurisdiction.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_geom                  postgres://postgres@localhost/dl05s_main > pg_dump_jurisdiction_geom.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_eez                   postgres://postgres@localhost/dl05s_main > pg_dump_jurisdiction_eez.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_abbrev_ref            postgres://postgres@localhost/dl05s_main > pg_dump_jurisdiction_abbrev_ref.sql
