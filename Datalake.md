@@ -62,7 +62,7 @@ psql postgres://postgres@localhost/dl06t_main < pg_dump_coverage.sql
 ## OPÇÂO 2: gerar coberturas a partir de csv:
 
 ### 8.1 Coberturas nacionais
-psql postgres://postgres@localhost/dl06t_main -c"SELECT osmc.L0cover_upsert_br(); SELECT osmc.L0cover_upsert_co(); SELECT osmc.L0cover_upsert_uy(); SELECT osmc.L0cover_upsert_ec();"
+psql postgres://postgres@localhost/dl06t_main -c"SELECT osmc.L0cover_upsert('BR'); SELECT osmc.L0cover_upsert('CM'); SELECT osmc.L0cover_upsert('CO'); SELECT osmc.L0cover_upsert('EC'); SELECT osmc.L0cover_upsert('UY');"
 
 ### 8.2 fdw para arquivos coverage.csv
 psql postgres://postgres@localhost/dl06t_main -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/coverage.csv','tmp_orig.coveragebr',',');"
