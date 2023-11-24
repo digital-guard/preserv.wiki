@@ -42,9 +42,9 @@ cd /var/gits/_osmc/GGeohash/src
 make all pg_datalake=dl06t_main
 
 # 05. carregar dump de jurisdiction (futuro: carregar de stable)
-psql postgres://postgres@localhost/dl06t_main -c"ALTER TABLE optim.jurisdiction DISABLE TRIGGER ALL;"
+# psql postgres://postgres@localhost/dl06t_main -c"ALTER TABLE optim.jurisdiction DISABLE TRIGGER ALL;"
 psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction.sql
-psql postgres://postgres@localhost/dl06t_main -c"ALTER TABLE optim.jurisdiction ENABLE TRIGGER ALL;"
+# psql postgres://postgres@localhost/dl06t_main -c"ALTER TABLE optim.jurisdiction ENABLE TRIGGER ALL;"
 
 # 06. carregar tabelas de geometrias (futuro: carregar de stable)
 psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_geom.sql
