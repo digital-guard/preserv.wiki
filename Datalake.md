@@ -54,6 +54,9 @@ psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_eez.sql
 psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_abbrev_ref.sql
 psql postgres://postgres@localhost/dl06t_main < pg_dump_jurisdiction_abbrev_option.sql
 
+## 7.1 carregar dump de dados consolidados
+psql postgres://postgres@localhost/dl06t_main < pg_dump_consolidated_data.sql
+
 # 08. carregar coberturas
 ## OPÇÂO 1: carregar dump:
 ### 8.1 carregar dump
