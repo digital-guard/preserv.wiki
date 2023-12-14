@@ -60,42 +60,44 @@ psql postgres://postgres@localhost/${TEST_DB} < pg_dump_jurisdiction_eez.sql
 psql postgres://postgres@localhost/${TEST_DB} < pg_dump_jurisdiction_abbrev_ref.sql
 psql postgres://postgres@localhost/${TEST_DB} < pg_dump_jurisdiction_abbrev_option.sql
 
-## 7.1 carregar dump de dados consolidados
+# 08. carregar dados de donor e donatePack
+psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.insert_donor_pack(t) FROM unnest(ARRAY['BO','BR','CL','CO','EC','PE','PY','SR','UY','VE']) t;"
+psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.insert_codec_type();"
+
+# 09. Carregar dados de componentes de pacotes (que já foram publicados e disponiveis para publicar)
+psql postgres://postgres@localhost/${TEST_DB} < pg_dump_donated_packcomponent.sql
+psql postgres://postgres@localhost/${TEST_DB} < pg_dump_donated_packcomponent_not_approved.sql
+
+# 10. Carregar links dos arquivos filtrados
+psql postgres://postgres@localhost/${TEST_DB} < pg_dump_donated_packcomponent_cloudcontrol.sql
+
+## 11. carregar dump de dados consolidados
 psql postgres://postgres@localhost/${TEST_DB} < pg_dump_consolidated_data.sql
 
-# 08. carregar coberturas
+
+# 12. carregar coberturas
 ## OPÇÂO 1: carregar dump:
-### 8.1 carregar dump
+### 12.1 carregar dump
 psql postgres://postgres@localhost/${TEST_DB} < pg_dump_coverage.sql
 
 ## OPÇÂO 2: gerar coberturas a partir de csv:
 
-### 8.1 Coberturas nacionais
+### 12.1 Coberturas nacionais
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.L0cover_upsert('BR'); SELECT osmc.L0cover_upsert('CM'); SELECT osmc.L0cover_upsert('CO'); SELECT osmc.L0cover_upsert('EC'); SELECT osmc.L0cover_upsert('UY');"
 
-### 8.2 fdw para arquivos coverage.csv
+### 12.2 fdw para arquivos coverage.csv
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/coverage.csv','tmp_orig.coveragebr',',');"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/data/coverage.csv','tmp_orig.coverageco',',');"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv','tmp_orig.coverageuy',',');"
 #psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/EC_new/data/coverage.csv','tmp_orig.coverageec',',');"
 
-### 8.3 gerar coberturas
+### 12.3 gerar coberturas
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.update_coverage_isolevel3_161c(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragebr;"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.update_coverage_isolevel3_161c(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
 
-# 09. carregar dados de donor e donatePack
-psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.insert_donor_pack(t) FROM unnest(ARRAY['BO','BR','CL','CO','EC','PE','PY','SR','UY','VE']) t;"
-psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.insert_codec_type();"
 
-# 10. Carregar dados de componentes de pacotes (que já foram publicados e disponiveis para publicar)
-psql postgres://postgres@localhost/${TEST_DB} < pg_dump_donated_packcomponent.sql
-psql postgres://postgres@localhost/${TEST_DB} < pg_dump_donated_packcomponent_not_approved.sql
-
-# 11. Carregar links dos arquivos filtrados
-psql postgres://postgres@localhost/${TEST_DB} < pg_dump_donated_packcomponent_cloudcontrol.sql
-
-# 12. Carregar api 
+# 13. Carregar api 
 ## osm-codes/WS
 psql postgres://postgres@localhost/${TEST_DB} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql postgres://postgres@localhost/${TEST_DB} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
