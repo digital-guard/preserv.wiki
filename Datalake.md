@@ -96,7 +96,7 @@ psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direc
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.update_coverage_isolevel3_161c(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragebr;"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.update_coverage_isolevel3_161c(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
-
+psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragecm;"
 
 # 13. Carregar api 
 ## osm-codes/WS
