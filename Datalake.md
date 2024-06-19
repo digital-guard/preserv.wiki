@@ -87,6 +87,7 @@ psql postgres://postgres@localhost/${TEST_DB} -c"SELECT osmc.L0cover_upsert('BR'
 
 ### 12.2 fdw para arquivos coverage.csv
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/coverage.csv','tmp_orig.coveragebr',',');"
+psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM_new/data/coverage.csv','tmp_orig.coveragecm',',');"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/data/coverage.csv','tmp_orig.coverageco',',');"
 psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv','tmp_orig.coverageuy',',');"
 #psql postgres://postgres@localhost/${TEST_DB} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/EC_new/data/coverage.csv','tmp_orig.coverageec',',');"
