@@ -21,6 +21,8 @@ TEST_DB='dl06t_main'
 TEST_DOCKER='pgrestDL06'
 
 # 00. fazer dump dos dados em produção (${PROD_DB})
+mkdir ~/dl05s_dump
+cd ~/dl05s_dump
 pg_dump --disable-triggers --column-inserts --data-only -t optim.jurisdiction    postgres://postgres@localhost/${PROD_DB} > pg_dump_jurisdiction.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_geom                  postgres://postgres@localhost/${PROD_DB} > pg_dump_jurisdiction_geom.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_eez                   postgres://postgres@localhost/${PROD_DB} > pg_dump_jurisdiction_eez.sql
