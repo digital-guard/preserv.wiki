@@ -1,5 +1,5 @@
 
-## Correspondência entre base de dados e domínios:
+## Base de dados e domínios:
 
 - <strike>`dl03t_main`: https://old.osm.codes</strike>
 
@@ -8,7 +8,7 @@
 - `dl05s_main` (produção): https://afa.codes
 
 
-## Passos para recriar um datalake
+## Passos recriação datalake
 
 ```sh
 DATALAKE_DBNAME='dl06t_main'
