@@ -1,4 +1,3 @@
-
 ## Correspondência entre base de dados e domínios:
 
 - <strike>`dl03t_main`: https://old.osm.codes</strike>
@@ -72,7 +71,7 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_d
 # 11. Carregar dump de dados consolidados
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_consolidated_data.sql
 
-# 12. Coberturas nacionais:
+# 12. Coberturas nacionais (FUTURO: ler do conf.yaml):
 ## Opção alternativa, carregar a partir de dump: psql postgres://postgres@localhost/${DATALAKE_DBNAME} < pg_dump_coverage.sql
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_upsert('BR'); SELECT osmc.L0cover_upsert('CM'); SELECT osmc.L0cover_upsert('CO'); SELECT osmc.L0cover_upsert('EC'); SELECT osmc.L0cover_upsert('UY');"
 
