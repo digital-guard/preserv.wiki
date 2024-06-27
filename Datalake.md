@@ -14,7 +14,6 @@
 DATALAKE_DBNAME='dl06t_main'
 DATALAKE_DOCKER='pgrestDL06'
 
-
 PROD_DB='dl05s_main'
 DUMP_FOLDER="${HOME}/dump_production"
 
@@ -22,7 +21,6 @@ DUMP_FOLDER="${HOME}/dump_production"
 
 # 01. dump da produção
 mkdir ${DUMP_FOLDER}
-
 pg_dump --disable-triggers --column-inserts --data-only -t optim.jurisdiction    postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_geom                  postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction_geom.sql
 pg_dump --column-inserts --data-only -t optim.jurisdiction_eez                   postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction_eez.sql
@@ -42,7 +40,6 @@ sudo docker-compose stop ${DATALAKE_DOCKER}
 # 03. Drop/create do datalake
 cd /var/gits/_dg/preserv/src
 make ini_datalake pg_datalake=${DATALAKE_DBNAME}
-
 # Ignorar o erro:
 # psql postgres://postgres@localhost/dl06t_main < /var/gits/_dg/preserv/src/optim-download-ini.sql
 # ERROR:  null value in column "id" of relation "donor" violates not-null constraint
@@ -101,8 +98,11 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_dg/preserv/sr
 ## osm-codes/WS
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 
-# 15. Subir docker
+# 15. Rodar testes
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/assert.sql
+
+# 16. Subir docker
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  ${DATALAKE_DOCKER}
-
 ```
