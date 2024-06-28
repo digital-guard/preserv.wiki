@@ -1,4 +1,3 @@
-
 ## Base de dados e domínios:
 
 - <strike>`dl03t_main`: https://old.osm.codes</strike>
@@ -93,7 +92,7 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/l
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
 
 ## Recriar view materializada, após carregar tabelas de jurisdições e abreviações
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_dg/preserv/src/optim-step4-api.sql
+psql postgres://postgres@localhost/dl06t_main < /var/gits/_dg/preserv/src/optim-step4-api.sql
 
 ## osm-codes/WS
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
@@ -105,4 +104,14 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/a
 # 16. Subir docker
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  ${DATALAKE_DOCKER}
+
+###
+# 17. Atualizar site afa.codes
+rm -rf /var/www/osm.codes
+cp -rf /var/gits/_osmc/gridMap-draftPages /var/www/osm.codes
+
+cd /var/gits/_dg/preserv/src/
+sudo bash fixaPermissoes.sh /var/www/osm.codes
+
+#18. Atualizar nginx
 ```
