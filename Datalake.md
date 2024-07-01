@@ -1,3 +1,4 @@
+
 ## Base de dados e domínios:
 
 - <strike>`dl03t_main`: https://old.osm.codes</strike>
@@ -10,8 +11,8 @@
 ## Passos recriação datalake
 
 ```sh
-DATALAKE_DBNAME='dl06t_main'
-DATALAKE_DOCKER='pgrestDL06'
+DATALAKE_DBNAME='dl05s_main'
+DATALAKE_DOCKER='pgrestDL05'
 
 PROD_DB='dl05s_main'
 DUMP_FOLDER="${HOME}/dump_production"
@@ -92,7 +93,7 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/l
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
 
 ## Recriar view materializada, após carregar tabelas de jurisdições e abreviações
-psql postgres://postgres@localhost/dl06t_main < /var/gits/_dg/preserv/src/optim-step4-api.sql
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_dg/preserv/src/optim-step4-api.sql
 
 ## osm-codes/WS
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
@@ -105,7 +106,7 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/a
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  ${DATALAKE_DOCKER}
 
-###
+### Quando necessário:
 # 17. Atualizar site afa.codes
 rm -rf /var/www/osm.codes
 cp -rf /var/gits/_osmc/gridMap-draftPages /var/www/osm.codes
