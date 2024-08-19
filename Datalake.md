@@ -11,8 +11,8 @@
 ## Passos recriação datalake
 
 ```sh
-DATALAKE_DBNAME='dl05s_main'
-DATALAKE_DOCKER='pgrestDL05'
+DATALAKE_DBNAME='dl06t_main'
+DATALAKE_DOCKER='pgrestDL06'
 
 PROD_DB='dl05s_main'
 DUMP_FOLDER="${HOME}/dump_production"
