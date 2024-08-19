@@ -19,6 +19,72 @@ DUMP_FOLDER="${HOME}/dump_production"
 
 # 00. git pull em todos os repositórios e atualizar nginx
 
+# Define project mappings
+declare -A projects=(
+    ["dg"]="digital-guard"
+    ["a4a"]="AddressForAll"
+    ["osmc"]="osm-codes"
+)
+
+# List of repositories to update
+repositories=(
+    a4a/WS
+    a4a/pg_pubLib-v1
+    dg/licenses
+    dg/preserv
+    dg/preserv-AR
+    dg/preserv-BO
+    dg/preserv-BR
+    dg/preserv-CL
+    dg/preserv-CM
+    dg/preserv-CO
+    dg/preserv-EC
+    dg/preserv-PE
+    dg/preserv-PY
+    dg/preserv-SR
+    dg/preserv-UY
+    dg/preserv-VE
+    dg/preserv-MX
+    osmc/BR_new
+    osmc/CO_new
+    osmc/CM
+    osmc/EC_new
+    osmc/GGeohash
+    osmc/UY_new
+    osmc/WS
+    osmc/gridMap-draftPages
+    osmc/NaturalCodes
+)
+
+# Base directory for repositories
+base_dir="/var/gits"
+
+# Loop through each repository
+for repo in "${repositories[@]}"; do
+    prefix=${repo%%/*}
+    project=${projects[$prefix]}
+    
+    if [ -z "$project" ]; then
+        echo "Unknown project prefix: $prefix. Skipping $repo."
+        continue
+    fi
+
+    repo_dir="${base_dir}/_${repo}"
+    echo "Processing ${repo_dir} for project ${project}"
+
+    if [ -d "$repo_dir" ]; then
+        # Update existing repository
+        pushd "$repo_dir" > /dev/null
+        git remote set-url origin git@github.com:${project}/${repo##*/}.git
+        git pull
+        popd > /dev/null
+    else
+        # Clone new repository
+        mkdir -p "$repo_dir"
+        git clone git@github.com:${project}/${repo##*/}.git "$repo_dir"
+    fi
+done
+
 # 01. dump da produção
 mkdir ${DUMP_FOLDER}
 pg_dump --disable-triggers --column-inserts --data-only -t optim.jurisdiction    postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
