@@ -17,7 +17,7 @@ DATALAKE_DOCKER='pgrestDL06'
 PROD_DB='dl05s_main'
 DUMP_FOLDER="${HOME}/dump_production"
 
-# 00. git pull em todos os repositórios e atualizar nginx
+# 00. Atualizar repositórios
 
 # Define project mappings
 declare -A projects=(
