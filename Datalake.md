@@ -149,22 +149,42 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_ups
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_upsert('UY');"
 
 # 13. Coberturas municipais:
+
+## 13.1 FDW
+## FDW BR
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/citycover.csv',        'tmp_orig.br_citycover',',');"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/citycover_dust.csv',   'tmp_orig.br_citycover_dust',',');"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/citycover_dustDEL.csv','tmp_orig.br_citycover_dustdel',',');"
 
+## FDW CM
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data/citycover.csv',        'tmp_orig.cm_citycover',',');"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data/citycover_dust.csv',   'tmp_orig.cm_citycover_dust',',');"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data/citycover_dustDEL.csv','tmp_orig.cm_citycover_dustdel',',');"
 
+## FDW CO
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/data/coverage.csv','tmp_orig.coverageco',',');"
+
+## FDW UY
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv','tmp_orig.coverageuy',',');"
 
+## 13.2 Carregamento das coberturas
+## BR
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.br_citycover;"
+
+## CM
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.cm_citycover;"
 
+## CO
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
+
+## UY
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
+
+## 13.3 Ajustes de poeiras
+
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql
+
+## 13.4 
 
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"
 --TRUNCATE osmc.jurisdiction_geom_buffer_clipped;
