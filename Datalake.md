@@ -165,6 +165,19 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_cove
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
 
+--TRUNCATE osmc.jurisdiction_geom_buffer_clipped;
+INSERT INTO osmc.jurisdiction_geom_buffer_clipped
+SELECT r.isolabel_ext, ST_Intersection(s.geom,r.geom)
+FROM optim.jurisdiction_geom_buffer r
+LEFT JOIN
+(
+  SELECT isolabel_ext, ST_Union(ggeohash.draw_cell_bybox(bbox,true,ST_SRID(geom))) AS geom
+  FROM osmc.coverage
+  GROUP BY isolabel_ext
+) s
+ON r.isolabel_ext  = s.isolabel_ext
+;
+
 # 14. Carregar api
 ## osm-codes/WS
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
