@@ -50,6 +50,7 @@ repositories=(
     osmc/CM
     osmc/EC_new
     osmc/GGeohash
+    osmc/SV
     osmc/UY_new
     osmc/WS
     osmc/gridMap-draftPages
