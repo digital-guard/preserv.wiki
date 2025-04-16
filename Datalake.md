@@ -235,7 +235,7 @@ ON r.isolabel_ext  = s.isolabel_ext
 
 # 14. Carregar api
 ## osm-codes/WS
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
+#psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
 
 ## Recriar view materializada, após carregar tabelas de jurisdições e abreviações
