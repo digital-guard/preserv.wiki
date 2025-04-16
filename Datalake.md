@@ -110,7 +110,6 @@ make ini_datalake pg_datalake=${DATALAKE_DBNAME}
 # ERROR:  null value in column "id" of relation "donor" violates not-null constraint
 
 # 04. Carregar ggeohash
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 cd /var/gits/_osmc/GGeohash/src
 make all pg_datalake=${DATALAKE_DBNAME}
 
