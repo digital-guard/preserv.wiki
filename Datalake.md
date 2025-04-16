@@ -149,6 +149,36 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_ups
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_upsert('CO');"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_upsert('EC');"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_upsert('UY');"
+
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} <<EOF
+INSERT INTO spatial_ref_sys (srid, auth_name, auth_srid, proj4text, srtext) VALUES
+(
+  5399,
+  'El Salvador Lambert',
+  5399,
+  '+proj=lcc +lat_1=13.7833333333333 +lat_0=13.7833333333333 +lon_0=-89 +k_0=0.99996704 +x_0=500000 +y_0=295809.184',
+  'CONVERSION["El Salvador Lambert",
+    METHOD["Lambert Conic Conformal (1SP)",
+        ID["EPSG",9801]],
+    PARAMETER["Latitude of natural origin",13.7833333333333,
+        ANGLEUNIT["degree",0.0174532925199433],
+        ID["EPSG",8801]],
+    PARAMETER["Longitude of natural origin",-89,
+        ANGLEUNIT["degree",0.0174532925199433],
+        ID["EPSG",8802]],
+    PARAMETER["Scale factor at natural origin",0.99996704,
+        SCALEUNIT["unity",1],
+        ID["EPSG",8805]],
+    PARAMETER["False easting",500000,
+        LENGTHUNIT["metre",1],
+        ID["EPSG",8806]],
+    PARAMETER["False northing",295809.184,
+        LENGTHUNIT["metre",1],
+        ID["EPSG",8807]],
+    ID["EPSG",5399]]'
+);
+EOF
+
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_upsert('SV');"
 
 # 13. Coberturas municipais:
