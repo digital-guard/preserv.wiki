@@ -80,27 +80,28 @@ for repo in "${repositories[@]}"; do
 done
 
 
+# 01. Parar docker
 DATALAKE_DBNAME='dl06t_main'
 DATALAKE_DOCKER='pgrestDL06'
+DB_URL="postgres://postgres@localhost/${DATALAKE_DBNAME}"
 
-PROD_DB='dl05s_main'
 DUMP_FOLDER="${HOME}/dump_production"
+DB_PROD_URL="postgres://postgres@localhost/dl05s_main"
 
-# 01. Parar docker
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose stop ${DATALAKE_DOCKER}
 
 # 02. DUMP de dados em produção
 mkdir ${DUMP_FOLDER}
-pg_dump --disable-triggers --column-inserts --data-only -t optim.jurisdiction    postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
-pg_dump --column-inserts --data-only -t optim.jurisdiction_geom                  postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction_geom.sql
-pg_dump --column-inserts --data-only -t optim.jurisdiction_eez                   postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction_eez.sql
-pg_dump --column-inserts --data-only -t optim.donated_packcomponent              postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent.sql
-pg_dump --column-inserts --data-only -t optim.donated_packcomponent_not_approved postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent_not_approved.sql
-pg_dump --column-inserts --data-only -t optim.donated_packcomponent_cloudcontrol postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent_cloudcontrol.sql
-pg_dump --column-inserts --data-only -t optim.consolidated_data_pre              postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_consolidated_data_pre.sql
-pg_dump --column-inserts --data-only -t optim.consolidated_data                  postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_consolidated_data.sql
-pg_dump --column-inserts --data-only -t optim.jurisdiction_geom_buffer           postgres://postgres@localhost/${PROD_DB} > ${DUMP_FOLDER}/pg_dump_jurisdiction_geom_buffer.sql
+pg_dump --disable-triggers --column-inserts --data-only -t optim.jurisdiction    ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
+pg_dump --column-inserts --data-only -t optim.jurisdiction_geom                  ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction_geom.sql
+pg_dump --column-inserts --data-only -t optim.jurisdiction_eez                   ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction_eez.sql
+pg_dump --column-inserts --data-only -t optim.donated_packcomponent              ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent.sql
+pg_dump --column-inserts --data-only -t optim.donated_packcomponent_not_approved ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent_not_approved.sql
+pg_dump --column-inserts --data-only -t optim.donated_packcomponent_cloudcontrol ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent_cloudcontrol.sql
+pg_dump --column-inserts --data-only -t optim.consolidated_data_pre              ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_consolidated_data_pre.sql
+pg_dump --column-inserts --data-only -t optim.consolidated_data                  ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_consolidated_data.sql
+pg_dump --column-inserts --data-only -t optim.jurisdiction_geom_buffer           ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction_geom_buffer.sql
 
 # 03. DROP/CREATE do datalake
 cd /var/gits/_dg/preserv/src
@@ -111,88 +112,116 @@ make ini_datalake pg_datalake=${DATALAKE_DBNAME}
 
 # 04. Carregar DUMP
 ## 04.1. jurisdiction (FUTURO: carregar de stable)
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
 
 ## 04.2. geometrias (FUTURO: carregar de stable)
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_jurisdiction_geom.sql
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_jurisdiction_eez.sql
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_jurisdiction_geom_buffer.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction_geom.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction_eez.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction_geom_buffer.sql
 
 ## 04.3. donor e donatePack, corrigindo erro reportado no item 03.
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_dg/preserv/src/optim-download-ini.sql
+psql ${DB_URL} < /var/gits/_dg/preserv/src/optim-download-ini.sql
 
 ## 04.4. donated_packcomponent
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent.sql
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_not_approved.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_not_approved.sql
 
 ## 04.5. Carregar links dos arquivos filtrados
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_cloudcontrol.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_cloudcontrol.sql
 
 ## 04.6. consolidated_data
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_consolidated_data_pre.sql
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_consolidated_data.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_consolidated_data_pre.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_consolidated_data.sql
 
 # 07. Carregar abreviações
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_ref    FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/BR/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/CM/data-CC0/synonym.csv'         WITH DELIMITER ',' CSV HEADER;"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/CO_new/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/EC_new/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/UY_new/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/SV/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
+CSV_FILES=(
+  /var/gits/_osmc/BR/data/synonym.csv
+  /var/gits/_osmc/CM/data-CC0/synonym.csv
+  /var/gits/_osmc/CO_new/data/synonym.csv
+  /var/gits/_osmc/EC_new/data/synonym.csv
+  /var/gits/_osmc/UY_new/data/synonym.csv
+  /var/gits/_osmc/SV/data/synonym.csv
+)
+
+TMP_CSV="/tmp/all_synonyms.csv"
+rm -f "$TMP_CSV"
+
+# Concatena todos os CSVs removendo o cabeçalho (mantém apenas o primeiro)
+for i in "${!CSV_FILES[@]}"; do
+  if [[ -f "${CSV_FILES[$i]}" ]]; then
+    if [[ $i -eq 0 ]]; then
+      cat "${CSV_FILES[$i]}" >> "$TMP_CSV"
+    else
+      tail -n +2 "${CSV_FILES[$i]}" >> "$TMP_CSV"
+    fi
+  else
+    echo "Aviso: Arquivo não encontrado: ${CSV_FILES[$i]}" >&2
+  fi
+done
+
+psql ${DB_URL} -c "COPY optim.jurisdiction_abbrev_option FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
+
+# Arquivo especial (ref) continua separado
+# psql ${DB_URL} -c "COPY optim.jurisdiction_abbrev_ref    FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH (FORMAT csv, HEADER, DELIMITER ',');"
+psql ${DB_URL} -c "COPY optim.jurisdiction_abbrev_ref    FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
 
 # 04. Carregar ggeohash
 cd /var/gits/_osmc/GGeohash/src
 make all pg_datalake=${DATALAKE_DBNAME}
 
 # 12. Coberturas nacionais (FUTURO: ler do conf.yaml):
-
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage('BR',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11}'::text[],'{}'::text[]);"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CM',1::smallint,'{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}'::text[],'{}'::text[]);"
+# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('UY',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12}'::text[],'{}'::text[]);"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CO',1::smallint,'{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}'::text[],'{}'::text[]);"
+# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('EC',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15}'::text[],'{}'::text[]);"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage('SV',1::smallint,'{0,2,8,a,f,1,3,9,b,e,4,6,c}'::text[],'{}'::text[]);"
 
 # 13. Coberturas municipais:
 
 ## 13.1 FDW
 ## FDW BR
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover.csv',        'tmp_orig.br_citycover',',');"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dust.csv',   'tmp_orig.br_citycover_dust',',');"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dustDEL.csv','tmp_orig.br_citycover_dustdel',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover.csv',        'tmp_orig.br_citycover',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dust.csv',   'tmp_orig.br_citycover_dust',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dustDEL.csv','tmp_orig.br_citycover_dustdel',',');"
 
 ## FDW CM
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover.csv',        'tmp_orig.cm_citycover',',');"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover_dust.csv',   'tmp_orig.cm_citycover_dust',',');"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover_dustDEL.csv','tmp_orig.cm_citycover_dustdel',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover.csv',        'tmp_orig.cm_citycover',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover_dust.csv',   'tmp_orig.cm_citycover_dust',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover_dustDEL.csv','tmp_orig.cm_citycover_dustdel',',');"
 
 ## FDW CO
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/data/coverage.csv','tmp_orig.coverageco',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/data/coverage.csv','tmp_orig.coverageco',',');"
 
 ## FDW UY
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv','tmp_orig.coverageuy',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv','tmp_orig.coverageuy',',');"
 
 ## FDW SV
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/SV/data/coverage.csv','tmp_orig.coveragesv',',');"
+psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/SV/data/coverage.csv','tmp_orig.coveragesv',',');"
 
 ## 13.2 Carregamento das coberturas
 ## BR
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.br_citycover;"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.br_citycover;"
 
 ## CM
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.cm_citycover;"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.cm_citycover;"
 
 ## CO
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
 
 ## UY
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
 
 ## SV
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.update_coverage_isolevel3(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragesv;"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragesv;"
 
 ## 13.3 Ajustes de poeiras
 
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql
+psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql
 
 ## 13.4 
 
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"
+psql ${DB_URL} -c"
 --TRUNCATE osmc.jurisdiction_geom_buffer_clipped;
 INSERT INTO osmc.jurisdiction_geom_buffer_clipped
 SELECT r.isolabel_ext, ST_Intersection(s.geom,r.geom)
@@ -208,19 +237,19 @@ ON r.isolabel_ext  = s.isolabel_ext
 
 # 14. Carregar api
 ## osm-codes/WS
-#psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
+#psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
 
 ## Recriar view materializada, após carregar tabelas de jurisdições e abreviações
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_dg/preserv/src/optim-step4-api.sql
+psql ${DB_URL} < /var/gits/_dg/preserv/src/optim-step4-api.sql
 
 ## osm-codes/WS
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 
 # 15. Rodar testes
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/WS/src/assert.sql
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} < /var/gits/_osmc/CO_new/src/assert/gridLib.sql
+psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
+psql ${DB_URL} < /var/gits/_osmc/CO_new/src/assert/gridLib.sql
 
 # 16. Subir docker
 cd /var/gits/_a4a/WS/src/
