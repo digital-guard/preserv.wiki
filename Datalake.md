@@ -85,6 +85,18 @@ DATALAKE_DBNAME='dl06t_main'
 DATALAKE_DOCKER='pgrestDL06'
 DB_URL="postgres://postgres@localhost/${DATALAKE_DBNAME}"
 
+TB_JURISD='optim.jurisdiction'
+TB_GEOM='optim.jurisdiction_geom'
+TB_EEZ='optim.jurisdiction_eez'
+TB_PACK='optim.donated_packcomponent '
+TB_PACK_NOT='optim.donated_packcomponent_not_approved'
+TB_PACK_CLOUD='optim.donated_packcomponent_cloudcontrol'
+TB_CDATA='optim.consolidated_data_pre'
+TB_CDATA='optim.consolidated_data'
+TB_BUFFER='optim.jurisdiction_geom_buffer'
+TB_ABBREV=''
+TB_ABBREV_REF=''
+
 DUMP_FOLDER="${HOME}/dump_production"
 DB_PROD_URL="postgres://postgres@localhost/dl05s_main"
 
@@ -93,15 +105,16 @@ sudo docker-compose stop ${DATALAKE_DOCKER}
 
 # 02. DUMP de dados em produção
 mkdir ${DUMP_FOLDER}
-pg_dump --disable-triggers --column-inserts --data-only -t optim.jurisdiction    ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
-pg_dump --column-inserts --data-only -t optim.jurisdiction_geom                  ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction_geom.sql
-pg_dump --column-inserts --data-only -t optim.jurisdiction_eez                   ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction_eez.sql
+pg_dump --disable-triggers --column-inserts --data-only -t ${TB_JURISD}    ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_JURISD}
+pg_dump --column-inserts --data-only -t ${TB_GEOM}                  ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_GEOM}
+pg_dump --column-inserts --data-only -t ${TB_EEZ}                   ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_EEZ}
+pg_dump --column-inserts --data-only -t           ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_BUFFER}
 pg_dump --column-inserts --data-only -t optim.donated_packcomponent              ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent.sql
 pg_dump --column-inserts --data-only -t optim.donated_packcomponent_not_approved ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent_not_approved.sql
 pg_dump --column-inserts --data-only -t optim.donated_packcomponent_cloudcontrol ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_donated_packcomponent_cloudcontrol.sql
 pg_dump --column-inserts --data-only -t optim.consolidated_data_pre              ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_consolidated_data_pre.sql
 pg_dump --column-inserts --data-only -t optim.consolidated_data                  ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_consolidated_data.sql
-pg_dump --column-inserts --data-only -t optim.jurisdiction_geom_buffer           ${DB_PROD_URL} > ${DUMP_FOLDER}/pg_dump_jurisdiction_geom_buffer.sql
+
 
 # 03. DROP/CREATE do datalake
 cd /var/gits/_dg/preserv/src
@@ -111,27 +124,19 @@ make ini_datalake pg_datalake=${DATALAKE_DBNAME}
 # ERROR:  null value in column "id" of relation "donor" violates not-null constraint
 
 # 04. Carregar DUMP
-## 04.1. jurisdiction (FUTURO: carregar de stable)
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction.sql
-
-## 04.2. geometrias (FUTURO: carregar de stable)
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction_geom.sql
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction_eez.sql
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_jurisdiction_geom_buffer.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_JURISD} # jurisdiction (FUTURO: carregar de stable)
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_GEOM}  # (FUTURO: carregar de stable)
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_EEZ}   # (FUTURO: carregar de stable)
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_BUFFER}
 
 ## 04.3. donor e donatePack, corrigindo erro reportado no item 03.
 psql ${DB_URL} < /var/gits/_dg/preserv/src/optim-download-ini.sql
 
-## 04.4. donated_packcomponent
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent.sql
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_not_approved.sql
-
-## 04.5. Carregar links dos arquivos filtrados
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_cloudcontrol.sql
-
-## 04.6. consolidated_data
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_consolidated_data_pre.sql
-psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_consolidated_data.sql
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent.sql # donated_packcomponent
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_not_approved.sql # donated_packcomponent
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_donated_packcomponent_cloudcontrol.sql # arquivos filtrados
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_consolidated_data_pre.sql # consolidated_data
+psql ${DB_URL} < ${DUMP_FOLDER}/pg_dump_consolidated_data.sql # consolidated_data
 
 # 07. Carregar abreviações
 CSV_FILES=(
@@ -192,27 +197,15 @@ psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-
 
 ## FDW CO
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/data/coverage.csv','tmp_orig.coverageco',',');"
-
-## FDW UY
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv','tmp_orig.coverageuy',',');"
-
-## FDW SV
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/SV/data/coverage.csv','tmp_orig.coveragesv',',');"
 
 ## 13.2 Carregamento das coberturas
-## BR
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.br_citycover;"
-
-## CM
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.cm_citycover;"
 
-## CO
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
-
-## UY
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
-
-## SV
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragesv;"
 
 ## 13.3 Ajustes de poeiras
