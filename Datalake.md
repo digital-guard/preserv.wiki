@@ -45,7 +45,7 @@ repositories=(
     dg/preserv-UY
     dg/preserv-VE
     dg/preserv-MX
-    osmc/BR_new
+    osmc/BR
     osmc/CO_new
     osmc/CM
     osmc/EC_new
@@ -122,8 +122,8 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_j
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} < ${DUMP_FOLDER}/pg_dump_jurisdiction_geom_buffer.sql
 
 # 07. Carregar abreviações
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_ref    FROM '/var/gits/_osmc/BR_new/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/BR_new/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_ref    FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/BR/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/CM/data-CC0/synonym.csv'         WITH DELIMITER ',' CSV HEADER;"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/CO_new/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c "COPY optim.jurisdiction_abbrev_option FROM '/var/gits/_osmc/EC_new/data/synonym.csv'     WITH DELIMITER ',' CSV HEADER;"
@@ -186,9 +186,9 @@ psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT osmc.L0cover_ups
 
 ## 13.1 FDW
 ## FDW BR
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/citycover.csv',        'tmp_orig.br_citycover',',');"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/citycover_dust.csv',   'tmp_orig.br_citycover_dust',',');"
-psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR_new/data/citycover_dustDEL.csv','tmp_orig.br_citycover_dustdel',',');"
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover.csv',        'tmp_orig.br_citycover',',');"
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dust.csv',   'tmp_orig.br_citycover_dust',',');"
+psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dustDEL.csv','tmp_orig.br_citycover_dustdel',',');"
 
 ## FDW CM
 psql postgres://postgres@localhost/${DATALAKE_DBNAME} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover.csv',        'tmp_orig.cm_citycover',',');"
