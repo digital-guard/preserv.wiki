@@ -203,8 +203,6 @@ psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,stri
 
 psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql # Ajustes de poeiras
 
-
-
 psql ${DB_URL} -c"
 --TRUNCATE osmc.jurisdiction_geom_buffer_clipped;
 INSERT INTO osmc.jurisdiction_geom_buffer_clipped
@@ -212,7 +210,13 @@ SELECT r.isolabel_ext, ST_Intersection(s.geom,r.geom)
 FROM optim.jurisdiction_geom_buffer r
 LEFT JOIN
 (
-  SELECT isolabel_ext, ST_Union(ggeohash.draw_cell_bybox(bbox,true,ST_SRID(geom))) AS geom
+  SELECT isolabel_ext,
+    ST_Union(CASE split_part(isolabel_ext,'-',1)
+    WHEN 'BR' THEN afa.br_decode(cbits)
+    WHEN 'CM' THEN afa.cm_decode(cbits)
+    WHEN 'CO' THEN afa.co_decode(cbits)
+    WHEN 'SV' THEN afa.sv_decode(cbits)
+    END) AS geom
   FROM osmc.coverage
   GROUP BY isolabel_ext
 ) s
