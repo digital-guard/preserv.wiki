@@ -1,6 +1,6 @@
 ## Base de dados e domínios:
 
-- <strike>`dl03t_main`: https://old.osm.codes</strike>
+- <strike>`dl03t_main`:    https://old.osm.codes</strike>
 
 - `dl06t_main` (teste):    https://test.afa.codes
 
@@ -78,7 +78,6 @@ for repo in "${repositories[@]}"; do
         git clone git@github.com:${project}/${repo##*/}.git "$repo_dir"
     fi
 done
-
 
 # 02. Variáveis
 DATALAKE_DBNAME='dl06t_main'
@@ -165,13 +164,16 @@ done
 psql ${DB_URL} -c "COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
 psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 
+# 06. Web service
 
-# 06. Carregar ggeohash
-cd /var/gits/_osmc/GGeohash/src
-make all pg_datalake=${DATALAKE_DBNAME}
+## 06.1 GERAR CODIGOS DOS PAISES
 
-# 07. Coberturas
-## 07.1 Nacionais:
+## 06.2
+psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
+
+## 06.3 Coberturas Nacionais:
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage('BR',1::smallint,'{0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,fT,fN,fP}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CM',1::smallint,'{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}'::text[]         ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CO',1::smallint,'{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}'::text[]       ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
@@ -179,7 +181,7 @@ psql ${DB_URL} -c"SELECT osmc.upsert_coverage('SV',1::smallint,'{0,2,8,a,f,1,3,9
 # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('UY',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('EC',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 
-## 07.2 FDW Municipais:
+## 06.4 Coberturas municipais
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover.csv',                   'tmp_orig.br_citycover',',');"
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dust.csv',              'tmp_orig.br_citycover_dust',',');"
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dustDEL.csv',           'tmp_orig.br_citycover_dustdel',',');"
@@ -192,7 +194,6 @@ psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/d
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv',                'tmp_orig.coverageuy',',');"
 psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/SV/data/coverage.csv',                    'tmp_orig.coveragesv',',');"
 
-## 07.3 Carregar municipais
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.br_citycover;"
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.cm_citycover;"
 
@@ -200,11 +201,9 @@ psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,stri
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragesv;"
 
-## 07.4 Ajustes de poeiras
+psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql # Ajustes de poeiras
 
-psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql
 
-## 07.5
 
 psql ${DB_URL} -c"
 --TRUNCATE osmc.jurisdiction_geom_buffer_clipped;
@@ -220,17 +219,16 @@ LEFT JOIN
 ON r.isolabel_ext  = s.isolabel_ext
 ;"
 
-# 08. Carregar api
-## osm-codes/WS
+# 07. Carregar apis
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 
-# 09. Rodar testes
+# 08. Rodar testes
 psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
 psql ${DB_URL} < /var/gits/_osmc/CO_new/src/assert/gridLib.sql
 
-# 10. Subir docker
+# 09. Subir docker
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  ${DATALAKE_DOCKER}
 
