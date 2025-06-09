@@ -119,8 +119,7 @@ pg_dump --column-inserts --data-only -t ${TB_CDATA}      ${DB_PROD_URL} > ${DUMP
 
 # 03. DROP/CREATE
 cd /var/gits/_dg/preserv/src
-make ini_datalake pg_datalake=${DATALAKE_DBNAME}
-# Ignorar: ERROR:  null value in column "id" of relation "donor" violates not-null constraint
+make ini_datalake pg_datalake=${DATALAKE_DBNAME} # Ignorar: ERROR:  null value in column "id" of relation "donor" violates not-null constraint
 
 # 04. Carregar DUMP
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_JURISD}  # (FUTURO: carregar de stable)
@@ -154,7 +153,7 @@ rm -f "$TMP_CSV"
 for i in "${!CSV_FILES[@]}"; do
   if [[ -f "${CSV_FILES[$i]}" ]]; then
     if [[ $i -eq 0 ]]; then
-      cat "${CSV_FILES[$i]}" >> "$TMP_CSV"
+      cat "${CSV_FILES[$i]}" > "$TMP_CSV"
     else
       tail -n +2 "${CSV_FILES[$i]}" >> "$TMP_CSV"
     fi
@@ -163,8 +162,9 @@ for i in "${!CSV_FILES[@]}"; do
   fi
 done
 
-psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 psql ${DB_URL} -c "COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
+psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
+
 
 # 06. Carregar ggeohash
 cd /var/gits/_osmc/GGeohash/src
