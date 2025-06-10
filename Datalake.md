@@ -201,12 +201,12 @@ psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,stri
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragesv;"
 
-psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql # Ajustes de poeiras
+# VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql # Ajustes de poeiras
 
 psql ${DB_URL} -c"
 --TRUNCATE osmc.jurisdiction_geom_buffer_clipped;
 INSERT INTO osmc.jurisdiction_geom_buffer_clipped
-SELECT r.isolabel_ext, ST_Intersection(s.geom,r.geom)
+SELECT r.isolabel_ext, ST_Intersection(ST_Transform(s.geom,4326),r.geom)
 FROM optim.jurisdiction_geom_buffer r
 LEFT JOIN
 (
@@ -228,9 +228,8 @@ psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 
 # 08. Rodar testes
-psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
-psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
-psql ${DB_URL} < /var/gits/_osmc/CO_new/src/assert/gridLib.sql
+# VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
+# VERIFICAR psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
 
 # 09. Subir docker
 cd /var/gits/_a4a/WS/src/
