@@ -177,7 +177,7 @@ psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage('BR',1::smallint,'{0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,fT,fN,fP}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CM',1::smallint,'{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}'::text[]         ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CO',1::smallint,'{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}'::text[]       ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage('SV',1::smallint,'{0,2,8,a,f,1,3,9,b,e,4,6,c}'::text[]             ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage('SV',1::smallint,'{0,2,8,a,7,1,3,9,b,5,4,6,c}'::text[]             ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('UY',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('EC',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 
