@@ -229,7 +229,7 @@ psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 
 # 08. Rodar testes
 # VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
-# VERIFICAR psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
 
 # 09. Subir docker
 cd /var/gits/_a4a/WS/src/
