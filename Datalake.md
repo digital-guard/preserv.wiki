@@ -136,37 +136,45 @@ psql ${DB_URL} < ${DUMP_FOLDER}/${TB_CDATA_PRE}  # consolidated_data
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_CDATA}      # consolidated_data
 
 # 05. Carregar abreviações
+
+concatenar_csvs_sem_cabecalho() {
+  local -n arquivos=$1  # Referência ao array passado como argumento
+  local destino=$2      # Caminho do arquivo temporário de saída
+
+  for i in "${!arquivos[@]}"; do
+    if [[ -f "${arquivos[$i]}" ]]; then
+      if [[ $i -eq 0 ]]; then
+        cat "${arquivos[$i]}" > "$destino"
+      else
+        tail -n +2 "${arquivos[$i]}" >> "$destino"
+      fi
+    else
+      echo "Aviso: Arquivo não encontrado: ${arquivos[$i]}" >&2
+    fi
+  done
+}
+
 CSV_FILES=(
   /var/gits/_osmc/BR/data/synonym.csv
   /var/gits/_osmc/CM/data-CC0/synonym.csv
   /var/gits/_osmc/CO_new/data/synonym.csv
+  /var/gits/_osmc/SV/data/synonym.csv
   /var/gits/_osmc/EC_new/data/synonym.csv
   /var/gits/_osmc/UY_new/data/synonym.csv
-  /var/gits/_osmc/SV/data/synonym.csv
 )
-
 TMP_CSV="/tmp/all_synonyms.csv"
 rm -f "$TMP_CSV"
 
-# Concatena todos os CSVs removendo o cabeçalho (mantém apenas o primeiro)
-for i in "${!CSV_FILES[@]}"; do
-  if [[ -f "${CSV_FILES[$i]}" ]]; then
-    if [[ $i -eq 0 ]]; then
-      cat "${CSV_FILES[$i]}" > "$TMP_CSV"
-    else
-      tail -n +2 "${CSV_FILES[$i]}" >> "$TMP_CSV"
-    fi
-  else
-    echo "Aviso: Arquivo não encontrado: ${CSV_FILES[$i]}" >&2
-  fi
-done
+concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 
 psql ${DB_URL} -c "COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
 psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 
+rm -f "$TMP_CSV"
+
 # 06. Web service
 
-## 06.1 GERAR CODIGOS DOS PAISES
+## 06.1 GERAR CODIGOS DOS PAISES no pk21
 
 ## 06.2
 psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
@@ -174,32 +182,52 @@ psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
 
 ## 06.3 Coberturas Nacionais:
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage('BR',1::smallint,'{0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,fT,fN,fP}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CM',1::smallint,'{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}'::text[]         ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CO',1::smallint,'{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}'::text[]       ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage('SV',1::smallint,'{0,2,8,a,7,1,3,9,b,5,4,6,c}'::text[]             ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('UY',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('EC',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
+
+ENTRIES=(
+  "BR|1|{0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,fT,fN,fP}|{}"
+  "CM|1|{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}|{}"
+  "CO|1|{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}|{}"
+  "SV|1|{0,2,8,a,7,1,3,9,b,5,4,6,c}|{}"
+)
+for entry in "${ENTRIES[@]}"; do
+  IFS="|" read -r country status coverage overlay <<< "$entry"
+  psql "$DB_URL" -c "SELECT osmc.upsert_coverage('${country}', ${status}::smallint, '${coverage}'::text[], '${overlay}'::text[]);"
+done
+
+# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('BR',1::smallint,'{0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,fT,fN,fP}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
+# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CM',1::smallint,'{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}'::text[]         ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
+# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CO',1::smallint,'{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}'::text[]       ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
+# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('SV',1::smallint,'{0,2,8,a,7,1,3,9,b,5,4,6,c}'::text[]             ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
+# # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('UY',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
+# # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('EC',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
 
 ## 06.4 Coberturas municipais
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover.csv',                   'tmp_orig.br_citycover',',');"
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dust.csv',              'tmp_orig.br_citycover_dust',',');"
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/BR/data/citycover_dustDEL.csv',           'tmp_orig.br_citycover_dustdel',',');"
 
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover.csv',        'tmp_orig.cm_citycover',',');"
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover_dust.csv',   'tmp_orig.cm_citycover_dust',',');"
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CM/data-restricted/citycover_dustDEL.csv','tmp_orig.cm_citycover_dustdel',',');"
+CSV_FILES=(
+  /var/gits/_osmc/BR/data/citycover.csv
+  /var/gits/_osmc/CM/data-restricted/citycover.csv
+  /var/gits/_osmc/CO_new/data/citycover.csv
+  /var/gits/_osmc/SV/data/citycover.csv
+)
+TMP_CSV="/tmp/all_cover.csv"
+rm -f "$TMP_CSV"
 
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/CO_new/data/coverage.csv',                'tmp_orig.coverageco',',');"
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/UY_new/data/coverage.csv',                'tmp_orig.coverageuy',',');"
-psql ${DB_URL} -c"SELECT optim.fdw_generate_direct_csv('/var/gits/_osmc/SV/data/coverage.csv',                    'tmp_orig.coveragesv',',');"
+concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
+
+psql ${DB_URL} -c"
+CREATE TABLE osmc.citycover_raw (
+  isolabel_ext text NOT NULL,
+  status int NOT NULL,
+  base_intlevel int,
+  cover text NOT NULL,
+  overlay text NOT NULL,
+  UNIQUE (isolabel_ext)
+);
+COPY osmc.citycover_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;
+"
 
 psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.br_citycover;"
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.cm_citycover;"
 
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageco;"
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coverageuy;"
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.coveragesv;"
 
 # VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql # Ajustes de poeiras
 
