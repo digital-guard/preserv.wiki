@@ -127,7 +127,6 @@ psql ${DB_URL} < ${DUMP_FOLDER}/${TB_EEZ}     # (FUTURO: carregar de stable)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_BUFFER}
 
 psql ${DB_URL} < /var/gits/_dg/preserv/src/optim-download-ini.sql # donor e donatePack, corrigindo erro reportado no item 03.
-psql ${DB_URL} < /var/gits/_dg/preserv/src/optim-step4-api.sql    # Recriar view materializada, após carregar tabelas de jurisdições e abreviações
 
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_PACK}       # donated_packcomponent
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_PACK_NOT}   # donated_packcomponent
@@ -163,46 +162,27 @@ CSV_FILES=(
   /var/gits/_osmc/UY_new/data/synonym.csv
 )
 TMP_CSV="/tmp/all_synonyms.csv"
-rm -f "$TMP_CSV"
-
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
-
 psql ${DB_URL} -c "COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
 psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
-
 rm -f "$TMP_CSV"
+
+
+# REFRESH MATERIALIZED VIEW, após carregar tabelas com geometrias e abreviações
+REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;
+REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;
+REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym_default_abbrev;
 
 # 06. Web service
 
-## 06.1 GERAR CODIGOS DOS PAISES no pk21
+## 06.1 GERAR CODIGOS DOS PAISES
 
 ## 06.2
 psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
 
-## 06.3 Coberturas Nacionais:
-
-ENTRIES=(
-  "BR|1|{0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,fT,fN,fP}|{}"
-  "CM|1|{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}|{}"
-  "CO|1|{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}|{}"
-  "SV|1|{0,2,8,a,7,1,3,9,b,5,4,6,c}|{}"
-)
-for entry in "${ENTRIES[@]}"; do
-  IFS="|" read -r country status coverage overlay <<< "$entry"
-  psql "$DB_URL" -c "SELECT osmc.upsert_coverage('${country}', ${status}::smallint, '${coverage}'::text[], '${overlay}'::text[]);"
-done
-
-# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('BR',1::smallint,'{0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,fT,fN,fP}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CM',1::smallint,'{b,c,d,e,8,9,a,4,5,6,7,1,2,3,0}'::text[]         ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('CO',1::smallint,'{8,a,1,3,9,b,4,6,c,e,5,7,d,0,2,f}'::text[]       ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-# psql ${DB_URL} -c"SELECT osmc.upsert_coverage('SV',1::smallint,'{0,2,8,a,7,1,3,9,b,5,4,6,c}'::text[]             ,'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-# # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('UY',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-# # psql ${DB_URL} -c"SELECT osmc.upsert_coverage('EC',1::smallint,'{00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15}'::text[],'{}'::text[]);" # (FUTURO: ler do conf.yaml)
-
-## 06.4 Coberturas municipais
-
+## 06.3 Coberturas:
 CSV_FILES=(
   /var/gits/_osmc/BR/data/citycover.csv
   /var/gits/_osmc/CM/data-restricted/citycover.csv
@@ -210,46 +190,35 @@ CSV_FILES=(
   /var/gits/_osmc/SV/data/citycover.csv
 )
 TMP_CSV="/tmp/all_cover.csv"
-rm -f "$TMP_CSV"
-
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 
-psql ${DB_URL} -c"
-CREATE TABLE osmc.citycover_raw (
-  isolabel_ext text NOT NULL,
-  status int NOT NULL,
-  base_intlevel int,
-  cover text NOT NULL,
-  overlay text NOT NULL,
-  UNIQUE (isolabel_ext)
-);
-COPY osmc.citycover_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;
-"
+cat <<EOF > "$TMP_CSV"
+isolabel_ext,status,cover,overlay
+BR,1,"0 1 2 3 4 5 6 7 8 9 a b c d e fT fN fP",""
+CM,1,"b c d e 8 9 a 4 5 6 7 1 2 3 0",""
+CO,1,"8 a 1 3 9 b 4 6 c e 5 7 d 0 2 f",""
+SV,1,"0 2 8 a 7 1 3 9 b 5 4 6 c",""
+EOF
 
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM tmp_orig.br_citycover;"
+psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_raw;"
+psql ${DB_URL} -c"COPY osmc.citycover_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
+psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM osmc.citycover_raw;"
+rm -f "$TMP_CSV"
 
+## 06.4 Poeiras:
+CSV_FILES=(
+  /var/gits/_osmc/BR_new/data/citycover_dust.csv
+  /var/gits/_osmc/CM/data-restricted/citycover_dust.csv
+)
+TMP_CSV="/tmp/all_dust.csv"
+concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
+psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_dust_raw;"
+psql ${DB_URL} -c"COPY osmc.citycover_dust_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
+psql ${DB_URL} -c"SELECT osmc.update_citycover_dust_cell();"
+rm -f "$TMP_CSV"
 
-# VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/dustUpdate.sql # Ajustes de poeiras
-
-psql ${DB_URL} -c"
---TRUNCATE osmc.jurisdiction_geom_buffer_clipped;
-INSERT INTO osmc.jurisdiction_geom_buffer_clipped
-SELECT r.isolabel_ext, ST_Intersection(ST_Transform(s.geom,4326),r.geom)
-FROM optim.jurisdiction_geom_buffer r
-LEFT JOIN
-(
-  SELECT isolabel_ext,
-    ST_Union(CASE split_part(isolabel_ext,'-',1)
-    WHEN 'BR' THEN afa.br_decode(cbits)
-    WHEN 'CM' THEN afa.cm_decode(cbits)
-    WHEN 'CO' THEN afa.co_decode(cbits)
-    WHEN 'SV' THEN afa.sv_decode(cbits)
-    END) AS geom
-  FROM osmc.coverage
-  GROUP BY isolabel_ext
-) s
-ON r.isolabel_ext  = s.isolabel_ext
-;"
+## 06.5  :
+psql ${DB_URL} -c"SELECT osmc.refresh_jurisdiction_coverage_geom();"
 
 # 07. Carregar apis
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
