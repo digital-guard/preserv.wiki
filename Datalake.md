@@ -167,9 +167,9 @@ psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV 
 rm -f "$TMP_CSV"
 
 # REFRESH MATERIALIZED VIEW, após carregar tabelas com geometrias e abreviações
-REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;
-REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;
-REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym_default_abbrev;
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym_default_abbrev;"
 
 # 06. Web service
 
