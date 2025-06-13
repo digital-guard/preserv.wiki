@@ -135,7 +135,6 @@ psql ${DB_URL} < ${DUMP_FOLDER}/${TB_CDATA_PRE}  # consolidated_data
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_CDATA}      # consolidated_data
 
 # 05. Carregar abreviações
-
 concatenar_csvs_sem_cabecalho() {
   local -n arquivos=$1  # Referência ao array passado como argumento
   local destino=$2      # Caminho do arquivo temporário de saída
@@ -166,7 +165,6 @@ concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 psql ${DB_URL} -c "COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
 psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
-
 
 # REFRESH MATERIALIZED VIEW, após carregar tabelas com geometrias e abreviações
 REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;
