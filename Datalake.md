@@ -79,10 +79,15 @@ for repo in "${repositories[@]}"; do
     fi
 done
 
-# 02. Variáveis
+# 02. Configurar variáveis
 DATALAKE_DBNAME='dl06t_main'
 DATALAKE_DOCKER='pgrestDL06'
+
+DATALAKE_PROD='dl05s_main'
+
 DB_URL="postgres://postgres@localhost/${DATALAKE_DBNAME}"
+DB_PROD_URL="postgres://postgres@localhost/${DATALAKE_PROD}"
+DUMP_FOLDER="${HOME}/dump_production"
 
 TB_JURISD='optim.jurisdiction'
 TB_GEOM='optim.jurisdiction_geom'
@@ -93,20 +98,17 @@ TB_PACK_NOT='optim.donated_packcomponent_not_approved'
 TB_PACK_CLOUD='optim.donated_packcomponent_cloudcontrol'
 TB_CDATA_PRE='optim.consolidated_data_pre'
 TB_CDATA='optim.consolidated_data'
-
 TB_ABBREV='optim.jurisdiction_abbrev_option'
 TB_ABBREV_REF='optim.jurisdiction_abbrev_ref'
-
-DUMP_FOLDER="${HOME}/dump_production"
-DB_PROD_URL="postgres://postgres@localhost/dl05s_main"
 
 # 03. Parar docker
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose stop ${DATALAKE_DOCKER}
 
-# 04. DUMP de dados em produção
+# 04. DUMP da produção
 mkdir ${DUMP_FOLDER}
-pg_dump --disable-triggers --column-inserts --data-only -t ${TB_JURISD} ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_JURISD}
+pg_dump --disable-triggers \
+        --column-inserts --data-only -t ${TB_JURISD}     ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_JURISD}
 pg_dump --column-inserts --data-only -t ${TB_GEOM}       ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_GEOM}
 pg_dump --column-inserts --data-only -t ${TB_EEZ}        ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_EEZ}
 pg_dump --column-inserts --data-only -t ${TB_BUFFER}     ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_BUFFER}
@@ -118,12 +120,12 @@ pg_dump --column-inserts --data-only -t ${TB_CDATA}      ${DB_PROD_URL} > ${DUMP
 
 # 03. DROP/CREATE
 cd /var/gits/_dg/preserv/src
-make ini_datalake pg_datalake=${DATALAKE_DBNAME} # Ignorar: ERROR:  null value in column "id" of relation "donor" violates not-null constraint
+make ini_datalake pg_datalake=${DATALAKE_DBNAME} # Ignorar o erro: null value in column "id" of relation "donor" violates not-null constraint
 
 # 04. Carregar DUMP
-psql ${DB_URL} < ${DUMP_FOLDER}/${TB_JURISD}  # (FUTURO: carregar de stable)
-psql ${DB_URL} < ${DUMP_FOLDER}/${TB_GEOM}    # (FUTURO: carregar de stable)
-psql ${DB_URL} < ${DUMP_FOLDER}/${TB_EEZ}     # (FUTURO: carregar de stable)
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_JURISD} # (FUTURO: carregar de stable)
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_GEOM}   # (FUTURO: carregar de stable)
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_EEZ}    # (FUTURO: carregar de stable)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_BUFFER}
 
 psql ${DB_URL} < /var/gits/_dg/preserv/src/optim-download-ini.sql # donor e donatePack, corrigindo erro reportado no item 03.
@@ -163,19 +165,14 @@ CSV_FILES=(
 TMP_CSV="/tmp/all_synonyms.csv"
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 psql ${DB_URL} -c "COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
-psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
+psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV'                                WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
-
-# REFRESH MATERIALIZED VIEW, após carregar tabelas com geometrias e abreviações
-psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;"
-psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;"
-psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym_default_abbrev;"
 
 # 06. Web service
 
-## 06.1 GERAR CODIGOS DOS PAISES
+## 06.1 GERAR E INSTALAR CODIGOS DOS PAISES
 
-## 06.2
+## 06.2 Dependências
 psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
@@ -189,17 +186,13 @@ CSV_FILES=(
 )
 TMP_CSV="/tmp/all_cover.csv"
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
-
 cat <<EOF >> "$TMP_CSV"
 BR,1,,0 1 2 3 4 5 6 7 8 9 a b c d e fT fN fP,
 CM,1,,b c d e 8 9 a 4 5 6 7 1 2 3 0,
 CO,1,,8 a 1 3 9 b 4 6 c e 5 7 d 0 2 f,
 SV,1,,0 2 8 a 7 1 3 9 b 5 4 6 c,
 EOF
-
-psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_raw;"
-psql ${DB_URL} -c"COPY osmc.citycover_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
-psql ${DB_URL} -c"SELECT osmc.upsert_coverage(isolabel_ext,status::smallint,string_to_array(cover,' ',',')::text[],string_to_array(overlay,' ',',')::text[]) FROM osmc.citycover_raw;"
+psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_raw; COPY osmc.citycover_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
 
 ## 06.4 Poeiras:
@@ -209,13 +202,17 @@ CSV_FILES=(
 )
 TMP_CSV="/tmp/all_dust.csv"
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
-psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_dust_raw;"
-psql ${DB_URL} -c"COPY osmc.citycover_dust_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
-psql ${DB_URL} -c"SELECT osmc.update_citycover_dust_cell();"
+psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_dust_raw; COPY osmc.citycover_dust_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
 
 ## 06.5  :
-psql ${DB_URL} -c"SELECT osmc.refresh_jurisdiction_coverage_geom();"
+# REFRESH MATERIALIZED VIEW, após carregar tabelas com geometrias e abreviações
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym_default_abbrev;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvjurisdiction_bbox_border;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwcoverage;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geom_buffer_clipped;"
 
 # 07. Carregar apis
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
@@ -229,13 +226,16 @@ psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  ${DATALAKE_DOCKER}
 
-### Quando necessário:
-# Atualizar site afa.codes
+# 10. QUANDO NECESSÁRIO:
+# 10.1 Atualizar site afa.codes
 rm -rf /var/www/osm.codes
 cp -rf /var/gits/_osmc/gridMap-draftPages /var/www/osm.codes
 
 cd /var/gits/_dg/preserv/src/
 sudo bash fixaPermissoes.sh /var/www/osm.codes
 
-# Atualizar nginx
+# 10.2 Atualizar nginx
+sudo cat /var/gits/_osmc/WS/src/config.nginx > /etc/nginx/sites-available/osm.codes
+sudo nginx -t
+sudo nginx -s reload
 ```
