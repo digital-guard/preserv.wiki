@@ -218,6 +218,7 @@ psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwcoverage;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geom_buffer_clipped;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_coverage;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geojson_from_isolabel;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geojson_from_isolabel2;"
 
 # 08. Rodar testes
 # VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
