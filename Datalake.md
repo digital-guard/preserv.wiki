@@ -205,18 +205,19 @@ concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_dust_raw; COPY osmc.citycover_dust_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
 
-## 06.5  :
-# REFRESH MATERIALIZED VIEW, após carregar tabelas com geometrias e abreviações
+# 07. Carregar apis
+psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
+
+# 08 Refresh em materialized views:
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym_default_abbrev;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvjurisdiction_bbox_border;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwcoverage;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geom_buffer_clipped;"
-
-# 07. Carregar apis
-psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
-psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_coverage;"
+psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geojson_from_isolabel;"
 
 # 08. Rodar testes
 # VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
