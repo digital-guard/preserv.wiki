@@ -177,7 +177,12 @@ psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
 
-## 06.3 Coberturas:
+## 06.3 Carregar apis:
+psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
+psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
+
+# 07 Coberturas:
+## 07.1 Coberturas:
 CSV_FILES=(
   /var/gits/_osmc/BR/data/citycover.csv
   /var/gits/_osmc/CM/data-restricted/citycover.csv
@@ -195,7 +200,7 @@ EOF
 psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_raw; COPY osmc.citycover_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
 
-## 06.4 Poeiras:
+## 07.2 Poeiras:
 CSV_FILES=(
   /var/gits/_osmc/BR_new/data/citycover_dust.csv
   /var/gits/_osmc/CM/data-restricted/citycover_dust.csv
@@ -204,10 +209,6 @@ TMP_CSV="/tmp/all_dust.csv"
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_dust_raw; COPY osmc.citycover_dust_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
-
-# 07. Carregar apis
-psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
-psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 
 # 08 Refresh em materialized views:
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;"
