@@ -212,7 +212,6 @@ rm -f "$TMP_CSV"
 
 # 08 Refresh em materialized views:
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;"
-psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym_default_abbrev;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvjurisdiction_bbox_border;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwcoverage;"
