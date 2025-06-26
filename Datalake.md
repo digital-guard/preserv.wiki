@@ -172,6 +172,35 @@ rm -f "$TMP_CSV"
 
 ## 06.1 GERAR E INSTALAR CODIGOS DOS PAISES
 
+pushd ~/BR
+make clean_sql PG_DB=dl06t_main PG_VERSION=14
+make build PG_DB=dl06t_main PG_VERSION=14
+make install PG_DB=dl06t_main PG_VERSION=14
+make clean PG_DB=dl06t_main PG_VERSION=14
+make load_sql PG_DB=dl06t_main PG_VERSION=14
+make test PG_DB=dl06t_main PG_VERSION=14
+
+pushd ~/CM
+make build PG_DB=dl06t_main PG_VERSION=14
+make install PG_DB=dl06t_main PG_VERSION=14
+make clean PG_DB=dl06t_main PG_VERSION=14
+make load_sql PG_DB=dl06t_main PG_VERSION=14
+make test PG_DB=dl06t_main PG_VERSION=14
+
+pushd ~/CO
+make build PG_DB=dl06t_main PG_VERSION=14
+make install PG_DB=dl06t_main PG_VERSION=14
+make clean PG_DB=dl06t_main PG_VERSION=14
+make load_sql PG_DB=dl06t_main PG_VERSION=14
+make test PG_DB=dl06t_main PG_VERSION=14
+
+pushd ~/SV
+make build PG_DB=dl06t_main PG_VERSION=14
+make install PG_DB=dl06t_main PG_VERSION=14
+make clean PG_DB=dl06t_main PG_VERSION=14
+make load_sql PG_DB=dl06t_main PG_VERSION=14
+make test PG_DB=dl06t_main PG_VERSION=14
+
 ## 06.2 Dependências
 psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
