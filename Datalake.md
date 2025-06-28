@@ -6,7 +6,6 @@
 
 - `dl05s_main` (produção): https://afa.codes
 
-
 ## Passos recriação datalake
 
 ```sh
@@ -48,6 +47,8 @@ repositories=(
     osmc/WS
     osmc/gridMap-draftPages
     osmc/NaturalCodes
+    osmc/AFAcodes-softwareGen
+    osmc/swagger
 )
 
 # Base directory for repositories
@@ -81,6 +82,7 @@ done
 
 # 02. Configurar variáveis
 DATALAKE_DBNAME='dl06t_main'
+DATALAKE_DB_PG_VERSION=14
 DATALAKE_DOCKER='pgrestDL06'
 
 DATALAKE_PROD='dl05s_main'
@@ -170,43 +172,55 @@ rm -f "$TMP_CSV"
 
 # 06. Web service
 
-## 06.1 GERAR E INSTALAR CODIGOS DOS PAISES
+## 06.1 GERAR software dos países no PK21, conforme https://git.osm.codes/AFAcodes-softwareGen/blob/main/tpl-c/README.md
+pushd /var/gits/_osmc/AFAcodes-softwareGen/
+git pull
 
-pushd ~/BR
-make clean_sql PG_DB=dl06t_main PG_VERSION=14
-make build PG_DB=dl06t_main PG_VERSION=14
-make install PG_DB=dl06t_main PG_VERSION=14
-make clean PG_DB=dl06t_main PG_VERSION=14
-make load_sql PG_DB=dl06t_main PG_VERSION=14
-make test PG_DB=dl06t_main PG_VERSION=14
+sudo rm -rf /tmp/gridConf* ~/BR
+sudo make br-c outPath='/tmp/gridConfC'
+sudo mv /tmp/gridConfC/BR ~/
 
-pushd ~/CM
-make build PG_DB=dl06t_main PG_VERSION=14
-make install PG_DB=dl06t_main PG_VERSION=14
-make clean PG_DB=dl06t_main PG_VERSION=14
-make load_sql PG_DB=dl06t_main PG_VERSION=14
-make test PG_DB=dl06t_main PG_VERSION=14
+sudo rm -rf /tmp/gridConf* ~/CM
+sudo make cm-c outPath='/tmp/gridConfC'
+sudo mv /tmp/gridConfC/CM ~/
 
-pushd ~/CO
-make build PG_DB=dl06t_main PG_VERSION=14
-make install PG_DB=dl06t_main PG_VERSION=14
-make clean PG_DB=dl06t_main PG_VERSION=14
-make load_sql PG_DB=dl06t_main PG_VERSION=14
-make test PG_DB=dl06t_main PG_VERSION=14
+sudo rm -rf /tmp/gridConf* ~/CO
+sudo make co-c outPath='/tmp/gridConfC'
+sudo mv /tmp/gridConfC/CO ~/
 
-pushd ~/SV
-make build PG_DB=dl06t_main PG_VERSION=14
-make install PG_DB=dl06t_main PG_VERSION=14
-make clean PG_DB=dl06t_main PG_VERSION=14
-make load_sql PG_DB=dl06t_main PG_VERSION=14
-make test PG_DB=dl06t_main PG_VERSION=14
+sudo rm -rf /tmp/gridConf* ~/SV
+sudo make sv-c outPath='/tmp/gridConfC'
+sudo mv /tmp/gridConfC/SV ~/
 
-## 06.2 Dependências
+## 06.2 INSTALAR software dos países:
+
+run_make() {
+  local dir=$1
+  pushd "$dir" || exit
+
+  if [[ "$dir" == "BR" ]]; then
+    make clean_sql PG_DB="$PG_DB" PG_VERSION="$PG_VERSION"
+  fi
+
+  make build     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make install   PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make clean     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make load_sql  PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make test      PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+
+  popd || exit
+}
+
+for country in BR CM CO SV; do
+  run_make "$country"
+done
+
+## 06.3 Dependências
 psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
 
-## 06.3 Carregar apis:
+## 06.4 Carregar apis:
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01geoUriExt-api.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 
@@ -247,7 +261,6 @@ psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwcoverage;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geom_buffer_clipped;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_coverage;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geojson_from_isolabel;"
-psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geojson_from_isolabel2;"
 
 # 08. Rodar testes
 # VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
@@ -269,4 +282,23 @@ sudo bash fixaPermissoes.sh /var/www/osm.codes
 sudo cat /var/gits/_osmc/WS/src/config.nginx > /etc/nginx/sites-available/osm.codes
 sudo nginx -t
 sudo nginx -s reload
+
+# 10.3 Atualizar PostgREST
+cd /var/gits/_a4a/WS/src
+sudo docker-compose pull
+sudo docker-compose up -d --force-recreate
+
+DATALAKE_DOCKER='pgrestDL06'
+sudo docker-compose stop ${DATALAKE_DOCKER}
+sudo docker-compose  up -d  ${DATALAKE_DOCKER}
+
+DATALAKE_DOCKER='pgrestDL05'
+sudo docker-compose stop ${DATALAKE_DOCKER}
+sudo docker-compose  up -d  ${DATALAKE_DOCKER}
+
+# 10.4 Atualizar Swagger
+rm -rf /var/www/swagger
+cp -rf /var/gits/_osmc/swagger /var/www/swagger
+cd /var/gits/_dg/preserv/src/
+sudo bash fixaPermissoes.sh /var/www/osm.codes/swagger
 ```
