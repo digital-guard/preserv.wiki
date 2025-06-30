@@ -9,7 +9,29 @@
 ## Passos recriação datalake
 
 ```sh
-# 01. Atualizar repositórios
+
+# 01. Configurar variáveis
+DATALAKE_DBNAME='dl06t_main'
+DATALAKE_DB_PG_VERSION=14
+DATALAKE_DOCKER='pgrestDL06'
+
+DATALAKE_PROD='dl05s_main'
+
+DB_URL="postgres://postgres@localhost/${DATALAKE_DBNAME}"
+DB_PROD_URL="postgres://postgres@localhost/${DATALAKE_PROD}"
+DUMP_FOLDER="${HOME}/dump_production"
+
+TB_JURISD='optim.jurisdiction'
+TB_GEOM='optim.jurisdiction_geom'
+TB_EEZ='optim.jurisdiction_eez'
+TB_BUFFER='optim.jurisdiction_geom_buffer'
+TB_PACK='optim.donated_packcomponent '
+TB_PACK_NOT='optim.donated_packcomponent_not_approved'
+TB_PACK_CLOUD='optim.donated_packcomponent_cloudcontrol'
+TB_CDATA_PRE='optim.consolidated_data_pre'
+TB_CDATA='optim.consolidated_data'
+TB_ABBREV='optim.jurisdiction_abbrev_option'
+TB_ABBREV_REF='optim.jurisdiction_abbrev_ref'
 
 # Define project mappings
 declare -A projects=(
@@ -54,6 +76,8 @@ repositories=(
 # Base directory for repositories
 base_dir="/var/gits"
 
+# 02. Atualizar repositórios
+
 # Loop through each repository
 for repo in "${repositories[@]}"; do
     prefix=${repo%%/*}
@@ -79,29 +103,6 @@ for repo in "${repositories[@]}"; do
         git clone git@github.com:${project}/${repo##*/}.git "$repo_dir"
     fi
 done
-
-# 02. Configurar variáveis
-DATALAKE_DBNAME='dl06t_main'
-DATALAKE_DB_PG_VERSION=14
-DATALAKE_DOCKER='pgrestDL06'
-
-DATALAKE_PROD='dl05s_main'
-
-DB_URL="postgres://postgres@localhost/${DATALAKE_DBNAME}"
-DB_PROD_URL="postgres://postgres@localhost/${DATALAKE_PROD}"
-DUMP_FOLDER="${HOME}/dump_production"
-
-TB_JURISD='optim.jurisdiction'
-TB_GEOM='optim.jurisdiction_geom'
-TB_EEZ='optim.jurisdiction_eez'
-TB_BUFFER='optim.jurisdiction_geom_buffer'
-TB_PACK='optim.donated_packcomponent '
-TB_PACK_NOT='optim.donated_packcomponent_not_approved'
-TB_PACK_CLOUD='optim.donated_packcomponent_cloudcontrol'
-TB_CDATA_PRE='optim.consolidated_data_pre'
-TB_CDATA='optim.consolidated_data'
-TB_ABBREV='optim.jurisdiction_abbrev_option'
-TB_ABBREV_REF='optim.jurisdiction_abbrev_ref'
 
 # 03. Parar docker
 cd /var/gits/_a4a/WS/src/
@@ -284,7 +285,7 @@ sudo nginx -t
 sudo nginx -s reload
 
 # 10.3 Atualizar PostgREST
-cd /var/gits/_a4a/WS/src
+pushd /var/gits/_a4a/WS/src
 sudo docker-compose pull
 sudo docker-compose up -d --force-recreate
 
@@ -300,5 +301,5 @@ sudo docker-compose  up -d  ${DATALAKE_DOCKER}
 rm -rf /var/www/swagger
 cp -rf /var/gits/_osmc/swagger /var/www/swagger
 cd /var/gits/_dg/preserv/src/
-sudo bash fixaPermissoes.sh /var/www/osm.codes/swagger
+sudo bash fixaPermissoes.sh /var/www/swagger
 ```
