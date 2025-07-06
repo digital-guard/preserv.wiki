@@ -280,7 +280,8 @@ cd /var/gits/_dg/preserv/src/
 sudo bash fixaPermissoes.sh /var/www/osm.codes
 
 # 10.2 Atualizar nginx
-sudo cat /var/gits/_osmc/WS/src/config.nginx > /etc/nginx/sites-available/osm.codes
+sudo mv /var/gits/_osmc/WS/src/config.nginx /etc/nginx/sites-available/osm.codes
+sudo chown root:root /etc/nginx/sites-available/osm.codes
 sudo nginx -t
 sudo nginx -s reload
 
