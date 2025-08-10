@@ -167,8 +167,9 @@ CSV_FILES=(
 )
 TMP_CSV="/tmp/all_synonyms.csv"
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
-psql ${DB_URL} -c "TRUNCATE TABLE ${TB_ABBREV_REF}; COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
-psql ${DB_URL} -c "TRUNCATE TABLE ${TB_ABBREV};     COPY ${TB_ABBREV}     FROM '$TMP_CSV'                                WITH DELIMITER ',' CSV HEADER;"
+psql ${DB_URL} -c "TRUNCATE TABLE ${TB_ABBREV_REF} CASCADE;"
+psql ${DB_URL} -c "COPY ${TB_ABBREV_REF} FROM '/var/gits/_osmc/BR/data/synonym_ref.csv' WITH DELIMITER ',' CSV HEADER;"
+psql ${DB_URL} -c "COPY ${TB_ABBREV}     FROM '$TMP_CSV'                                WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
 
 # 06. Web service
