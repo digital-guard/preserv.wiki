@@ -237,7 +237,7 @@ CSV_FILES=(
 TMP_CSV="/tmp/all_cover.csv"
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 cat <<EOF >> "$TMP_CSV"
-BR,1,,a b e f 8 9 c d 2 3 6 7 1 4 5 0T 0N 0P,,,
+BR,1,,0 1 2 3 4 5 6 7 8 9 a b c d e fT fN fP,,,
 CM,1,,b c d e 8 9 a 4 5 6 7 1 2 3 0,,,
 CO,1,,8 a 1 3 9 b 4 6 c e 5 7 d 0 2 f,,,
 SV,1,,0 2 8 a 7 1 3 9 b 5 4 6 c,,,
