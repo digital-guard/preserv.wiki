@@ -241,9 +241,9 @@ TMP_CSV="/tmp/all_cover.csv"
 concatenar_csvs_sem_cabecalho CSV_FILES "$TMP_CSV"
 cat <<EOF >> "$TMP_CSV"
 BR,1,,14a 14b 14e 14f 148 149 14c 14d 142 143 146 147 141 144 145 140T 140P 140N,,,
-CM,1,,b c d e 8 9 a 4 5 6 7 1 2 3 0,,,
-CO,1,,8 a 1 3 9 b 4 6 c e 5 7 d 0 2 f,,,
-SV,1,,0 2 8 a 7 1 3 9 b 5 4 6 c,,,
+CM,1,,1fb 1fc 1fd 1fe 1f8 1f9 1fa 1f4 1f5 1f6 1f7 1f1 1f2 1f3 1f0,,,
+CO,1,,2C8 2Ca 2C1 2C3 2C9 2Cb 2C4 2C6 2Cc 2Ce 2C5 2C7 2Cd 2C0 2C2 2Cf,,,
+SV,1,,390 392 398 39a 397 391 393 399 39b 395 394 396 39c,,,
 EOF
 psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_raw; COPY osmc.citycover_raw FROM '$TMP_CSV' WITH DELIMITER ',' CSV HEADER;"
 rm -f "$TMP_CSV"
