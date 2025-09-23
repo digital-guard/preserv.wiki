@@ -23,7 +23,6 @@ DUMP_FOLDER="${HOME}/dump_production"
 
 TB_JURISD='optim.jurisdiction'
 TB_GEOM='optim.jurisdiction_geom'
-TB_GEOM_PRESERVED='optim.jurisdiction_geom_preservd'
 TB_EEZ='optim.jurisdiction_eez'
 TB_BUFFER='optim.jurisdiction_geom_buffer'
 TB_PACK='optim.donated_packcomponent '
@@ -114,7 +113,6 @@ mkdir ${DUMP_FOLDER}
 pg_dump --disable-triggers \
         --column-inserts --data-only -t ${TB_JURISD}     ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_JURISD}
 pg_dump --column-inserts --data-only -t ${TB_GEOM}       ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_GEOM}
-pg_dump --column-inserts --data-only -t ${TB_GEOM_PRESERVED}       ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_GEOM_PRESERVED}
 pg_dump --column-inserts --data-only -t ${TB_EEZ}        ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_EEZ}
 pg_dump --column-inserts --data-only -t ${TB_BUFFER}     ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_BUFFER}
 pg_dump --column-inserts --data-only -t ${TB_PACK}       ${DB_PROD_URL} > ${DUMP_FOLDER}/${TB_PACK}
