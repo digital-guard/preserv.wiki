@@ -256,7 +256,6 @@ psql ${DB_URL} -c"TRUNCATE TABLE osmc.citycover_dust_raw; COPY osmc.citycover_du
 rm -f "$TMP_CSV"
 
 # 08 Refresh em materialized views:
-psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW optim.mvwjurisdiction_geomeez;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW mvwjurisdiction_synonym;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvjurisdiction_bbox_border;"
 psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwcoverage;"
