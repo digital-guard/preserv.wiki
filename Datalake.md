@@ -128,7 +128,6 @@ make ini_datalake pg_datalake=${DATALAKE_DBNAME} # Ignorar o erro: null value in
 # 04. Carregar DUMP
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_JURISD} # (FUTURO: carregar de stable)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_GEOM}   # (FUTURO: carregar de stable)
-psql ${DB_URL} < ${DUMP_FOLDER}/${TB_GEOM_PRESERVED}   # (FUTURO: carregar de stable)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_EEZ}    # (FUTURO: carregar de stable)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_BUFFER}
 
