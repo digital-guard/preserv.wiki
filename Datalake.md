@@ -9,6 +9,40 @@
 ## Passos recriação datalake
 
 ```sh
+# 00. Funções
+concatenar_csvs_sem_cabecalho() {
+  local -n arquivos=$1  # Referência ao array passado como argumento
+  local destino=$2      # Caminho do arquivo temporário de saída
+
+  for i in "${!arquivos[@]}"; do
+    if [[ -f "${arquivos[$i]}" ]]; then
+      if [[ $i -eq 0 ]]; then
+        cat "${arquivos[$i]}" > "$destino"
+      else
+        tail -n +2 "${arquivos[$i]}" >> "$destino"
+      fi
+    else
+      echo "Aviso: Arquivo não encontrado: ${arquivos[$i]}" >&2
+    fi
+  done
+}
+
+run_make() {
+  local dir=$1
+  pushd "$dir" || exit
+
+  if [[ "$dir" == "BR" ]]; then
+    make clean_sql PG_DB="$PG_DB" PG_VERSION="$PG_VERSION"
+  fi
+
+  make build     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make install   PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make clean     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make load_sql  PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make test      PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+
+  popd || exit
+}
 
 # 01. Configurar variáveis
 DATALAKE_DBNAME='dl06t_main'
@@ -126,7 +160,7 @@ cd /var/gits/_dg/preserv/src
 make ini_datalake pg_datalake=${DATALAKE_DBNAME} # Ignorar o erro: null value in column "id" of relation "donor" violates not-null constraint
 
 # 04. Carregar DUMP
-psql ${DB_URL} < ${DUMP_FOLDER}/${TB_JURISD} # (FUTURO: carregar de stable)
+psql ${DB_URL} < ${DUMP_FOLDER}/${TB_JURISD} # (FUTURO: carregar de preserv)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_GEOM}   # (FUTURO: carregar de stable)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_EEZ}    # (FUTURO: carregar de stable)
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_BUFFER}
@@ -140,23 +174,6 @@ psql ${DB_URL} < ${DUMP_FOLDER}/${TB_CDATA_PRE}  # consolidated_data
 psql ${DB_URL} < ${DUMP_FOLDER}/${TB_CDATA}      # consolidated_data
 
 # 05. Carregar abreviações
-concatenar_csvs_sem_cabecalho() {
-  local -n arquivos=$1  # Referência ao array passado como argumento
-  local destino=$2      # Caminho do arquivo temporário de saída
-
-  for i in "${!arquivos[@]}"; do
-    if [[ -f "${arquivos[$i]}" ]]; then
-      if [[ $i -eq 0 ]]; then
-        cat "${arquivos[$i]}" > "$destino"
-      else
-        tail -n +2 "${arquivos[$i]}" >> "$destino"
-      fi
-    else
-      echo "Aviso: Arquivo não encontrado: ${arquivos[$i]}" >&2
-    fi
-  done
-}
-
 CSV_FILES=(
   /var/gits/_osmc/BR/data/synonym.csv
   /var/gits/_osmc/CM/data-CC0/synonym.csv
@@ -195,24 +212,6 @@ sudo make sv-c outPath='/tmp/gridConfC'
 sudo mv /tmp/gridConfC/SV ~/
 
 ## 06.2 INSTALAR software dos países:
-
-run_make() {
-  local dir=$1
-  pushd "$dir" || exit
-
-  if [[ "$dir" == "BR" ]]; then
-    make clean_sql PG_DB="$PG_DB" PG_VERSION="$PG_VERSION"
-  fi
-
-  make build     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make install   PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make clean     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make load_sql  PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make test      PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-
-  popd || exit
-}
-
 for country in BR CM CO SV; do
   run_make "$country"
 done
