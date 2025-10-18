@@ -9,42 +9,7 @@
 ## Passos recriação datalake
 
 ```sh
-# 00. Funções
-concatenar_csvs_sem_cabecalho() {
-  local -n arquivos=$1  # Referência ao array passado como argumento
-  local destino=$2      # Caminho do arquivo temporário de saída
-
-  for i in "${!arquivos[@]}"; do
-    if [[ -f "${arquivos[$i]}" ]]; then
-      if [[ $i -eq 0 ]]; then
-        cat "${arquivos[$i]}" > "$destino"
-      else
-        tail -n +2 "${arquivos[$i]}" >> "$destino"
-      fi
-    else
-      echo "Aviso: Arquivo não encontrado: ${arquivos[$i]}" >&2
-    fi
-  done
-}
-
-run_make() {
-  local dir=$1
-  pushd "$dir" || exit
-
-  if [[ "$dir" == "BR" ]]; then
-    make clean_sql PG_DB="$PG_DB" PG_VERSION="$PG_VERSION"
-  fi
-
-  make build     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make install   PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make clean     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make load_sql  PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make test      PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-
-  popd || exit
-}
-
-# 01. Configurar variáveis
+# 00. Configurar variáveis
 DATALAKE_DBNAME='dl06t_main'
 DATALAKE_DB_PG_VERSION=14
 DATALAKE_DOCKER='pgrestDL06'
@@ -109,6 +74,41 @@ repositories=(
 
 # Base directory for repositories
 base_dir="/var/gits"
+
+# 01. Funções
+concatenar_csvs_sem_cabecalho() {
+  local -n arquivos=$1  # Referência ao array passado como argumento
+  local destino=$2      # Caminho do arquivo temporário de saída
+
+  for i in "${!arquivos[@]}"; do
+    if [[ -f "${arquivos[$i]}" ]]; then
+      if [[ $i -eq 0 ]]; then
+        cat "${arquivos[$i]}" > "$destino"
+      else
+        tail -n +2 "${arquivos[$i]}" >> "$destino"
+      fi
+    else
+      echo "Aviso: Arquivo não encontrado: ${arquivos[$i]}" >&2
+    fi
+  done
+}
+
+run_make() {
+  local dir=$1
+  pushd "$dir" || exit
+
+  if [[ "$dir" == "BR" ]]; then
+    make clean_sql PG_DB="$PG_DB" PG_VERSION="$PG_VERSION"
+  fi
+
+  make build     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make install   PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make clean     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make load_sql  PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make test      PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+
+  popd || exit
+}
 
 # 02. Atualizar repositórios
 
