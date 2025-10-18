@@ -228,7 +228,7 @@ psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-api.sql
 # 07 Coberturas:
 ## 07.1 Coberturas:
 CSV_FILES=(
-  /var/gits/_osmc/BR/data/citycover.csv
+##  /var/gits/_osmc/BR/data/citycover.csv
   /var/gits/_osmc/CM/data-restricted/citycover.csv
   /var/gits/_osmc/CO_new/data/citycover.csv
   /var/gits/_osmc/SV/data/citycover.csv
@@ -246,7 +246,7 @@ rm -f "$TMP_CSV"
 
 ## 07.2 Poeiras:
 CSV_FILES=(
-  /var/gits/_osmc/BR_new/data/citycover_dust.csv
+##  /var/gits/_osmc/BR_new/data/citycover_dust.csv
   /var/gits/_osmc/CM/data-restricted/citycover_dust.csv
 )
 TMP_CSV="/tmp/all_dust.csv"
