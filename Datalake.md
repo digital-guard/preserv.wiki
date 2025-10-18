@@ -101,9 +101,9 @@ run_make() {
     make clean_sql PG_DB="$PG_DB" PG_VERSION="$PG_VERSION"
   fi
 
-  make build     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make install   PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
-  make clean     PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make build                              PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make install                            PG_VERSION="$DATALAKE_DB_PG_VERSION"
+  make clean                              PG_VERSION="$DATALAKE_DB_PG_VERSION"
   make load_sql  PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
   make test      PG_DB="$DATALAKE_DBNAME" PG_VERSION="$DATALAKE_DB_PG_VERSION"
 
