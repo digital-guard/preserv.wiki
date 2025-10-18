@@ -266,25 +266,27 @@ psql ${DB_URL} -c"REFRESH MATERIALIZED VIEW osmc.mvwjurisdiction_geojson_from_is
 # VERIFICAR psql ${DB_URL} < /var/gits/_osmc/GGeohash/src/step90assert-p1.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/assert.sql
 
+## VER 08.X
+
 # 09. Subir docker
 cd /var/gits/_a4a/WS/src/
 sudo docker-compose  up -d  ${DATALAKE_DOCKER}
 
-# 10. QUANDO NECESSÁRIO:
-# 10.1 Atualizar site afa.codes
+# QUANDO NECESSÁRIO:
+# 08.1 Atualizar site afa.codes
 rm -rf /var/www/osm.codes
 cp -rf /var/gits/_osmc/gridMap-draftPages /var/www/osm.codes
 
 cd /var/gits/_dg/preserv/src/
 sudo bash fixaPermissoes.sh /var/www/osm.codes
 
-# 10.2 Atualizar nginx
+# 08.2 Atualizar nginx
 sudo mv /var/gits/_osmc/WS/src/config.nginx /etc/nginx/sites-available/osm.codes
 sudo chown root:root /etc/nginx/sites-available/osm.codes
 sudo nginx -t
 sudo nginx -s reload
 
-# 10.3 Atualizar PostgREST
+# 08.3 Atualizar PostgREST
 pushd /var/gits/_a4a/WS/src
 sudo docker-compose pull
 sudo docker-compose up -d --force-recreate
@@ -297,7 +299,7 @@ DATALAKE_DOCKER='pgrestDL05'
 sudo docker-compose stop ${DATALAKE_DOCKER}
 sudo docker-compose  up -d  ${DATALAKE_DOCKER}
 
-# 10.4 Atualizar Swagger
+# 08.4 Atualizar Swagger
 rm -rf /var/www/swagger
 cp -rf /var/gits/_osmc/swagger /var/www/swagger
 cd /var/gits/_dg/preserv/src/
