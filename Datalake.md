@@ -217,7 +217,9 @@ for country in BR CM CO SV; do
 done
 
 ## 06.3 Dependências
-psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
+#psql ${DB_URL} < /var/gits/_osmc/NaturalCodes/src-sql/step01def-lib_NatCod.sql
+psql ${DB_URL} < /var/gits/_osmc/AFAcodes-softwareGen/tpl/src/grid_step01-libCommon.sql
+
 psql ${DB_URL} < /var/gits/_osmc/WS/src/lib-geoUriExt.sql
 psql ${DB_URL} < /var/gits/_osmc/WS/src/step01ggeohash-lib.sql
 
