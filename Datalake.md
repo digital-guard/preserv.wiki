@@ -13,9 +13,7 @@
 DATALAKE_DBNAME='dl06t_main'
 DATALAKE_DB_PG_VERSION=16
 DATALAKE_DOCKER='pgrestDL06'
-
 DATALAKE_PROD='dl05s_main'
-
 DB_URL="postgres://postgres@localhost/${DATALAKE_DBNAME}"
 DB_PROD_URL="postgres://postgres@localhost/${DATALAKE_PROD}"
 DUMP_FOLDER="${HOME}/dump_production"
